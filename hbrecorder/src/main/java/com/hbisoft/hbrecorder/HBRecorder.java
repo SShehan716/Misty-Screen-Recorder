@@ -36,6 +36,7 @@ import static com.hbisoft.hbrecorder.Constants.ON_COMPLETE_KEY;
 import static com.hbisoft.hbrecorder.Constants.ON_START_KEY;
 import static com.hbisoft.hbrecorder.Constants.ON_PAUSE_KEY;
 import static com.hbisoft.hbrecorder.Constants.ON_RESUME_KEY;
+import static com.hbisoft.hbrecorder.Constants.WARNING_KEY;
 
 /**
  * Created by HBiSoft on 13 Aug 2019
@@ -246,6 +247,7 @@ public class HBRecorder implements MyListener {
     /*Start screen recording*/
     public void startScreenRecording(Intent data, int resultCode) {
         this.resultCode = resultCode;
+        isPaused = false; // the previous recording may have been stopped while paused
         startService(data);
     }
 
@@ -376,6 +378,10 @@ public class HBRecorder implements MyListener {
                         String onComplete = resultData.getString(ON_COMPLETE_KEY);
                         int onStartCode = resultData.getInt(ON_START_KEY);
                         int errorCode = resultData.getInt(ERROR_KEY);
+                        int warningCode = resultData.getInt(WARNING_KEY);
+                        if (warningCode != 0) {
+                            hbRecorderListener.HBRecorderOnWarning(warningCode);
+                        }
                         // There was an error
                         if (errorListener != null) {
                             //Stop countdown if it was set
@@ -419,9 +425,12 @@ public class HBRecorder implements MyListener {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                             String onPause = resultData.getString(ON_PAUSE_KEY);
                             String onResume = resultData.getString(ON_RESUME_KEY);
+                            // Also set here: the notification pauses the service directly
                             if (onPause != null) {
+                                isPaused = true;
                                 hbRecorderListener.HBRecorderOnPause();
                             } else if (onResume != null) {
+                                isPaused = false;
                                 hbRecorderListener.HBRecorderOnResume();
                             }
                         }

@@ -3,6 +3,7 @@ package com.ss.Misty_Screen_Recoder_lite;
 import android.Manifest;
 import android.content.ContentUris;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
@@ -21,6 +22,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -56,9 +58,9 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         adapter = new RecordingsAdapter(this);
         recyclerView.setAdapter(adapter);
 
-        if (hasMediaPermission()) {
-            loadRecordings();
-        } else {
+        // Android 10+ lets an app see the videos it created without permission. It's
+        // only needed for recordings from a previous install, so ask once and don't insist.
+        if (!hasMediaPermission() && (!canListWithoutPermission() || shouldAskForOldRecordings())) {
             requestMediaPermission();
         }
     }
@@ -66,7 +68,7 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
     @Override
     protected void onResume() {
         super.onResume();
-        if (hasMediaPermission()) {
+        if (hasMediaPermission() || canListWithoutPermission()) {
             loadRecordings();
         }
     }
@@ -90,6 +92,17 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         return ContextCompat.checkSelfPermission(this, requiredPermission()) == PackageManager.PERMISSION_GRANTED;
     }
 
+    private static boolean canListWithoutPermission() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+    }
+
+    private boolean shouldAskForOldRecordings() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        if (prefs.getBoolean("asked_media_permission", false)) return false;
+        prefs.edit().putBoolean("asked_media_permission", true).apply();
+        return true;
+    }
+
     private void requestMediaPermission() {
         androidx.core.app.ActivityCompat.requestPermissions(this,
                 new String[]{requiredPermission()}, REQUEST_MEDIA_PERMISSION);
@@ -101,7 +114,7 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         if (requestCode == REQUEST_MEDIA_PERMISSION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 loadRecordings();
-            } else {
+            } else if (!canListWithoutPermission()) {
                 Toast.makeText(this, R.string.media_permission_needed, Toast.LENGTH_LONG).show();
                 finish();
             }

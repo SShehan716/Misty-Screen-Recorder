@@ -40,6 +40,7 @@ import java.util.Objects;
 
 import static com.hbisoft.hbrecorder.Constants.ERROR_KEY;
 import static com.hbisoft.hbrecorder.Constants.ERROR_REASON_KEY;
+import static com.hbisoft.hbrecorder.Constants.GENERAL_ERROR;
 import static com.hbisoft.hbrecorder.Constants.MAX_FILE_SIZE_REACHED_ERROR;
 import static com.hbisoft.hbrecorder.Constants.MAX_FILE_SIZE_KEY;
 import static com.hbisoft.hbrecorder.Constants.NO_SPECIFIED_MAX_SIZE;
@@ -51,6 +52,10 @@ import static com.hbisoft.hbrecorder.Constants.ON_RESUME;
 import static com.hbisoft.hbrecorder.Constants.ON_RESUME_KEY;
 import static com.hbisoft.hbrecorder.Constants.ON_START;
 import static com.hbisoft.hbrecorder.Constants.ON_START_KEY;
+import static com.hbisoft.hbrecorder.Constants.SAVE_FAILED_ERROR;
+import static com.hbisoft.hbrecorder.Constants.WARNING_KEY;
+import static com.hbisoft.hbrecorder.Constants.WARNING_LOW_STORAGE;
+import static com.hbisoft.hbrecorder.Constants.WARNING_NO_AUDIO;
 import static com.hbisoft.hbrecorder.Constants.SETTINGS_ERROR;
 
 /**
@@ -77,6 +82,41 @@ public class ScreenRecordService extends Service {
     private MediaProjection mMediaProjection;
     private MediaRecorder mMediaRecorder;
     private VirtualDisplay mVirtualDisplay;
+    private FrameRelay frameRelay;
+
+    // The screen is in the other orientation than the video frame
+    private boolean screenTurned = false;
+    // Recorded time in the video's own orientation / turned, to pick the way up at the end
+    private long uprightMs = 0;
+    private long turnedMs = 0;
+    private long orientationSinceMs = 0;
+
+    private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
+        @Override
+        public void onDisplayAdded(int displayId) {
+        }
+
+        @Override
+        public void onDisplayRemoved(int displayId) {
+        }
+
+        @Override
+        public void onDisplayChanged(int displayId) {
+            if (displayId != android.view.Display.DEFAULT_DISPLAY) return;
+            updateScreenOrientation();
+            // The display can still report the old rotation at this point. Normally
+            // onConfigurationChanged() follows with the new one; this is the backup.
+            mainHandler.removeCallbacks(orientationRecheck);
+            mainHandler.postDelayed(orientationRecheck, 300);
+        }
+    };
+    private final Runnable orientationRecheck = this::updateScreenOrientation;
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        updateScreenOrientation();
+    }
     private String name;
     private int audioBitrate;
     private int audioSamplingRate;
@@ -101,6 +141,59 @@ public class ScreenRecordService extends Service {
     private java.io.File internalTempVideo;
     private java.io.File internalTempAudio;
 
+    private static final int NOTIFICATION_ID = 101;
+    private static final String CHANNEL_ID = "recording_controls";
+    /** Free space kept in hand so the file can still be finalized. */
+    private static final long STORAGE_RESERVE_BYTES = 100L * 1024 * 1024;
+    private static final long STORAGE_CHECK_MS = 3000;
+
+    /** True while a finished system-audio recording is being written in the background. */
+    private static volatile boolean saving = false;
+
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private boolean recordingStarted = false;
+    private boolean recordingPaused = false;
+    /** One failure can surface several times (video and audio encoder); report the first only. */
+    private boolean errorReported = false;
+    // Elapsed time shown in the notification, excluding pauses
+    private long recordedMs = 0;
+    private long runningSinceMs = 0;
+    private Notification.Builder notificationBuilder;
+    private String stopButtonText;
+
+    private final MediaProjection.Callback projectionCallback = new MediaProjection.Callback() {
+        @Override
+        public void onStop() {
+            // The system or the user ended the capture (status bar chip, Cast
+            // tile, another capture app, screen lock on Android 15+). No more
+            // frames or audio will come, so finish and save what we have.
+            Log.i(TAG, "Projection ended by the system; saving the recording");
+            stopSelf();
+        }
+    };
+
+    private final Runnable storageCheck = new Runnable() {
+        @Override
+        public void run() {
+            long needed = STORAGE_RESERVE_BYTES;
+            if (internalAudioMode) {
+                // The final file is written next to the temp files, so it needs the same again
+                needed += internalTempVideo.length() + internalTempAudio.length();
+            }
+            if (getFilesDir().getUsableSpace() < needed) {
+                Log.w(TAG, "Storage almost full; stopping while the recording can still be saved");
+                sendWarning(WARNING_LOW_STORAGE);
+                stopSelf();
+                return;
+            }
+            mainHandler.postDelayed(this, STORAGE_CHECK_MS);
+        }
+    };
+
+    public static boolean isSaving() {
+        return saving;
+    }
+
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     public int onStartCommand(final Intent intent, int flags, int startId) {
@@ -115,6 +208,11 @@ public class ScreenRecordService extends Service {
 
             //If there was an action, check what action it was
             //Called when recording should be paused or resumed
+            if (isAction && !recordingStarted) {
+                // Stale notification button: there is nothing to pause or resume
+                stopSelf(startId);
+                return Service.START_NOT_STICKY;
+            }
             if (isAction) {
                 //Pause Recording
                 if (intent.getAction().equals("pause")) {
@@ -139,7 +237,7 @@ public class ScreenRecordService extends Service {
                 int notificationSmallVector = intent.getIntExtra("notificationSmallVector", 0);
                 String notificationTitle = intent.getStringExtra("notificationTitle");
                 String notificationDescription = intent.getStringExtra("notificationDescription");
-                String notificationButtonText = intent.getStringExtra("notificationButtonText");
+                stopButtonText = intent.getStringExtra("notificationButtonText");
                 orientationHint = intent.getIntExtra("orientation", 400);
                 mResultCode = intent.getIntExtra("code", -1);
                 mResultData = intent.getParcelableExtra("data");
@@ -159,7 +257,11 @@ public class ScreenRecordService extends Service {
 
                 mScreenDensity = intent.getIntExtra("density", 1);
                 isVideoHD = intent.getBooleanExtra("quality", true);
-                isAudioEnabled = intent.getBooleanExtra("audio", true);
+                boolean audioRequested = intent.getBooleanExtra("audio", true);
+                // Without the permission Android 14+ throws when a service starts with
+                // the microphone type, and older versions can't open the source at all.
+                isAudioEnabled = audioRequested && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                        == android.content.pm.PackageManager.PERMISSION_GRANTED;
                 path = intent.getStringExtra("path");
                 name = intent.getStringExtra("fileName");
                 String audioSource = intent.getStringExtra("audioSource");
@@ -197,10 +299,6 @@ public class ScreenRecordService extends Service {
 
                 isCustomSettingsEnabled = intent.getBooleanExtra("enableCustomSettings", false);
 
-                //Set notification notification button text if developer did not
-                if (notificationButtonText == null) {
-                    notificationButtonText = "STOP RECORDING";
-                }
                 //Set notification bitrate if developer did not
                 if (audioBitrate == 0) {
                     if (isAudioEnabled) {
@@ -222,45 +320,9 @@ public class ScreenRecordService extends Service {
                     notificationDescription = getString(R.string.stop_recording_notification_message);
                 }
 
-                //Notification
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    String channelId = "001";
-                    String channelName = "RecordChannel";
-                    NotificationChannel channel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_NONE);
-                    channel.setLightColor(Color.BLUE);
-                    channel.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
-                    NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-                    if (manager != null) {
-                        manager.createNotificationChannel(channel);
-                        Notification notification;
-
-                        Intent myIntent = new Intent(this, NotificationReceiver.class);
-                        PendingIntent pendingIntent;
-
-                        pendingIntent = PendingIntent.getBroadcast(this, 0, myIntent, PendingIntent.FLAG_IMMUTABLE);
-
-                        Notification.Action action = new Notification.Action.Builder(
-                                Icon.createWithResource(this, android.R.drawable.presence_video_online),
-                                notificationButtonText,
-                                pendingIntent).build();
-
-                        if (notificationSmallIcon != null) {
-                            Bitmap bmp = BitmapFactory.decodeByteArray(notificationSmallIcon, 0, notificationSmallIcon.length);
-                            //Modify notification badge
-                            notification = new Notification.Builder(getApplicationContext(), channelId).setOngoing(true).setSmallIcon(Icon.createWithBitmap(bmp)).setContentTitle(notificationTitle).setContentText(notificationDescription).addAction(action).build();
-
-                        } else if (notificationSmallVector != 0) {
-                            notification = new Notification.Builder(getApplicationContext(), channelId).setOngoing(true).setSmallIcon(notificationSmallVector).setContentTitle(notificationTitle).setContentText(notificationDescription).addAction(action).build();
-                        } else {
-                            //Modify notification badge
-                            notification = new Notification.Builder(getApplicationContext(), channelId).setOngoing(true).setSmallIcon(R.drawable.icon).setContentTitle(notificationTitle).setContentText(notificationDescription).addAction(action).build();
-                        }
-                        startFgs(101, notification);
-                    }
-                } else {
-                    startFgs(101, new Notification());
-                }
-
+                buildNotification(notificationTitle, notificationDescription,
+                        notificationSmallIcon, notificationSmallVector);
+                startFgs(NOTIFICATION_ID, notificationBuilder.build());
 
                 if (returnedUri == null) {
                     if (path == null) {
@@ -274,10 +336,14 @@ public class ScreenRecordService extends Service {
                 } catch (Exception e) {
                     ResultReceiver receiver = intent.getParcelableExtra(ScreenRecordService.BUNDLED_LISTENER);
                     Bundle bundle = new Bundle();
+                    bundle.putInt(ERROR_KEY, SETTINGS_ERROR);
                     bundle.putString(ERROR_REASON_KEY, Log.getStackTraceString(e));
                     if (receiver != null) {
                         receiver.send(Activity.RESULT_OK, bundle);
                     }
+                    // Report one error and stop here: the later steps depend on
+                    // this one and would each fail and report again.
+                    return Service.START_NOT_STICKY;
                 }
 
                 //Init MediaProjection
@@ -290,6 +356,9 @@ public class ScreenRecordService extends Service {
                     if (receiver != null) {
                         receiver.send(Activity.RESULT_OK, bundle);
                     }
+                    // Report one error and stop here: the later steps depend on
+                    // this one and would each fail and report again.
+                    return Service.START_NOT_STICKY;
                 }
 
                 //Init VirtualDisplay
@@ -302,6 +371,9 @@ public class ScreenRecordService extends Service {
                     if (receiver != null) {
                         receiver.send(Activity.RESULT_OK, bundle);
                     }
+                    // Report one error and stop here: the later steps depend on
+                    // this one and would each fail and report again.
+                    return Service.START_NOT_STICKY;
                 }
 
                 mMediaRecorder.setOnErrorListener(new MediaRecorder.OnErrorListener() {
@@ -311,6 +383,8 @@ public class ScreenRecordService extends Service {
                             // Benign error b/c recording is too short and has no frames. See SO: https://stackoverflow.com/questions/40616466/mediarecorder-stop-failed-1007
                             return;
                         }
+                        if (errorReported) return;
+                        errorReported = true;
                         ResultReceiver receiver = intent.getParcelableExtra(ScreenRecordService.BUNDLED_LISTENER);
                         Bundle bundle = new Bundle();
                         bundle.putInt(ERROR_KEY, SETTINGS_ERROR);
@@ -346,10 +420,19 @@ public class ScreenRecordService extends Service {
                     if (internalAudioMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                         startInternalAudioCapture();
                     }
+                    recordingStarted = true;
+                    orientationSinceMs = android.os.SystemClock.elapsedRealtime();
+                    runningSinceMs = android.os.SystemClock.elapsedRealtime();
+                    updateNotification();
+                    mainHandler.postDelayed(storageCheck, STORAGE_CHECK_MS);
+                    boolean hasAudio = isAudioEnabled && (!internalAudioMode || internalAudioCapture != null);
 
                     ResultReceiver receiver = intent.getParcelableExtra(ScreenRecordService.BUNDLED_LISTENER);
                     Bundle bundle = new Bundle();
                     bundle.putInt(ON_START_KEY, ON_START);
+                    if (audioRequested && !hasAudio) {
+                        bundle.putInt(WARNING_KEY, WARNING_NO_AUDIO);
+                    }
                     if (receiver != null) {
                         receiver.send(Activity.RESULT_OK, bundle);
                     }
@@ -368,13 +451,19 @@ public class ScreenRecordService extends Service {
             stopSelf(startId);
         }
 
-        return Service.START_STICKY;
+        // Never restart after process death: the projection consent is gone
+        return Service.START_NOT_STICKY;
     }
 
     //Pause Recording
     @RequiresApi(api = Build.VERSION_CODES.N)
     private void pauseRecording(){
+        if (recordingPaused) return;
         mMediaRecorder.pause();
+        countOrientationTime();
+        recordingPaused = true;
+        recordedMs += android.os.SystemClock.elapsedRealtime() - runningSinceMs;
+        updateNotification();
         if (internalAudioCapture != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             internalAudioCapture.pause();
         }
@@ -389,7 +478,12 @@ public class ScreenRecordService extends Service {
     //Resume Recording
     @RequiresApi(api = Build.VERSION_CODES.N)
     private void resumeRecording(){
+        if (!recordingPaused) return;
         mMediaRecorder.resume();
+        countOrientationTime();
+        recordingPaused = false;
+        runningSinceMs = android.os.SystemClock.elapsedRealtime();
+        updateNotification();
         if (internalAudioCapture != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             internalAudioCapture.resume();
         }
@@ -524,20 +618,7 @@ public class ScreenRecordService extends Service {
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private void initMediaProjection() {
         mMediaProjection = ((MediaProjectionManager) Objects.requireNonNull(getSystemService(Context.MEDIA_PROJECTION_SERVICE))).getMediaProjection(mResultCode, mResultData);
-        Handler handler = new Handler(Looper.getMainLooper());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            mMediaProjection.registerCallback(new MediaProjection.Callback() {
-                @Override
-                public void onStop() {
-                    super.onStop();
-                }
-            }, handler);
-        } else {
-            mMediaProjection.registerCallback(new MediaProjection.Callback() {
-                // Nothing
-                // We don't use it but register it to avoid runtime error from SDK 34+.
-            }, handler);
-        }
+        mMediaProjection.registerCallback(projectionCallback, mainHandler);
     }
 
     //Return the output file path as string
@@ -595,8 +676,11 @@ public class ScreenRecordService extends Service {
                 filePath = path + "/" + name + getExtension(outputFormat);
                 fileName = name + getExtension(outputFormat);
             }
-            internalTempVideo = new java.io.File(getCacheDir(), "hbrecorder_video_tmp.mp4");
-            internalTempAudio = new java.io.File(getCacheDir(), "hbrecorder_audio_tmp.m4a");
+            // Unique per recording: a new recording can start while the previous
+            // one is still being muxed in the background.
+            long stamp = System.currentTimeMillis();
+            internalTempVideo = UnsavedRecordings.videoFile(this, stamp);
+            internalTempAudio = UnsavedRecordings.audioFile(this, stamp);
             //noinspection ResultOfMethodCallIgnored
             internalTempVideo.delete();
             //noinspection ResultOfMethodCallIgnored
@@ -655,7 +739,154 @@ public class ScreenRecordService extends Service {
             Log.d(TAG, "initVirtualDisplay: " + " Media projection is not initialized properly.");
             return;
         }
-        mVirtualDisplay = mMediaProjection.createVirtualDisplay(TAG, mScreenWidth, mScreenHeight, mScreenDensity, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mMediaRecorder.getSurface(), null, null);
+        android.view.Surface target;
+        int fps = isCustomSettingsEnabled ? videoFrameRate : isVideoHD ? 60 : 30;
+        FrameRelay relay = new FrameRelay(mMediaRecorder.getSurface(), mScreenWidth, mScreenHeight, fps);
+        try {
+            target = relay.start();
+            frameRelay = relay;
+        } catch (Exception e) {
+            // Still record: just without the frame rate limit and with black bars on rotation
+            Log.e(TAG, "Frame relay unavailable, recording directly: " + e.getMessage());
+            relay.release();
+            target = mMediaRecorder.getSurface();
+        }
+        mVirtualDisplay = mMediaProjection.createVirtualDisplay(TAG, mScreenWidth, mScreenHeight, mScreenDensity, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, target, null, null);
+        if (frameRelay != null) {
+            ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE)).registerDisplayListener(displayListener, mainHandler);
+            updateScreenOrientation();
+        }
+    }
+
+    private void updateScreenOrientation() {
+        if (frameRelay == null || mVirtualDisplay == null) return;
+        android.view.Display display = ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE))
+                .getDisplay(android.view.Display.DEFAULT_DISPLAY);
+        android.view.Display.Mode mode = display.getMode(); // size in the natural orientation
+        int rotation = display.getRotation();
+        boolean sideways = rotation == android.view.Surface.ROTATION_90 || rotation == android.view.Surface.ROTATION_270;
+        boolean landscape = (mode.getPhysicalWidth() > mode.getPhysicalHeight()) != sideways;
+        boolean turned = landscape != (mScreenWidth > mScreenHeight);
+        if (turned == screenTurned) return;
+        countOrientationTime();
+        screenTurned = turned;
+        // Detached while the sizes change: otherwise a frame can mix the old and new
+        // size (cropped picture), and it stays until something on the screen moves.
+        mVirtualDisplay.setSurface(null);
+        frameRelay.setTurned(turned);
+        mVirtualDisplay.resize(turned ? mScreenHeight : mScreenWidth, turned ? mScreenWidth : mScreenHeight, mScreenDensity);
+        mVirtualDisplay.setSurface(frameRelay.getInput());
+    }
+
+    /** Adds the time since the last call to the current orientation. Pauses don't count. */
+    private void countOrientationTime() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (recordingStarted && !recordingPaused) {
+            if (screenTurned) turnedMs += now - orientationSinceMs;
+            else uprightMs += now - orientationSinceMs;
+        }
+        orientationSinceMs = now;
+    }
+
+    /**
+     * If most of the recording was made in the other orientation (e.g. started
+     * from a portrait screen, then a landscape game), make that part play upright.
+     */
+    private void applyBestRotation() {
+        if (turnedMs <= uprightMs) return;
+        int degrees = mScreenHeight >= mScreenWidth ? 270 : 90; // undoes FrameRelay's turn
+        try {
+            boolean done;
+            if (!internalAudioMode && returnedUri != null) {
+                try (android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(returnedUri, "rw");
+                     java.io.FileInputStream in = new java.io.FileInputStream(pfd.getFileDescriptor());
+                     java.io.FileOutputStream out = new java.io.FileOutputStream(pfd.getFileDescriptor())) {
+                    done = Mp4Rotation.set(in.getChannel(), out.getChannel(), degrees);
+                }
+            } else {
+                // With system audio the temp video is turned; muxing keeps its rotation
+                String file = internalAudioMode ? internalTempVideo.getAbsolutePath() : filePath;
+                try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(file, "rw")) {
+                    done = Mp4Rotation.set(f.getChannel(), f.getChannel(), degrees);
+                }
+            }
+            if (!done) Log.w(TAG, "No video track header to rotate");
+        } catch (Exception e) {
+            Log.e(TAG, "Could not set the rotation: " + e.getMessage());
+        }
+    }
+
+    private void buildNotification(String title, String text, byte[] iconPng, int iconRes) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager manager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            // Default importance keeps it out of the collapsed "Silent" section, so
+            // Stop is one swipe away; no sound, so nothing leaks into the recording.
+            // The old channel can't be raised in code, hence a new id.
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID,
+                    getString(R.string.recording_channel_name), NotificationManager.IMPORTANCE_DEFAULT);
+            channel.setSound(null, null);
+            channel.enableVibration(false);
+            channel.enableLights(false);
+            channel.setShowBadge(false);
+            channel.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+            manager.createNotificationChannel(channel);
+            manager.deleteNotificationChannel("001");
+            notificationBuilder = new Notification.Builder(this, CHANNEL_ID);
+        } else {
+            notificationBuilder = new Notification.Builder(this);
+        }
+        if (iconPng != null) {
+            Bitmap bmp = BitmapFactory.decodeByteArray(iconPng, 0, iconPng.length);
+            notificationBuilder.setSmallIcon(Icon.createWithBitmap(bmp));
+        } else {
+            notificationBuilder.setSmallIcon(iconRes != 0 ? iconRes : R.drawable.icon);
+        }
+        notificationBuilder.setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setCategory(Notification.CATEGORY_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            notificationBuilder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
+        }
+        Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        if (launch != null) {
+            notificationBuilder.setContentIntent(PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE));
+        }
+        setNotificationActions();
+    }
+
+    /** Pause/Resume and Stop. MediaStyle keeps both visible when collapsed. */
+    private void setNotificationActions() {
+        PendingIntent stop = PendingIntent.getBroadcast(this, 0,
+                new Intent(this, NotificationReceiver.class), PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent pauseResume = PendingIntent.getService(this, 0,
+                new Intent(this, ScreenRecordService.class).setAction(recordingPaused ? "resume" : "pause"),
+                PendingIntent.FLAG_IMMUTABLE);
+        Notification.Action pauseAction = new Notification.Action.Builder(
+                Icon.createWithResource(this, recordingPaused ? R.drawable.hb_ic_resume : R.drawable.hb_ic_pause),
+                getString(recordingPaused ? R.string.recording_resume : R.string.recording_pause),
+                pauseResume).build();
+        Notification.Action stopAction = new Notification.Action.Builder(
+                Icon.createWithResource(this, R.drawable.hb_ic_stop),
+                stopButtonText != null ? stopButtonText : getString(R.string.recording_stop), stop).build();
+        notificationBuilder.setActions(pauseAction, stopAction)
+                .setStyle(new Notification.MediaStyle().setShowActionsInCompactView(0, 1));
+    }
+
+    private void updateNotification() {
+        if (notificationBuilder == null) return;
+        setNotificationActions();
+        notificationBuilder.setShowWhen(!recordingPaused)
+                .setUsesChronometer(!recordingPaused)
+                .setWhen(System.currentTimeMillis() - recordedMs);
+        if (recordingPaused) {
+            notificationBuilder.setSubText(getString(R.string.recording_paused));
+        } else {
+            notificationBuilder.setSubText(null);
+        }
+        ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE))
+                .notify(NOTIFICATION_ID, notificationBuilder.build());
     }
 
     private void startFgs(int notificationId, Notification notificaton) {
@@ -676,19 +907,37 @@ public class ScreenRecordService extends Service {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        mainHandler.removeCallbacks(storageCheck);
 
-        // Finalize the audio file before the projection is torn down
-        if (internalAudioCapture != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            internalAudioCapture.stop();
+        // Stop audio capture before the projection is torn down
+        final InternalAudioCapture capture = internalAudioCapture;
+        internalAudioCapture = null;
+        if (capture != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            capture.requestStop();
         }
 
+        countOrientationTime();
         resetAll();
+        if (recordingStarted) applyBestRotation();
 
         if (internalAudioMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            muxInternalAudio();
+            // Finishing the audio and muxing take seconds for long recordings;
+            // doing it here on the main thread froze the app (ANR risk).
+            saving = true;
+            new Thread(() -> {
+                try {
+                    if (capture != null) {
+                        capture.stop();
+                    }
+                    muxInternalAudio(capture);
+                } finally {
+                    saving = false;
+                    callOnComplete();
+                }
+            }, "HBRecorderMux").start();
+        } else {
+            callOnComplete();
         }
-
-        callOnComplete();
     }
 
     /**
@@ -718,18 +967,26 @@ public class ScreenRecordService extends Service {
      * into the final destination (content Uri or file path).
      */
     @RequiresApi(api = Build.VERSION_CODES.Q)
-    private void muxInternalAudio() {
+    private void muxInternalAudio(InternalAudioCapture capture) {
         String audioPath = null;
-        if (internalAudioCapture != null && internalAudioCapture.hasAudio()) {
+        if (capture != null && capture.hasAudio()) {
             audioPath = internalTempAudio.getAbsolutePath();
         }
-        internalAudioCapture = null;
 
         if (internalTempVideo == null || !internalTempVideo.exists() || internalTempVideo.length() == 0) {
             Log.e(TAG, "muxInternalAudio: temp video missing, nothing to write");
+            deleteTempFiles();
+            if (recordingStarted && !errorReported) sendError(GENERAL_ERROR, "Nothing was recorded");
+            return;
+        }
+        if (!AvMuxer.isReadable(internalTempVideo.getAbsolutePath())) {
+            // Stopped before the first frame was written: there is no video
+            deleteTempFiles();
+            if (recordingStarted && !errorReported) sendError(GENERAL_ERROR, "Nothing was recorded");
             return;
         }
 
+        boolean saved;
         try {
             if (returnedUri != null) {
                 android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(returnedUri, "rw");
@@ -742,21 +999,61 @@ public class ScreenRecordService extends Service {
             } else {
                 AvMuxer.mux(internalTempVideo.getAbsolutePath(), audioPath, filePath);
             }
+            saved = true;
             Log.d(TAG, "muxInternalAudio: final file written (audio track: " + (audioPath != null) + ")");
         } catch (Exception e) {
             Log.e(TAG, "muxInternalAudio failed, falling back to video-only copy: " + e.getMessage());
-            copyVideoOnlyFallback();
-        } finally {
-            //noinspection ResultOfMethodCallIgnored
-            internalTempVideo.delete();
-            if (internalTempAudio != null) {
-                //noinspection ResultOfMethodCallIgnored
-                internalTempAudio.delete();
-            }
+            saved = copyVideoOnlyFallback();
+            if (saved && audioPath != null) sendWarning(WARNING_NO_AUDIO);
+        }
+
+        if (saved) {
+            deleteTempFiles();
+        } else {
+            // Never throw the only copy away: UnsavedRecordings can finish it later
+            emptyOutput();
+            sendError(SAVE_FAILED_ERROR, "The recording could not be written");
         }
     }
 
-    private void copyVideoOnlyFallback() {
+    private void deleteTempFiles() {
+        //noinspection ResultOfMethodCallIgnored
+        if (internalTempVideo != null) internalTempVideo.delete();
+        //noinspection ResultOfMethodCallIgnored
+        if (internalTempAudio != null) internalTempAudio.delete();
+    }
+
+    /** Drops a partly written output so it isn't mistaken for a finished video. */
+    private void emptyOutput() {
+        if (returnedUri == null) return;
+        try {
+            java.io.OutputStream out = getContentResolver().openOutputStream(returnedUri, "rwt");
+            if (out != null) out.close();
+        } catch (Exception e) {
+            Log.e(TAG, "Could not clear the partial output: " + e.getMessage());
+        }
+    }
+
+    private void sendError(int code, String reason) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(ERROR_KEY, code);
+        bundle.putString(ERROR_REASON_KEY, reason);
+        send(bundle);
+    }
+
+    private void sendWarning(int code) {
+        Bundle bundle = new Bundle();
+        bundle.putInt(WARNING_KEY, code);
+        send(bundle);
+    }
+
+    private void send(Bundle bundle) {
+        ResultReceiver receiver = mIntent == null ? null
+                : mIntent.<ResultReceiver>getParcelableExtra(ScreenRecordService.BUNDLED_LISTENER);
+        if (receiver != null) receiver.send(Activity.RESULT_OK, bundle);
+    }
+
+    private boolean copyVideoOnlyFallback() {
         try {
             java.io.InputStream in = new java.io.FileInputStream(internalTempVideo);
             java.io.OutputStream out;
@@ -777,8 +1074,10 @@ public class ScreenRecordService extends Service {
                 in.close();
                 out.close();
             }
+            return true;
         } catch (Exception e) {
             Log.e(TAG, "Video-only fallback copy failed: " + e.getMessage());
+            return false;
         }
     }
 
@@ -800,11 +1099,19 @@ public class ScreenRecordService extends Service {
             mVirtualDisplay.release();
             mVirtualDisplay = null;
         }
+        if (frameRelay != null) {
+            ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE)).unregisterDisplayListener(displayListener);
+            mainHandler.removeCallbacks(orientationRecheck);
+            frameRelay.release();
+            frameRelay = null;
+        }
         if (mMediaRecorder != null) {
             mMediaRecorder.setOnErrorListener(null);
             mMediaRecorder.reset();
         }
         if (mMediaProjection != null) {
+            // Our own stop, not the system's
+            mMediaProjection.unregisterCallback(projectionCallback);
             mMediaProjection.stop();
             mMediaProjection = null;
         }

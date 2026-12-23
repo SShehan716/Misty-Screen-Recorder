@@ -12,4 +12,6 @@ public interface HBRecorderListener {
     void HBRecorderOnPause();
     @RequiresApi(api = Build.VERSION_CODES.N)
     void HBRecorderOnResume();
+    /** Something the user should know, but the recording is fine. See Constants.WARNING_*. */
+    default void HBRecorderOnWarning(int warningCode) {}
 }

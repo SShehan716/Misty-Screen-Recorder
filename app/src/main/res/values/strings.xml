@@ -2,6 +2,7 @@
     <string name="app_name">Misty-Screen-Recorder (lite)</string>
     <string name="start_recording">START</string>
     <string name="stop_recording">STOP</string>
+    <string name="stopping_recording">Stopping…</string>
     <string name="record_audio">Record Audio</string>
     <string name="high_definition">High Definition</string>
     <string name="standard_definition">Standard Definition</string>
@@ -28,11 +29,29 @@
     <string name="custom_settings_title">USE CUSTOM SETTINGS</string>
     <string name="or_title">or</string>
     <string name="max_file_hint">Enter max file size</string>
-    <string name="stop_recording_notification_message">Drag down to stop the recording</string>
+    <string name="stop_recording_notification_message">Pause or stop from here</string>
     <string name="stop_recording_notification_title">Recording your screen</string>
     <string name="settings_not_supported_message">Some settings are not supported by your device</string>
     <string name="max_file_size_reached_message">The file reached the designated max size</string>
     <string name="general_recording_error_message">Unknown Error</string>
+
+    <string name="warning_no_audio">This recording has no sound. Allow the microphone permission in app settings, or try again.</string>
+    <string name="warning_low_storage">Storage is almost full, so the recording was stopped and is being saved.</string>
+    <string name="low_storage_title">Not enough storage</string>
+    <string name="low_storage_message">Free up at least 250 MB, then try again.</string>
+    <string name="save_failed_title">Recording not saved yet</string>
+    <string name="save_failed_message">The recording couldn\'t be saved, but it isn\'t lost. Free up storage and open the app again to finish saving it.</string>
+    <plurals name="recordings_recovered">
+        <item quantity="one">%d unsaved recording was added to My Recordings</item>
+        <item quantity="other">%d unsaved recordings were added to My Recordings</item>
+    </plurals>
+
+    <string name="storage_permission_title">Storage permission needed</string>
+    <string name="storage_permission_message">Recordings can\'t be saved without the storage permission. Allow it in the app\'s settings, then try again.</string>
+    <string name="overlay_permission_title">Show floating controls?</string>
+    <string name="overlay_permission_message">To show a pause and stop bubble while you record, allow this app to display over other apps. Without it you can stop from the notification or the Quick Settings tile.</string>
+    <string name="overlay_permission_allow">Allow</string>
+    <string name="overlay_permission_skip">Not now</string>
 
     <!-- Recordings library -->
     <string name="my_recordings">My Recordings</string>
@@ -74,6 +93,8 @@
     <string name="pin_mismatch">PINs did not match, try again</string>
     <string name="pin_created">PIN saved</string>
     <string name="pin_wrong">Wrong PIN</string>
+    <string name="pin_locked_title">Too many wrong PINs</string>
+    <string name="pin_locked_message">Try again in %1$s.</string>
     <string name="change_pin">Change PIN</string>
     <string name="encrypted">Encrypted</string>
 
@@ -83,6 +104,15 @@
     <string name="dock_pause">Pause recording</string>
     <string name="dock_resume">Resume recording</string>
     <string name="dock_stop">Stop recording</string>
+    <string name="dock_hide">Hide controls for this recording</string>
+    <string name="dock_drag_hide">Hide</string>
+    <string name="dock_saving">Saving…</string>
+    <string name="dock_hidden_toast">Controls hidden. Stop from the notification or the Quick Settings tile.</string>
+    <string name="dock_option_label">Floating controls</string>
+    <string name="dock_option_show">Show</string>
+    <string name="dock_option_hide">Hide</string>
+    <string name="dock_option_summary_show">A small bubble with pause and stop appears when you record from the app, not from the tile</string>
+    <string name="dock_option_summary_hide">No bubble while recording. Stop from the notification or Quick Settings tile</string>
 
     <!-- Trim editor -->
     <string name="trim_video">Trim Video</string>
@@ -100,5 +130,4 @@
     <string name="tile_subtitle_recording">Recording · tap to stop</string>
     <string name="tile_desc_start">Start screen recording</string>
     <string name="tile_desc_stop">Stop screen recording</string>
-    <string name="tile_needs_permissions">Grant the requested permissions, then tap the tile again</string>
 </resources>

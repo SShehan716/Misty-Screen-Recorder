@@ -1,71 +1,51 @@
-# Audio Source Configuration Guide
+# Audio Source Guide
 
-## ✅ Audio Source Issues Fixed
+Both tabs offer three audio sources (`RecordingSettings.getAudioSourceOptions()`).
+The choice is saved as `saved_audio_source` and is used by **both** tabs and the
+Quick Settings tile. Audio on/off is the separate `audio_enabled` setting (the
+"Record Audio" checkbox, shared by both tabs).
 
-The audio recording issues have been resolved with the following improvements:
+| Label | HBRecorder value | How it is captured | Needs |
+|---|---|---|---|
+| Microphone | `MIC` | `MediaRecorder` audio track | `RECORD_AUDIO` |
+| System audio | `SYSTEM` | `InternalAudioCapture` (AudioPlaybackCapture), muxed after stop | Android 10+, `RECORD_AUDIO` |
+| System + Mic | `SYSTEM_AND_MIC` | Same, with the mic mixed into the system audio | Android 10+, `RECORD_AUDIO` |
 
-### 🎯 **What Was Wrong:**
-1. **Incorrect Audio Source Mapping** - "System + Mic", "System", "Mic" were all mapped incorrectly
-2. **Missing REMOTE_SUBMIX Support** - No support for internal audio capture
-3. **No Android Version Checks** - Internal audio requires Android 10+
-4. **Poor Error Handling** - No fallback when audio sources fail
+On Android 9 and lower only "Microphone" is offered; a saved system-audio
+choice falls back to the mic in `ScreenRecordService`. Old saved values
+"Voice Call" and "Default" still map to `VOICE_CALL` / `DEFAULT`.
 
-### 🔧 **What Was Fixed:**
+## How system audio works
 
-#### **1. Corrected Audio Source Options:**
-- **Microphone** → `MIC` - Records from device microphone only
-- **Internal Audio** → `REMOTE_SUBMIX` (Android 10+) - Captures system audio, music, app sounds
-- **Voice Call** → `VOICE_CALL` - Optimized for voice calls
-- **Default** → `DEFAULT` - Uses system default (usually microphone)
+1. `ScreenRecordService` records video only (to a temp file in
+   `files/unsaved_recordings`, unique per recording) while `InternalAudioCapture` reads playback audio
+   with `AudioPlaybackCaptureConfiguration` (usages MEDIA, GAME, UNKNOWN) and
+   encodes it to AAC in a temp `.m4a`.
+2. Audio timestamps come from the sample count. The capture loop never drops a
+   chunk when the encoder is busy, and pads with silence when capture falls
+   behind wall-clock time, so the audio track stays as long as the video and
+   in sync (pause time is excluded).
+3. On stop, the audio is finished and muxed with the video (`AvMuxer`) on a
+   background thread, then `HBRecorderOnComplete` fires.
+4. If the final file can't be written, the temp files are kept and
+   `SAVE_FAILED_ERROR` is reported. `RecordingController.recoverUnsaved()`
+   (run when the main screen opens) finishes them via `UnsavedRecordings`.
+5. Free space is checked every 3 s; the recording stops while the final copy
+   still fits (it needs about twice the space until it's saved).
 
-#### **2. Smart Audio Source Selection:**
-- **Android Version Detection**: Internal audio only works on Android 10+
-- **Automatic Fallback**: Falls back to safe options when configuration fails
-- **Permission Validation**: Checks for RECORD_AUDIO permission
-- **Error Recovery**: Handles audio source failures gracefully
+## Limitations
 
-#### **3. Improved User Experience:**
-- **Clear Labels**: More descriptive audio source names
-- **Helpful Messages**: Users get feedback about limitations
-- **Debug Logging**: Better debugging information for developers
+- Apps can opt out of playback capture (`allowAudioPlaybackCapture=false`,
+  or audio usages other than media/game/unknown, e.g. voice calls). Their
+  sound is not recorded.
+- If capture can't start, or the microphone permission is denied, the recording
+  continues as video only and the user is told (`WARNING_NO_AUDIO`).
+- WebM/VP8 is not offered: neither `MediaRecorder` nor `MediaMuxer` can put our
+  AAC audio in it, so those recordings had no sound.
 
-### 📱 **How Audio Sources Work Now:**
+## Verifying
 
-#### **"Microphone"** (Recommended for most users)
-- ✅ Works on all Android versions
-- ✅ Records voice narration clearly
-- ✅ Most reliable option
-- ❌ Cannot capture system/app audio
-
-#### **"Internal Audio"** (For advanced users)
-- ✅ Captures system sounds, music, games
-- ✅ Perfect for app demonstrations
-- ⚠️ Requires Android 10 or higher
-- ⚠️ May not work on all devices
-- ⚠️ Some apps may block internal audio capture
-
-#### **"Voice Call"** (Special use case)
-- ✅ Optimized for voice calls
-- ⚠️ May not work during regular screen recording
-- ⚠️ Limited compatibility
-
-#### **"Default"** (Fallback option)
-- ✅ Uses system preference
-- ✅ Safe fallback option
-- ❓ Behavior varies by device
-
-### 🚀 **Additional Improvements:**
-
-1. **Thread-Safe Configuration**: Audio source changes are now thread-safe
-2. **Better Error Messages**: Users get clear feedback about what went wrong
-3. **Automatic Recovery**: App attempts to recover from audio configuration failures
-4. **Consistent UI**: Same audio options in both Quick and Advanced settings
-
-### 💡 **Recommendations for Users:**
-
-- **For voice narration**: Use "Microphone"
-- **For game/app recording with sound**: Use "Internal Audio" (Android 10+)
-- **If having issues**: Try "Default" as a safe fallback
-- **For phone calls**: Use "Voice Call" (limited use case)
-
-The audio recording should now work correctly with proper source detection and error handling!
+Play a clip whose screen flashes white exactly while a beep plays, record it
+with "System audio", then compare flash onsets (ffmpeg `signalstats` YAVG)
+with beep onsets (`silencedetect`). On the API 36 emulator they line up
+within about 30 ms, and the audio and video durations match.

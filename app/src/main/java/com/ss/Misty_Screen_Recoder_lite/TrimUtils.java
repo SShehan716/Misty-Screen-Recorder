@@ -55,6 +55,10 @@ public final class TrimUtils {
                 if (mime.startsWith("video/") || mime.startsWith("audio/")) {
                     extractor.selectTrack(i);
                     trackMap.put(i, muxer.addTrack(format));
+                    // MediaMuxer ignores the rotation in the track format
+                    if (format.containsKey(MediaFormat.KEY_ROTATION)) {
+                        muxer.setOrientationHint(format.getInteger(MediaFormat.KEY_ROTATION));
+                    }
                     if (format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
                         maxInputSize = Math.max(maxInputSize, format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE));
                     }

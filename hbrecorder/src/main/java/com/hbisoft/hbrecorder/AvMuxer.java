@@ -23,6 +23,19 @@ final class AvMuxer {
     private AvMuxer() {
     }
 
+    /** False for a file that was never finalized (e.g. the process died mid-recording). */
+    static boolean isReadable(String path) {
+        MediaExtractor extractor = new MediaExtractor();
+        try {
+            extractor.setDataSource(path);
+            return extractor.getTrackCount() > 0;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            extractor.release();
+        }
+    }
+
     @androidx.annotation.RequiresApi(api = android.os.Build.VERSION_CODES.O)
     static void mux(String videoPath, String audioPath, FileDescriptor outFd) throws IOException {
         MediaMuxer muxer = new MediaMuxer(outFd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
@@ -104,6 +117,10 @@ final class AvMuxer {
                 extractors.add(extractor);
                 srcTracks.add(i);
                 dstTracks.add(muxer.addTrack(format));
+                // MediaMuxer ignores the rotation in the track format
+                if (format.containsKey(MediaFormat.KEY_ROTATION)) {
+                    muxer.setOrientationHint(format.getInteger(MediaFormat.KEY_ROTATION));
+                }
                 if (format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
                     return format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE);
                 }

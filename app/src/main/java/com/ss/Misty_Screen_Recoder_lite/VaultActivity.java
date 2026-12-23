@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
+import android.text.format.DateUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -123,6 +124,17 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
     }
 
     private void promptForPin() {
+        long waitMs = PinManager.lockRemainingMs(this);
+        if (waitMs > 0) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.pin_locked_title)
+                    .setMessage(getString(R.string.pin_locked_message,
+                            DateUtils.formatElapsedTime((waitMs + 999) / 1000)))
+                    .setCancelable(false)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> finish())
+                    .show();
+            return;
+        }
         EditText input = buildPinField();
         new AlertDialog.Builder(this)
                 .setTitle(R.string.vault_enter_pin)

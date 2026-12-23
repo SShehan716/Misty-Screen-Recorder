@@ -2,6 +2,7 @@ package com.ss.Misty_Screen_Recoder_lite;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.SystemClock;
 import android.util.Base64;
 
 import java.security.SecureRandom;
@@ -21,6 +22,12 @@ public final class PinManager {
     private static final String KEY_HASH = "pin_hash";
     private static final int ITERATIONS = 12000;
     private static final int KEY_LENGTH_BITS = 256;
+
+    private static final String KEY_FAILS = "pin_fails";
+    private static final String KEY_LOCK_UNTIL = "pin_lock_until_elapsed";
+    private static final int FREE_ATTEMPTS = 5;
+    private static final long FIRST_LOCK_MS = 30_000;
+    private static final long MAX_LOCK_MS = 60 * 60_000;
 
     private PinManager() {
     }
@@ -43,7 +50,49 @@ public final class PinManager {
                 .apply();
     }
 
+    /** Wait after the given number of wrong PINs in a row: none for 4, then 30 s, doubling up to 1 h. */
+    static long lockDurationMs(int fails) {
+        if (fails < FREE_ATTEMPTS) return 0;
+        int doublings = Math.min(fails - FREE_ATTEMPTS, 10);
+        return Math.min(FIRST_LOCK_MS << doublings, MAX_LOCK_MS);
+    }
+
+    /**
+     * Milliseconds until another PIN may be tried; 0 if now. Uses time since
+     * boot, so changing the clock doesn't help; after a reboot the full wait
+     * starts again.
+     */
+    public static long lockRemainingMs(Context context) {
+        SharedPreferences p = prefs(context);
+        long duration = lockDurationMs(p.getInt(KEY_FAILS, 0));
+        long until = p.getLong(KEY_LOCK_UNTIL, 0);
+        if (duration == 0 || until == 0) return 0;
+        long now = SystemClock.elapsedRealtime();
+        if (until - now > duration) {
+            p.edit().putLong(KEY_LOCK_UNTIL, now + duration).commit();
+            return duration;
+        }
+        return Math.max(0, until - now);
+    }
+
+    /** Always false while locked out. */
     public static boolean verifyPin(Context context, String pin) {
+        if (lockRemainingMs(context) > 0) return false;
+        boolean ok = matches(context, pin);
+        SharedPreferences p = prefs(context);
+        if (ok) {
+            p.edit().remove(KEY_FAILS).remove(KEY_LOCK_UNTIL).apply();
+        } else {
+            int fails = p.getInt(KEY_FAILS, 0) + 1;
+            // commit: killing the app must not undo the count
+            p.edit().putInt(KEY_FAILS, fails)
+                    .putLong(KEY_LOCK_UNTIL, SystemClock.elapsedRealtime() + lockDurationMs(fails))
+                    .commit();
+        }
+        return ok;
+    }
+
+    private static boolean matches(Context context, String pin) {
         SharedPreferences p = prefs(context);
         String saltB64 = p.getString(KEY_SALT, null);
         String hashB64 = p.getString(KEY_HASH, null);

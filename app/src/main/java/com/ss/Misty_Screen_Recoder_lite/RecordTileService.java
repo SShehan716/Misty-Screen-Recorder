@@ -10,6 +10,8 @@ import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 
+import androidx.preference.PreferenceManager;
+
 import com.hbisoft.hbrecorder.ScreenRecordService;
 
 /**
@@ -17,12 +19,12 @@ import com.hbisoft.hbrecorder.ScreenRecordService;
  *
  * Start: Android requires the system screen-capture consent dialog for every
  * MediaProjection session, and that needs an Activity. The tile launches
- * MainActivity with {@link #ACTION_START_FROM_TILE}; MainActivity (the sole
- * owner of the HBRecorder) asks for consent, starts recording with the saved
- * quality and moves itself to the back so the user lands in their game again.
+ * MainActivity with {@link #ACTION_START_FROM_TILE}; MainActivity asks for
+ * consent, hands the result to {@link RecordingController} (which owns the
+ * HBRecorder) and moves itself to the back so the user lands in their game.
  *
- * Stop: stops ScreenRecordService directly, exactly like the Stop button in
- * the recording notification. MainActivity's HBRecorder callbacks still fire.
+ * Stop: {@link RecordingController#stop()}, which stops ScreenRecordService
+ * like the notification's Stop action; the controller's callbacks still fire.
  */
 public class RecordTileService extends TileService {
 
@@ -98,7 +100,14 @@ public class RecordTileService extends TileService {
     public void onClick() {
         super.onClick();
         if (isRecording(this)) {
-            stopService(new Intent(this, ScreenRecordService.class));
+            RecordingController.get(this).stop();
+            updateTile(false);
+            return;
+        }
+        if (consumeStaleSession(this)) {
+            // A recording was running when the app process died, so nobody
+            // could update the tile and it kept saying "Recording". The user
+            // meant "stop": just correct the tile instead of starting anew.
             updateTile(false);
             return;
         }
@@ -107,6 +116,29 @@ public class RecordTileService extends TileService {
         } else {
             launchRecorder();
         }
+    }
+
+    private static final String KEY_SESSION_ACTIVE = "tile_recording_session_active";
+
+    /**
+     * Marks whether a recording session is running. Set on start and cleared
+     * on completion or error by RecordingController; if the process dies in
+     * between, it stays set, which is how a stale "Recording" tile is detected.
+     * (The tile's own state can't be used: SystemUI calls onStartListening,
+     * which resyncs it, before onClick.)
+     */
+    static void setSessionActive(Context context, boolean active) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putBoolean(KEY_SESSION_ACTIVE, active).apply();
+    }
+
+    /** True (once) if a session was marked active but nothing is recording. */
+    private static boolean consumeStaleSession(Context context) {
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(KEY_SESSION_ACTIVE, false)) {
+            return false;
+        }
+        setSessionActive(context, false);
+        return true;
     }
 
     private void launchRecorder() {

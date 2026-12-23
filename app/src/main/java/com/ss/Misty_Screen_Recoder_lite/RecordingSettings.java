@@ -76,7 +76,9 @@ public final class RecordingSettings {
         }
         if (schema < 4) {
             // v4: WebM/VP8 is gone (the recorder's AAC audio can't be stored in it).
-            if (p.getString(KEY_ADV_ENCODER, "").contains("VP8")) e.remove(KEY_ADV_ENCODER);
+            // H.263 is too: it can't encode even the smallest size offered (480p).
+            String encoder = p.getString(KEY_ADV_ENCODER, "");
+            if (encoder.contains("VP8") || encoder.contains("H.263")) e.remove(KEY_ADV_ENCODER);
             if (p.getString(KEY_ADV_OUTPUT_FORMAT, "").contains("WebM")) e.remove(KEY_ADV_OUTPUT_FORMAT);
         }
         e.putInt(KEY_SCHEMA, SCHEMA_VERSION).apply();
@@ -236,7 +238,7 @@ public final class RecordingSettings {
         int[] fallback = orientedSize(shortSide, portrait);
         DisplayManager dm = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
         Display display = dm != null ? dm.getDisplay(Display.DEFAULT_DISPLAY) : null;
-        if (display == null || "H263".equals(encoder)) return fallback;
+        if (display == null) return fallback;
         DisplayMetrics m = new DisplayMetrics();
         display.getRealMetrics(m);
         int[] size = screenShapedSize(shortSide, portrait, m.widthPixels, m.heightPixels);
@@ -302,7 +304,6 @@ public final class RecordingSettings {
     static String toTechnicalEncoder(String label) {
         if (label == null) return "H264";
         if (label.contains("H.265") || label.contains("H265") || label.contains("HEVC")) return "HEVC";
-        if (label.contains("H.263") || label.contains("H263")) return "H263";
         return "H264";
     }
 

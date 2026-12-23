@@ -1,7 +1,7 @@
 {
   "app/build.gradle": {
-    "mtime": 1784213365.3729684,
-    "ast_hash": "1658ef375cb1f4c905a8d616e75337d5",
+    "mtime": 1798039732.5772843,
+    "ast_hash": "494e192827e02a0f0accb7721cf8a43f",
     "semantic_hash": ""
   },
   "app/release/output-metadata.json": {
@@ -30,8 +30,8 @@
     "semantic_hash": "81e4ad0edcb994c53402731faafbba87"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java": {
-    "mtime": 1798039507.0831697,
-    "ast_hash": "247939bf77507810f864df240a3b04d8",
+    "mtime": 1798039732.576498,
+    "ast_hash": "61d14f89bf0c52b0342c04a9fd33dd15",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MyApplication.java": {

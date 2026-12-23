@@ -45,11 +45,11 @@ import static com.hbisoft.hbrecorder.Constants.MAX_FILE_SIZE_REACHED_ERROR;
  */
 public class MainActivity extends AppCompatActivity implements RecordingController.Ui {
     private static final int SCREEN_RECORD_REQUEST_CODE = 1000;
-    private static final int PERMISSION_REQUEST_CODE = 1001;
-    private static final int MIC_FOR_START_REQUEST_CODE = 1002;
-    private static final int NOTIFICATION_PERMISSION_REQUEST_CODE = 2001;
+    private static final int START_PERMISSIONS_REQUEST_CODE = 1001;
     private static final int OVERLAY_PERMISSION_REQUEST_CODE = 5678;
     private static final String STATE_MOVE_TO_BACK = "move_to_back_on_start";
+    private static final String STATE_START_AFTER_OVERLAY = "start_after_overlay";
+    private static final String PREF_ASKED_NOTIFICATIONS = "asked_notification_permission";
 
     private RecordingController recording;
     private Button startbtn;
@@ -60,6 +60,8 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     // True while a Quick Settings tile start is in flight: once recording
     // starts we move the task back so the user returns to their game.
     private boolean moveToBackOnStart = false;
+    // START is waiting for the user to come back from the overlay permission screen
+    private boolean startAfterOverlay = false;
 
     private AlertDialog overlayPermissionDialog;
     private ChipGroup dockOptionGroup;
@@ -80,21 +82,12 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         if (savedInstanceState != null) {
             // e.g. rotated between consent and the recording actually starting
             moveToBackOnStart = savedInstanceState.getBoolean(STATE_MOVE_TO_BACK, false);
+            startAfterOverlay = savedInstanceState.getBoolean(STATE_START_AFTER_OVERLAY, false);
         }
         if (!recording.isRecording()) {
             // The user is looking at the real state now; a session left over
             // from a killed process must not swallow their next tile tap.
             RecordTileService.setSessionActive(this, false);
-        }
-
-        // Launched from the Quick Settings tile with everything already granted:
-        // skip the permission/overlay prompts and go straight to the consent dialog.
-        boolean tileAutoStart = isTileStartIntent(getIntent()) && hasTileStartPermissions();
-        if (isTileStartIntent(getIntent()) && !tileAutoStart) {
-            showLongToast(getString(R.string.tile_needs_permissions));
-        }
-        if (!tileAutoStart) {
-            requestAllPermissions();
         }
 
         startbtn = findViewById(R.id.button_start);
@@ -109,10 +102,9 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         setupTabs();
         setupDockOption();
 
-        if (tileAutoStart) {
+        // savedInstanceState: a recreated activity keeps the old intent; don't start twice
+        if (savedInstanceState == null && isTileStartIntent(getIntent())) {
             startFromTile();
-        } else if (!isTileStartIntent(getIntent())) {
-            checkOverlayPermissionOnStart();
         }
     }
 
@@ -193,24 +185,12 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         super.onNewIntent(intent);
         setIntent(intent);
         if (isTileStartIntent(intent)) {
-            if (hasTileStartPermissions()) {
-                startFromTile();
-            } else {
-                showLongToast(getString(R.string.tile_needs_permissions));
-                requestAllPermissions();
-            }
+            startFromTile();
         }
     }
 
     private static boolean isTileStartIntent(@Nullable Intent intent) {
         return intent != null && RecordTileService.ACTION_START_FROM_TILE.equals(intent.getAction());
-    }
-
-    /** Permissions without which nothing can be recorded. The mic isn't one: see startWithMicCheck(). */
-    private boolean hasTileStartPermissions() {
-        return Build.VERSION.SDK_INT > Build.VERSION_CODES.P
-                || ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                == PackageManager.PERMISSION_GRANTED;
     }
 
     /** Tile tap: show the system consent dialog, then record with saved settings. */
@@ -219,26 +199,7 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             return;
         }
         moveToBackOnStart = true;
-        startWithMicCheck();
-    }
-
-    private void requestAllPermissions() {
-        ArrayList<String> permissionsToRequest = new ArrayList<>();
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.RECORD_AUDIO);
-        }
-        // Declared only up to Android 9 (maxSdkVersion 28); asking on 10 is always denied
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(Manifest.permission.POST_NOTIFICATIONS);
-        }
-        if (!permissionsToRequest.isEmpty()) {
-            ActivityCompat.requestPermissions(this, permissionsToRequest.toArray(new String[0]), PERMISSION_REQUEST_CODE);
-        }
+        beginStart();
     }
 
     // ---- Start / stop --------------------------------------------------------
@@ -249,28 +210,65 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             recording.stop();
             updateButton();
         } else {
-            startWithMicCheck();
+            beginStart();
         }
     }
 
     /**
-     * Asks for the mic permission (needed for system audio too) if audio is on.
-     * If the user says no, the recording still starts, without sound.
+     * START or tile tap. Permissions are asked for here, when the user can see
+     * why, rather than all at once on first launch.
      */
-    private void startWithMicCheck() {
+    private void beginStart() {
         if (!recording.hasRoomToRecord()) {
             moveToBackOnStart = false;
             showRecordingErrorDialog(getString(R.string.low_storage_title), getString(R.string.low_storage_message), null);
             return;
         }
-        boolean audioOn = PreferenceManager.getDefaultSharedPreferences(this)
-                .getBoolean(RecordingSettings.KEY_AUDIO_ENABLED, true);
-        if (audioOn && ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-                != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, MIC_FOR_START_REQUEST_CODE);
-        } else {
-            requestScreenCapture();
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        ArrayList<String> missing = new ArrayList<>();
+        // Needed for system audio too. If refused, the recording has no sound.
+        if (prefs.getBoolean(RecordingSettings.KEY_AUDIO_ENABLED, true) && !isGranted(Manifest.permission.RECORD_AUDIO)) {
+            missing.add(Manifest.permission.RECORD_AUDIO);
         }
+        if (needsStoragePermission()) {
+            missing.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
+        // Optional (the recording controls notification), so ask only once
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !isGranted(Manifest.permission.POST_NOTIFICATIONS)
+                && !prefs.getBoolean(PREF_ASKED_NOTIFICATIONS, false)) {
+            prefs.edit().putBoolean(PREF_ASKED_NOTIFICATIONS, true).apply();
+            missing.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (missing.isEmpty()) {
+            continueStart();
+        } else {
+            ActivityCompat.requestPermissions(this, missing.toArray(new String[0]), START_PERMISSIONS_REQUEST_CODE);
+        }
+    }
+
+    private boolean isGranted(String permission) {
+        return ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Android 9 and older can't save a video without it. */
+    private boolean needsStoragePermission() {
+        return Build.VERSION.SDK_INT <= Build.VERSION_CODES.P && !isGranted(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+    }
+
+    /** Permission questions are answered: offer the floating controls, then the consent dialog. */
+    private void continueStart() {
+        if (needsStoragePermission()) {
+            moveToBackOnStart = false;
+            showRecordingErrorDialog(getString(R.string.storage_permission_title), getString(R.string.storage_permission_message), null);
+            return;
+        }
+        // A tile recording has no floating controls
+        if (!moveToBackOnStart && RecordingSettings.isDockEnabled(this) && !canDrawOverlays()) {
+            startAfterOverlay = true;
+            showOverlayPermissionDialog();
+            return;
+        }
+        requestScreenCapture();
     }
 
     /**
@@ -301,12 +299,6 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             if (resultCode == RESULT_OK && data != null) {
                 recording.start(resultCode, data, moveToBackOnStart);
                 startbtn.setText(R.string.stop_recording);
-                // RecordingController shows the floating controls on start if
-                // the user chose "Show"; ask for the overlay permission if
-                // that needs it (not on a tile start, the user is mid-game).
-                if (!moveToBackOnStart && RecordingSettings.isDockEnabled(this) && !canDrawOverlays()) {
-                    showOverlayPermissionDialog();
-                }
             } else {
                 recording.onConsentCancelled();
                 updateButton();
@@ -318,14 +310,11 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             }
         } else if (requestCode == OVERLAY_PERMISSION_REQUEST_CODE) {
             if (canDrawOverlays()) {
-                if (overlayPermissionDialog != null && overlayPermissionDialog.isShowing()) {
-                    overlayPermissionDialog.dismiss();
-                    overlayPermissionDialog = null;
-                }
-                recording.showDockIfEnabled();
-            } else if (overlayPermissionDialog != null && overlayPermissionDialog.isShowing()) {
-                Toast.makeText(this, "Permission not granted. Please enable it to use floating controls.", Toast.LENGTH_LONG).show();
+                recording.showDockIfEnabled(); // turned on during a recording
+            } else {
+                hideDockWithoutPermission();
             }
+            resumeStartAfterOverlay();
         }
     }
 
@@ -440,27 +429,11 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == MIC_FOR_START_REQUEST_CODE) {
-            // Empty results mean the request was interrupted, not answered
-            if (grantResults.length > 0) requestScreenCapture();
-            else moveToBackOnStart = false;
-            return;
-        }
-        if (requestCode != PERMISSION_REQUEST_CODE && requestCode != NOTIFICATION_PERMISSION_REQUEST_CODE) {
-            return;
-        }
-        for (int i = 0; i < permissions.length && i < grantResults.length; i++) {
-            if (grantResults[i] == PackageManager.PERMISSION_GRANTED) continue;
-            String denied = permissions[i];
-            if (Manifest.permission.POST_NOTIFICATIONS.equals(denied)) {
-                showLongToast("Notification permission denied. Please enable it in settings for full functionality.");
-            } else if (Manifest.permission.RECORD_AUDIO.equals(denied)) {
-                showLongToast("RECORD_AUDIO permission denied.");
-            } else if (Manifest.permission.WRITE_EXTERNAL_STORAGE.equals(denied)) {
-                showLongToast("WRITE_EXTERNAL_STORAGE permission denied.");
-            } else {
-                showLongToast("Permission denied: " + denied);
-            }
+        if (requestCode != START_PERMISSIONS_REQUEST_CODE) return;
+        if (grantResults.length > 0) {
+            continueStart();
+        } else {
+            moveToBackOnStart = false; // interrupted, not answered
         }
     }
 
@@ -473,31 +446,32 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     private void showOverlayPermissionDialog() {
         if (isFinishing() || isDestroyed()) return;
         overlayPermissionDialog = new AlertDialog.Builder(this)
-                .setTitle("Permission Required")
-                .setMessage("This app needs 'Display over other apps' permission to show the floating recording controls. Please enable this permission to use all features.")
+                .setTitle(R.string.overlay_permission_title)
+                .setMessage(R.string.overlay_permission_message)
                 .setCancelable(false)
-                .setPositiveButton("Enable Permission", (dialog, which) -> {
+                .setPositiveButton(R.string.overlay_permission_allow, (dialog, which) -> {
                     Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                             Uri.parse("package:" + getPackageName()));
                     startActivityForResult(intent, OVERLAY_PERMISSION_REQUEST_CODE);
                 })
-                .setNegativeButton("Cancel", (dialog, which) -> {
-                    dialog.dismiss();
-                    overlayPermissionDialog = null;
-                    Toast.makeText(this, "Some features may not work without overlay permission", Toast.LENGTH_LONG).show();
+                .setNegativeButton(R.string.overlay_permission_skip, (dialog, which) -> {
+                    hideDockWithoutPermission();
+                    resumeStartAfterOverlay();
                 })
                 .create();
         overlayPermissionDialog.show();
     }
 
-    private void checkOverlayPermissionOnStart() {
-        // Only needed for the floating controls; don't ask if they're hidden.
-        if (RecordingSettings.isDockEnabled(this) && !canDrawOverlays()) {
-            // Let the screen finish loading first
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if (!canDrawOverlays()) showOverlayPermissionDialog();
-            }, 1000);
-        }
+    /** "Show" can't work without the permission; switch to "Hide" so we don't ask every time. */
+    private void hideDockWithoutPermission() {
+        RecordingSettings.setDockEnabled(this, false);
+        syncDockOption();
+    }
+
+    private void resumeStartAfterOverlay() {
+        if (!startAfterOverlay) return;
+        startAfterOverlay = false;
+        requestScreenCapture();
     }
 
     // ---- Lifecycle -------------------------------------------------------------------
@@ -521,6 +495,7 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putBoolean(STATE_MOVE_TO_BACK, moveToBackOnStart);
+        outState.putBoolean(STATE_START_AFTER_OVERLAY, startAfterOverlay);
     }
 
     @Override

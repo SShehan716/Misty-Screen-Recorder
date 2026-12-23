@@ -90,7 +90,6 @@ public class AdvancedSettingsFragment extends Fragment {
         ArrayList<String> encoders = new ArrayList<>();
         for (String format : supportedFormats) {
             if (format.equals("MPEG_4")) encoders.add("H264");
-            if (format.equals("THREE_GPP")) encoders.add("H263");
         }
         if (encoders.isEmpty()) encoders.add("H264"); // fallback
         
@@ -443,9 +442,6 @@ public class AdvancedSettingsFragment extends Fragment {
                     break;
                 case "H265":
                     userFriendlyEncoders.add("H.265 (Better Compression)");
-                    break;
-                case "H263":
-                    userFriendlyEncoders.add("H.263 (Legacy Support)");
                     break;
                 default:
                     userFriendlyEncoders.add(encoder); // Keep original if unknown

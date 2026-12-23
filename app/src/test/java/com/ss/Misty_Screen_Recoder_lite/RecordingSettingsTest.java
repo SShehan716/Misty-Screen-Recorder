@@ -45,7 +45,7 @@ public class RecordingSettingsTest {
     public void encoderAndFormatLabels_mapToRecorderValues() {
         assertEquals("H264", RecordingSettings.toTechnicalEncoder("H.264 (Best Compatibility)"));
         assertEquals("H264", RecordingSettings.toTechnicalEncoder("VP8 (Web Optimized)"));
-        assertEquals("H263", RecordingSettings.toTechnicalEncoder("H.263 (Legacy Support)"));
+        assertEquals("H264", RecordingSettings.toTechnicalEncoder("H.263 (Legacy Support)"));
         assertEquals("HEVC", RecordingSettings.toTechnicalEncoder("H.265 (Better Compression)"));
 
         assertEquals("MPEG_4", RecordingSettings.toTechnicalFormat("MP4 (Best Quality)"));

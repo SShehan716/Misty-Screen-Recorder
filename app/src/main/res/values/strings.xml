@@ -46,6 +46,13 @@
         <item quantity="other">%d unsaved recordings were added to My Recordings</item>
     </plurals>
 
+    <string name="storage_permission_title">Storage permission needed</string>
+    <string name="storage_permission_message">Recordings can\'t be saved without the storage permission. Allow it in the app\'s settings, then try again.</string>
+    <string name="overlay_permission_title">Show floating controls?</string>
+    <string name="overlay_permission_message">To show a pause and stop bubble while you record, allow this app to display over other apps. Without it you can stop from the notification or the Quick Settings tile.</string>
+    <string name="overlay_permission_allow">Allow</string>
+    <string name="overlay_permission_skip">Not now</string>
+
     <!-- Recordings library -->
     <string name="my_recordings">My Recordings</string>
     <string name="no_recordings">No recordings yet.\nHit START and your videos will show up here.</string>
@@ -123,5 +130,4 @@
     <string name="tile_subtitle_recording">Recording · tap to stop</string>
     <string name="tile_desc_start">Start screen recording</string>
     <string name="tile_desc_stop">Stop screen recording</string>
-    <string name="tile_needs_permissions">Grant the requested permissions, then tap the tile again</string>
 </resources>

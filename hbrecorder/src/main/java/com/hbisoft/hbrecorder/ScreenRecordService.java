@@ -118,6 +118,8 @@ public class ScreenRecordService extends Service {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean recordingStarted = false;
     private boolean recordingPaused = false;
+    /** One failure can surface several times (video and audio encoder); report the first only. */
+    private boolean errorReported = false;
     // Elapsed time shown in the notification, excluding pauses
     private long recordedMs = 0;
     private long runningSinceMs = 0;
@@ -346,6 +348,8 @@ public class ScreenRecordService extends Service {
                             // Benign error b/c recording is too short and has no frames. See SO: https://stackoverflow.com/questions/40616466/mediarecorder-stop-failed-1007
                             return;
                         }
+                        if (errorReported) return;
+                        errorReported = true;
                         ResultReceiver receiver = intent.getParcelableExtra(ScreenRecordService.BUNDLED_LISTENER);
                         Bundle bundle = new Bundle();
                         bundle.putInt(ERROR_KEY, SETTINGS_ERROR);
@@ -858,13 +862,13 @@ public class ScreenRecordService extends Service {
         if (internalTempVideo == null || !internalTempVideo.exists() || internalTempVideo.length() == 0) {
             Log.e(TAG, "muxInternalAudio: temp video missing, nothing to write");
             deleteTempFiles();
-            if (recordingStarted) sendError(GENERAL_ERROR, "Nothing was recorded");
+            if (recordingStarted && !errorReported) sendError(GENERAL_ERROR, "Nothing was recorded");
             return;
         }
         if (!AvMuxer.isReadable(internalTempVideo.getAbsolutePath())) {
             // Stopped before the first frame was written: there is no video
             deleteTempFiles();
-            if (recordingStarted) sendError(GENERAL_ERROR, "Nothing was recorded");
+            if (recordingStarted && !errorReported) sendError(GENERAL_ERROR, "Nothing was recorded");
             return;
         }
 

@@ -47,6 +47,14 @@ public class InternalAudioCapture {
     private long totalFrames = 0;
     private boolean hasWrittenAudio = false;
 
+    // Wall-clock bookkeeping so the audio timeline stays as long as the video
+    // one even if capture stalls (e.g. nothing is playing on some devices).
+    private long startNanos;
+    private long pausedNanos = 0;
+    private long pauseStartedNanos = 0;
+    /** Gaps shorter than this are normal scheduling jitter, not missing audio. */
+    private static final long MAX_DRIFT_US = 100_000;
+
     public InternalAudioCapture(MediaProjection mediaProjection, boolean includeMic,
                                 int sampleRate, int bitrate, File outputFile) {
         this.mediaProjection = mediaProjection;
@@ -122,25 +130,48 @@ public class InternalAudioCapture {
         }
 
         running = true;
+        startNanos = System.nanoTime();
         captureThread = new Thread(this::captureLoop, "InternalAudioCapture");
         captureThread.start();
         Log.d(TAG, "Internal audio capture started (mic mixed: " + (micRecord != null) + ")");
     }
 
-    public void pause() {
+    public synchronized void pause() {
+        if (paused) return;
+        pauseStartedNanos = System.nanoTime();
         paused = true;
     }
 
-    public void resume() {
+    public synchronized void resume() {
+        if (!paused) return;
+        pausedNanos += System.nanoTime() - pauseStartedNanos;
         paused = false;
+    }
+
+    /** Microseconds of un-paused recording since start, i.e. the video timeline. */
+    private synchronized long activeElapsedUs() {
+        long now = paused ? pauseStartedNanos : System.nanoTime();
+        return (now - startNanos - pausedNanos) / 1000;
+    }
+
+    /**
+     * Stops capturing new audio without waiting. Call before the projection is
+     * torn down; then call {@link #stop()} (off the main thread) to finish the file.
+     */
+    public void requestStop() {
+        running = false;
+        // Stopping the records makes a blocked read() return, so the capture
+        // thread can finish the file instead of racing release().
+        stopQuietly(playbackRecord);
+        stopQuietly(micRecord);
     }
 
     /** Stops capture and finalizes the audio file. Blocks until done. */
     public void stop() {
-        running = false;
+        requestStop();
         if (captureThread != null) {
             try {
-                captureThread.join(4000);
+                captureThread.join(30_000);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
@@ -162,7 +193,12 @@ public class InternalAudioCapture {
         try {
             while (running) {
                 int shortsRead = readFully(playbackRecord, playbackBuf);
-                if (shortsRead <= 0) continue;
+                if (shortsRead <= 0) {
+                    // A dead record fails immediately; don't spin until stop.
+                    // The gap is padded with silence once data (or the end) comes.
+                    Thread.sleep(20);
+                    continue;
+                }
 
                 if (micRecord != null) {
                     int micShorts = readFully(micRecord, micBuf, shortsRead / CHANNELS);
@@ -180,33 +216,89 @@ public class InternalAudioCapture {
                     continue;
                 }
 
-                int inputIndex = encoder.dequeueInputBuffer(10_000);
-                if (inputIndex >= 0) {
-                    ByteBuffer input = encoder.getInputBuffer(inputIndex);
-                    if (input != null) {
-                        input.clear();
-                        input.asShortBuffer().put(playbackBuf, 0, shortsRead);
-                        long pts = totalFrames * 1_000_000L / sampleRate;
-                        encoder.queueInputBuffer(inputIndex, 0, shortsRead * 2, pts, 0);
-                        totalFrames += shortsRead / CHANNELS;
-                    }
+                // If capture delivered less audio than real time has passed
+                // (a stall), pad with silence so later sound stays in sync.
+                long framesRead = shortsRead / CHANNELS;
+                long expectedStartUs = activeElapsedUs() - framesToUs(framesRead);
+                long missingUs = expectedStartUs - framesToUs(totalFrames);
+                if (missingUs > MAX_DRIFT_US) {
+                    queueSilence(missingUs * sampleRate / 1_000_000L, info);
                 }
-                drainEncoder(info, false);
+
+                queuePcm(playbackBuf, shortsRead, info);
+            }
+
+            // Pad a trailing stall (e.g. nothing played since the last sound)
+            // so the audio track ends with the video instead of early.
+            long tailMissingUs = activeElapsedUs() - framesToUs(totalFrames);
+            if (tailMissingUs > MAX_DRIFT_US) {
+                queueSilence(tailMissingUs * sampleRate / 1_000_000L, info);
             }
 
             // Signal end of stream and drain what's left
-            int inputIndex = encoder.dequeueInputBuffer(10_000);
-            if (inputIndex >= 0) {
-                long pts = totalFrames * 1_000_000L / sampleRate;
-                encoder.queueInputBuffer(inputIndex, 0, 0, pts, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+            int inputIndex;
+            while ((inputIndex = encoder.dequeueInputBuffer(10_000)) < 0) {
+                drainEncoder(info, false);
             }
+            encoder.queueInputBuffer(inputIndex, 0, 0, framesToUs(totalFrames),
+                    MediaCodec.BUFFER_FLAG_END_OF_STREAM);
             drainEncoder(info, true);
         } catch (Exception e) {
             Log.e(TAG, "Capture loop failed: " + e.getMessage());
         }
     }
 
+    private long framesToUs(long frames) {
+        return frames * 1_000_000L / sampleRate;
+    }
+
+    /**
+     * Feeds interleaved PCM to the encoder. Waits for an input buffer instead
+     * of dropping the chunk: a dropped chunk shortens the audio timeline and
+     * pulls every later sound out of sync with the video.
+     */
+    private void queuePcm(short[] pcm, int shortCount, MediaCodec.BufferInfo info) {
+        int offset = 0;
+        while (offset < shortCount) {
+            int inputIndex = encoder.dequeueInputBuffer(10_000);
+            if (inputIndex < 0) {
+                drainEncoder(info, false);
+                continue;
+            }
+            ByteBuffer input = encoder.getInputBuffer(inputIndex);
+            if (input == null) continue;
+            input.clear();
+            int count = Math.min(shortCount - offset, input.remaining() / 2);
+            count -= count % CHANNELS;
+            input.asShortBuffer().put(pcm, offset, count);
+            encoder.queueInputBuffer(inputIndex, 0, count * 2, framesToUs(totalFrames), 0);
+            totalFrames += count / CHANNELS;
+            offset += count;
+            drainEncoder(info, false);
+        }
+    }
+
+    private void queueSilence(long frames, MediaCodec.BufferInfo info) {
+        short[] silence = new short[FRAMES_PER_CHUNK * CHANNELS];
+        while (frames > 0) {
+            int chunk = (int) Math.min(frames, FRAMES_PER_CHUNK);
+            queuePcm(silence, chunk * CHANNELS, info);
+            frames -= chunk;
+        }
+    }
+
+    private static void stopQuietly(AudioRecord record) {
+        try {
+            if (record != null && record.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+                record.stop();
+            }
+        } catch (Exception ignored) {
+            // released or never started
+        }
+    }
+
     private void drainEncoder(MediaCodec.BufferInfo info, boolean untilEos) {
+        int idleTries = 0;
         while (true) {
             int outIndex = encoder.dequeueOutputBuffer(info, untilEos ? 10_000 : 0);
             if (outIndex == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
@@ -224,8 +316,8 @@ public class InternalAudioCapture {
                 if (eos) return;
             } else {
                 if (!untilEos) return;
-                if (outIndex == MediaCodec.INFO_TRY_AGAIN_LATER) {
-                    // keep waiting for EOS a little while; bail if encoder is idle
+                if (outIndex == MediaCodec.INFO_TRY_AGAIN_LATER && ++idleTries > 100) {
+                    // ~1s without output while waiting for EOS: give up
                     return;
                 }
             }
@@ -255,7 +347,7 @@ public class InternalAudioCapture {
     private void release() {
         try {
             if (playbackRecord != null) {
-                playbackRecord.stop();
+                stopQuietly(playbackRecord);
                 playbackRecord.release();
                 playbackRecord = null;
             }
@@ -264,7 +356,7 @@ public class InternalAudioCapture {
         }
         try {
             if (micRecord != null) {
-                micRecord.stop();
+                stopQuietly(micRecord);
                 micRecord.release();
                 micRecord = null;
             }

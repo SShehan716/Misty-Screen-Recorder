@@ -9,12 +9,14 @@ import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
+import android.util.AtomicFile;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,6 +36,7 @@ import java.util.concurrent.Executors;
 public class VaultManager {
     private static final String TAG = "VaultManager";
     private static final String VAULT_DIR = "vault";
+    private static final String PARTIAL_SUFFIX = ".partial";
     private static final String INDEX_FILE = "vault_index.json";
 
     private static VaultManager instance;
@@ -93,18 +96,9 @@ public class VaultManager {
 
     public synchronized List<VaultItem> listItems() {
         List<VaultItem> items = new ArrayList<>();
-        File indexFile = getIndexFile();
-        if (!indexFile.exists()) return items;
         try {
-            byte[] data = new byte[(int) indexFile.length()];
-            try (FileInputStream in = new FileInputStream(indexFile)) {
-                int off = 0;
-                while (off < data.length) {
-                    int read = in.read(data, off, data.length - off);
-                    if (read < 0) break;
-                    off += read;
-                }
-            }
+            // Falls back to the previous index if a write was interrupted
+            byte[] data = new AtomicFile(getIndexFile()).readFully();
             JSONArray array = new JSONArray(new String(data, "UTF-8"));
             for (int i = 0; i < array.length(); i++) {
                 JSONObject obj = array.getJSONObject(i);
@@ -118,13 +112,41 @@ public class VaultManager {
                     items.add(item);
                 }
             }
+        } catch (FileNotFoundException e) {
+            // No index yet
         } catch (Exception e) {
             LogUtils.e(TAG, "Failed to read vault index: " + e.getMessage());
         }
+        addUnindexedVideos(items);
         return items;
     }
 
-    private synchronized void saveIndex(List<VaultItem> items) {
+    /** A video the index lost track of must still show up, or the user can't get it back. */
+    private void addUnindexedVideos(List<VaultItem> items) {
+        File[] files = getVaultDir(appContext).listFiles((dir, name) -> name.endsWith(".enc") || name.endsWith(".vid"));
+        if (files == null) return;
+        for (File file : files) {
+            boolean known = false;
+            for (VaultItem item : items) {
+                if (item.id.equals(file.getName())) {
+                    known = true;
+                    break;
+                }
+            }
+            if (known) continue;
+            VaultItem item = new VaultItem();
+            item.id = file.getName();
+            item.encrypted = file.getName().endsWith(".enc");
+            item.dateAdded = file.lastModified();
+            item.sizeBytes = file.length();
+            item.originalName = "recovered_" + item.dateAdded + ".mp4";
+            items.add(item);
+        }
+    }
+
+    private synchronized void saveIndex(List<VaultItem> items) throws IOException {
+        AtomicFile index = new AtomicFile(getIndexFile());
+        FileOutputStream out = null;
         try {
             JSONArray array = new JSONArray();
             for (VaultItem item : items) {
@@ -136,11 +158,12 @@ public class VaultManager {
                 obj.put("sizeBytes", item.sizeBytes);
                 array.put(obj);
             }
-            try (FileOutputStream out = new FileOutputStream(getIndexFile())) {
-                out.write(array.toString().getBytes("UTF-8"));
-            }
+            out = index.startWrite();
+            out.write(array.toString().getBytes("UTF-8"));
+            index.finishWrite(out);
         } catch (Exception e) {
-            LogUtils.e(TAG, "Failed to save vault index: " + e.getMessage());
+            if (out != null) index.failWrite(out);
+            throw new IOException("Could not save the vault index", e);
         }
     }
 
@@ -153,6 +176,8 @@ public class VaultManager {
     public void hideVideo(Uri sourceUri, String displayName, boolean encrypt, Callback callback) {
         executor.execute(() -> {
             File target = null;
+            File partial = null;
+            VaultItem added = null;
             try {
                 VaultItem item = new VaultItem();
                 item.id = UUID.randomUUID().toString() + (encrypt ? ".enc" : ".vid");
@@ -161,9 +186,12 @@ public class VaultManager {
                 item.dateAdded = System.currentTimeMillis();
 
                 target = item.getFile(appContext);
+                // Copied under another name so a half-written file never counts as a vault video
+                deletePartialCopies();
+                partial = new File(target.getPath() + PARTIAL_SUFFIX);
                 ContentResolver resolver = appContext.getContentResolver();
                 try (InputStream in = resolver.openInputStream(sourceUri);
-                     OutputStream out = new FileOutputStream(target)) {
+                     OutputStream out = new FileOutputStream(partial)) {
                     if (in == null) throw new IOException("Cannot open source video");
                     if (encrypt) {
                         VaultCrypto.encrypt(in, out);
@@ -171,7 +199,12 @@ public class VaultManager {
                         copy(in, out);
                     }
                 }
+                if (!partial.renameTo(target)) throw new IOException("Could not store the video");
                 item.sizeBytes = target.length();
+
+                // Index first: if the app dies after the original is gone, the video is still listed
+                added = item;
+                addToIndex(item);
 
                 // Remove the original from the gallery. If this fails we roll back
                 // so the user never gets a duplicate.
@@ -180,15 +213,17 @@ public class VaultManager {
                     throw new IOException("Could not remove the original video from the gallery");
                 }
 
-                List<VaultItem> items = listItems();
-                items.add(item);
-                saveIndex(items);
                 postSuccess(callback);
             } catch (Exception e) {
                 if (target != null && target.exists()) {
                     //noinspection ResultOfMethodCallIgnored
                     target.delete();
                 }
+                if (partial != null) {
+                    //noinspection ResultOfMethodCallIgnored
+                    partial.delete();
+                }
+                if (added != null) removeFromIndex(added.id);
                 LogUtils.e(TAG, "hideVideo failed: " + e.getMessage());
                 postError(callback, e.getMessage());
             }
@@ -325,13 +360,36 @@ public class VaultManager {
         }
     }
 
+    private void deletePartialCopies() {
+        File[] files = getVaultDir(appContext).listFiles((dir, name) -> name.endsWith(PARTIAL_SUFFIX));
+        if (files == null) return;
+        for (File f : files) {
+            //noinspection ResultOfMethodCallIgnored
+            f.delete();
+        }
+    }
+
+    private synchronized void addToIndex(VaultItem item) throws IOException {
+        List<VaultItem> items = new ArrayList<>();
+        for (VaultItem existing : listItems()) {
+            if (!existing.id.equals(item.id)) items.add(existing);
+        }
+        items.add(item);
+        saveIndex(items);
+    }
+
     private synchronized void removeFromIndex(String id) {
         List<VaultItem> items = listItems();
         List<VaultItem> remaining = new ArrayList<>();
         for (VaultItem item : items) {
             if (!item.id.equals(id)) remaining.add(item);
         }
-        saveIndex(remaining);
+        try {
+            saveIndex(remaining);
+        } catch (IOException e) {
+            // Harmless: entries without a file are skipped when listing
+            LogUtils.e(TAG, e.getMessage());
+        }
     }
 
     private static String guessMimeType(String name) {

@@ -1,7 +1,7 @@
 {
   "app/build.gradle": {
-    "mtime": 1784213365.3729684,
-    "ast_hash": "1658ef375cb1f4c905a8d616e75337d5",
+    "mtime": 1798039732.5772843,
+    "ast_hash": "494e192827e02a0f0accb7721cf8a43f",
     "semantic_hash": ""
   },
   "app/release/output-metadata.json": {
@@ -15,14 +15,14 @@
     "semantic_hash": "77c3923706165ac31d593bf5956842d7"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/AdvancedSettingsFragment.java": {
-    "mtime": 1796789340.7420416,
-    "ast_hash": "c5d61cd39c932a600a4e5e435574dd1e",
+    "mtime": 1798034683.5918105,
+    "ast_hash": "8656df1264f1d4087bca559480c134ac",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/FloatingDockService.java": {
-    "mtime": 1783960055.0775917,
-    "ast_hash": "918b5eb414a4a7370f91597a730ff31b",
-    "semantic_hash": "918b5eb414a4a7370f91597a730ff31b"
+    "mtime": 1796801107.0937343,
+    "ast_hash": "292ab165693711708a88c26411badade",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/LogUtils.java": {
     "mtime": 1752271054.4949384,
@@ -30,8 +30,8 @@
     "semantic_hash": "81e4ad0edcb994c53402731faafbba87"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java": {
-    "mtime": 1796789198.0950925,
-    "ast_hash": "712511c66e205300460803a8b30816f8",
+    "mtime": 1798039732.576498,
+    "ast_hash": "61d14f89bf0c52b0342c04a9fd33dd15",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MyApplication.java": {
@@ -40,13 +40,13 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PinManager.java": {
-    "mtime": 1783932467.0331671,
-    "ast_hash": "1e8ae83fa4b45b957d52a24e6bfbbf69",
-    "semantic_hash": "1e8ae83fa4b45b957d52a24e6bfbbf69"
+    "mtime": 1798034683.592925,
+    "ast_hash": "a9b362b46aa1787e6829af5f4ab2e96d",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/QuickSettingsFragment.java": {
-    "mtime": 1796788594.7011366,
-    "ast_hash": "68baffff17d7ce33f28c4ce32299618d",
+    "mtime": 1798034683.5900648,
+    "ast_hash": "adf44fbda864ad716e98149ad9fae85f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingItem.java": {
@@ -55,9 +55,9 @@
     "semantic_hash": "711eed9b82478cd3f34880e613010f4c"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsActivity.java": {
-    "mtime": 1783932628.6613152,
-    "ast_hash": "bb3c393a91ffef8f2f50ef3ca7f319eb",
-    "semantic_hash": "bb3c393a91ffef8f2f50ef3ca7f319eb"
+    "mtime": 1798034683.592411,
+    "ast_hash": "bb0f67d869e0e0afa6fd7c829c6f7f30",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsAdapter.java": {
     "mtime": 1783960987.2191784,
@@ -65,9 +65,9 @@
     "semantic_hash": "d70e96508ccd4fe020dea137b5532bd8"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java": {
-    "mtime": 1756538603.9487002,
-    "ast_hash": "c4760e66ba554e2786b5494ea6861541",
-    "semantic_hash": "c4760e66ba554e2786b5494ea6861541"
+    "mtime": 1796799891.39306,
+    "ast_hash": "c7bb3d19a5d326f4535621c0932e0ef9",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimActivity.java": {
     "mtime": 1783932692.4041862,
@@ -80,9 +80,9 @@
     "semantic_hash": "64dac38c4b640e9ad6b1350b5564adac"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultActivity.java": {
-    "mtime": 1783932667.850106,
-    "ast_hash": "8ed93afb29bce5bb771f96e6a4f7b2dd",
-    "semantic_hash": "8ed93afb29bce5bb771f96e6a4f7b2dd"
+    "mtime": 1798034683.5934508,
+    "ast_hash": "b697044ffa36732e85fb6eff69340e77",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultCrypto.java": {
     "mtime": 1783932452.8190084,
@@ -90,9 +90,9 @@
     "semantic_hash": "c6f04ba2fc270f45aa12ab37404cceae"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultManager.java": {
-    "mtime": 1783932514.8628526,
-    "ast_hash": "6c2c8d3c3885a583822bebcc77f6b352",
-    "semantic_hash": "6c2c8d3c3885a583822bebcc77f6b352"
+    "mtime": 1798034683.5939622,
+    "ast_hash": "3138b553955d028b2b63728f23719d30",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VideoPlayerActivity.java": {
     "mtime": 1783932555.1728017,
@@ -130,14 +130,14 @@
     "semantic_hash": "39bc525bcae4a710b2ff6036c3b5d06f"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/AvMuxer.java": {
-    "mtime": 1783963519.2361414,
-    "ast_hash": "272dd5cb2fe6ec97411de3419b2f4e5f",
-    "semantic_hash": "272dd5cb2fe6ec97411de3419b2f4e5f"
+    "mtime": 1798034586.2673447,
+    "ast_hash": "352572d6cf65b0fc152ebbba83a60e24",
+    "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Constants.java": {
-    "mtime": 1748324292.285706,
-    "ast_hash": "e406ca9de13e0b45896d6cbb18a376de",
-    "semantic_hash": "e406ca9de13e0b45896d6cbb18a376de"
+    "mtime": 1798034586.2664478,
+    "ast_hash": "8aee8992440a210a183b0ae5e11faf34",
+    "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Countdown.java": {
     "mtime": 1748324292.2857754,
@@ -150,9 +150,9 @@
     "semantic_hash": "f501e3d1f30c6e4741f17fc048090ad9"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorder.java": {
-    "mtime": 1748324292.285937,
-    "ast_hash": "544b3309bfc2d1cab68c3dce5c8e5ee2",
-    "semantic_hash": "544b3309bfc2d1cab68c3dce5c8e5ee2"
+    "mtime": 1798034586.267002,
+    "ast_hash": "c3fbce7681e0c25ef2b8281ca03d1b84",
+    "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderCodecInfo.java": {
     "mtime": 1748324292.2860394,
@@ -160,14 +160,14 @@
     "semantic_hash": "37093f6af09bcff6129031ec90f974f7"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderListener.java": {
-    "mtime": 1748324292.2861223,
-    "ast_hash": "4be689814c20357223d124f2366f56bf",
-    "semantic_hash": "4be689814c20357223d124f2366f56bf"
+    "mtime": 1798034586.2665334,
+    "ast_hash": "c259daf848fa547680c91117ff68e97a",
+    "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/InternalAudioCapture.java": {
-    "mtime": 1783963515.8989303,
-    "ast_hash": "857d7d202e84ec047bc2b16e10b1f526",
-    "semantic_hash": "857d7d202e84ec047bc2b16e10b1f526"
+    "mtime": 1798034586.2678616,
+    "ast_hash": "cfde4f8c387217ba284118c0b579c81f",
+    "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/MyListener.java": {
     "mtime": 1748324292.2861946,
@@ -180,9 +180,9 @@
     "semantic_hash": "b3b5222ae0051c2f0d3356b5cd2c0430"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/ScreenRecordService.java": {
-    "mtime": 1783963608.6086707,
-    "ast_hash": "7b1717bb24edfe1a803fe5618401826f",
-    "semantic_hash": "7b1717bb24edfe1a803fe5618401826f"
+    "mtime": 1798034586.2694094,
+    "ast_hash": "f58e8c8dc6cfee39b93178e78386110b",
+    "semantic_hash": ""
   },
   "hbrecorder/src/test/java/com/hbisoft/hbrecorder/ExampleUnitTest.java": {
     "mtime": 1748324292.286897,
@@ -215,13 +215,13 @@
     "semantic_hash": "a7b9ccc08cfeb553d0fca05e7ba00223"
   },
   "AUDIO_SOURCE_GUIDE.md": {
-    "mtime": 1754845915.4395454,
-    "ast_hash": "84dd9bde7bb0c316f5a417f89bb2a09b",
-    "semantic_hash": "84dd9bde7bb0c316f5a417f89bb2a09b"
+    "mtime": 1798035474.9833317,
+    "ast_hash": "47cbf18f9f2632ec50db927bb817e857",
+    "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796790115.0251944,
-    "ast_hash": "1e23aa7574b1f3376eae3b934c48f044",
+    "mtime": 1798039507.0848534,
+    "ast_hash": "2010d1eb7717cd45d1a458fada2b9e7e",
     "semantic_hash": ""
   },
   "License.txt": {
@@ -355,18 +355,38 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordTileService.java": {
-    "mtime": 1796789198.0944676,
-    "ast_hash": "ec655e144d297b89299d81e02f6a8bc5",
+    "mtime": 1796795801.5510945,
+    "ast_hash": "5188811d8dc68e9f0bc72913fd3bfcfd",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingSettings.java": {
-    "mtime": 1796789359.605002,
-    "ast_hash": "c0a669a1d30035fc29cd48ae6cb035a2",
+    "mtime": 1798034683.588205,
+    "ast_hash": "ee6d8833d7e5776ff2a83b08a175d485",
     "semantic_hash": ""
   },
   "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/RecordingSettingsTest.java": {
-    "mtime": 1796790103.1440954,
-    "ast_hash": "729bb7c440c3ab7f47410de4156d99de",
+    "mtime": 1798034683.5956259,
+    "ast_hash": "3974c866c03097b01aa7a57c5fb7065b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java": {
+    "mtime": 1798039507.082767,
+    "ast_hash": "82f446e6bf6b150eedae6e78032ac8da",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/FloatingDockFormatTest.java": {
+    "mtime": 1796801770.3914886,
+    "ast_hash": "a793084ebcb6630b418ba3eac35fa8eb",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/PinManagerTest.java": {
+    "mtime": 1798034683.5958638,
+    "ast_hash": "395b67c1145641a57abe90b6feec0fd3",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/UnsavedRecordings.java": {
+    "mtime": 1798034586.2695477,
+    "ast_hash": "12596e126dcf8c1950a41404a3584f8d",
     "semantic_hash": ""
   }
 }

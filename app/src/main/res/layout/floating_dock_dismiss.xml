@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drop target shown while the bubble is dragged: drop here to hide controls. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/dock_dismiss_circle"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@drawable/dock_dismiss_bg"
+        android:contentDescription="@string/dock_drag_hide"
+        android:padding="16dp"
+        android:src="@drawable/ic_close"
+        app:tint="#FFFFFF" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:shadowColor="#99000000"
+        android:shadowRadius="4"
+        android:text="@string/dock_drag_hide"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp" />
+</LinearLayout>

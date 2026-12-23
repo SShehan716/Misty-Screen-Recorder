@@ -18,6 +18,7 @@ import com.google.android.material.chip.ChipGroup;
 public class QuickSettingsFragment extends Fragment {
     private ChipGroup qualityChipGroup;
     private CheckBox audioCheckbox;
+    private ChipGroup audioSourceGroup;
     private Chip hdChip;
     private Chip sdChip;
     private OnSettingsChangedListener listener;
@@ -52,8 +53,51 @@ public class QuickSettingsFragment extends Fragment {
         hdChip.setChipIconVisible(false);
         // Restore the saved quality before listeners attach, so it isn't re-picked every time
         (RecordingSettings.isQuickHd(requireContext()) ? hdChip : sdChip).setChecked(true);
+        setupAudioSource(view);
         setupListeners();
         loadAudioPreference();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // The Advanced tab edits the same settings
+        loadAudioPreference();
+        syncAudioSource();
+    }
+
+    /** Mic / System audio / System + Mic; a single option (Android 9 and older) needs no choice. */
+    private void setupAudioSource(View view) {
+        audioSourceGroup = view.findViewById(R.id.audio_source_group);
+        String[] options = RecordingSettings.getAudioSourceOptions();
+        if (options.length < 2) {
+            audioSourceGroup.setVisibility(View.GONE);
+            return;
+        }
+        for (int i = 0; i < audioSourceGroup.getChildCount(); i++) {
+            Chip chip = (Chip) audioSourceGroup.getChildAt(i);
+            chip.setTag(options[i]);
+            chip.setText(options[i]);
+        }
+        syncAudioSource();
+        audioSourceGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty() || getContext() == null) return;
+            RecordingSettings.setAudioSource(getContext(), (String) group.findViewById(checkedIds.get(0)).getTag());
+        });
+    }
+
+    private void syncAudioSource() {
+        if (audioSourceGroup == null || audioSourceGroup.getVisibility() == View.GONE) return;
+        View match = audioSourceGroup.findViewWithTag(RecordingSettings.getAudioSource(requireContext()));
+        // Legacy values ("Voice Call") have no chip; leave none selected
+        if (match != null) audioSourceGroup.check(match.getId());
+        updateAudioSourceEnabled(audioCheckbox.isChecked());
+    }
+
+    private void updateAudioSourceEnabled(boolean enabled) {
+        for (int i = 0; i < audioSourceGroup.getChildCount(); i++) {
+            audioSourceGroup.getChildAt(i).setEnabled(enabled);
+        }
     }
 
     private void setupListeners() {
@@ -72,6 +116,7 @@ public class QuickSettingsFragment extends Fragment {
                 listener.onAudioChanged(isChecked);
             }
             saveAudioPreference(isChecked);
+            updateAudioSourceEnabled(isChecked);
         });
     }
 

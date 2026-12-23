@@ -1,21 +1,21 @@
-# Graph Report - Misty-Screen-Recoder(lite)  (2026-12-09)
+# Graph Report - Misty-Screen-Recoder(lite)  (2026-12-23)
 
 ## Corpus Check
-- 52 files · ~34,717 words
+- 56 files · ~35,292 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 742 nodes · 1589 edges · 45 communities (33 shown, 12 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 153 edges (avg confidence: 0.81)
+- 823 nodes · 1839 edges · 38 communities (30 shown, 8 thin omitted)
+- Extraction: 90% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 173 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `fe232dbd`
+- Built from commit: `cc3f07e1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- MainActivity Core Recording Flow
+- NotificationReceiver.java
 - Trim Utilities & Video Editing
 - File Naming & Output Watching
 - Recordings Library UI
@@ -23,16 +23,13 @@
 - App Init & PIN Security
 - Vault Encryption & Storage
 - Audio Source Guide & Project Docs
-- Advanced Settings Fragment
 - Trim Activity Playback
 - Quick Settings Fragment
 - App Launcher Icons (hdpi/xhdpi/xxhdpi)
-- Settings Activity & Preferences
 - Floating Dock Service
 - Recording Countdown Timer
 - ViewPager Adapter
 - Adaptive Icon Foreground Branding
-- Dock Command Notification Receiver
 - Log Utilities
 - Instrumented Test
 - Instrumented Test (duplicate)
@@ -46,41 +43,37 @@
 - Recordings Pipeline (docs hyperedge)
 - Play Store Icon & Brand Identity
 - Foreground Icon Recording Dot
-- Trim Pipeline (docs hyperedge)
 - HBRecorder Error Constants
-- VideoPlayerActivity (docs)
-- .onCreate
 - Architecture
 - Implementation Plan - Resolve Advertising ID Declaration Conflict
 - .setOnClickListeners
-- .setupDropdowns
 - Walkthrough - Privacy Policy Alignment
 - HBRecorderListener
 - CLAUDE.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `MainActivity` - 96 edges
-2. `HBRecorder` - 57 edges
-3. `HBRecorderCodecInfo` - 39 edges
-4. `AdvancedSettingsFragment` - 29 edges
-5. `ScreenRecordService` - 28 edges
-6. `RecordingItem` - 24 edges
-7. `RecordingsActivity` - 24 edges
-8. `VaultActivity` - 22 edges
-9. `VaultManager` - 21 edges
-10. `RecordingsAdapter` - 19 edges
+1. `HBRecorder` - 55 edges
+2. `MainActivity` - 43 edges
+3. `RecordingController` - 42 edges
+4. `FloatingDockService` - 41 edges
+5. `ScreenRecordService` - 40 edges
+6. `HBRecorderCodecInfo` - 31 edges
+7. `RecordingSettings` - 27 edges
+8. `RecordingsActivity` - 26 edges
+9. `InternalAudioCapture` - 26 edges
+10. `AdvancedSettingsFragment` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `AndroidManifest.xml (app module)` --references_as_roundIcon--> `ic_launcher_round.png (mdpi)`  [AMBIGUOUS]
   app/src/main/AndroidManifest.xml → app/src/main/res/mipmap-mdpi/ic_launcher_round.png
 - `AndroidManifest.xml (app module)` --declares_round_launcher_icon--> `ic_launcher_round.png (xxxhdpi)`  [INFERRED]
   app/src/main/AndroidManifest.xml → app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-- `AdvancedSettingsFragment` --references--> `HBRecorder`  [EXTRACTED]
-  app/src/main/java/com/ss/Misty_Screen_Recoder_lite/AdvancedSettingsFragment.java → hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorder.java
-- `MainActivity` --references--> `HBRecorder`  [EXTRACTED]
-  app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java → hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorder.java
-- `MainActivity` --implements--> `HBRecorderListener`  [EXTRACTED]
-  app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java → hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderListener.java
+- `RecordingController` --references--> `HBRecorder`  [EXTRACTED]
+  app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java → hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorder.java
+- `RecordingController` --implements--> `HBRecorderListener`  [EXTRACTED]
+  app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java → hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderListener.java
+- `ScreenRecordService` --references--> `Callback`  [EXTRACTED]
+  hbrecorder/src/main/java/com/hbisoft/hbrecorder/ScreenRecordService.java → app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultManager.java
 
 ## Import Cycles
 - None detected.
@@ -88,59 +81,55 @@
 ## Hyperedges (group relationships)
 - **GitHub Issue Triage Workflow** — github_issue_template_bug_report, github_issue_template_feature_request, github_issue_template_question, github_stale [INFERRED 0.85]
 
-## Communities (45 total, 12 thin omitted)
+## Communities (38 total, 8 thin omitted)
 
-### Community 0 - "MainActivity Core Recording Flow"
-Cohesion: 0.05
-Nodes (19): AutoCompleteTextView, BroadcastReceiver, Bundle, EditText, Intent, Menu, MenuItem, Override (+11 more)
+### Community 0 - "NotificationReceiver.java"
+Cohesion: 0.43
+Nodes (5): BroadcastReceiver, Context, Intent, Override, NotificationReceiver
 
 ### Community 1 - "Trim Utilities & Video Editing"
-Cohesion: 0.08
-Nodes (21): AudioRecord, BufferInfo, InternalAudioCapture, MediaMuxer, MediaProjection, RequiresApi, IBinder, Intent (+13 more)
+Cohesion: 0.07
+Nodes (23): AudioRecord, BufferInfo, Builder, InternalAudioCapture, MediaMuxer, MediaProjection, RequiresApi, Bundle (+15 more)
 
 ### Community 2 - "File Naming & Output Watching"
-Cohesion: 0.07
-Nodes (9): Context, SharedPreferences, RecordingSettings, Test, RecordingSettingsTest, HBRecorder, Context, RequiresApi (+1 more)
+Cohesion: 0.06
+Nodes (9): Context, RecordingSettings, Test, RecordingSettingsTest, HBRecorder, Context, Intent, RequiresApi (+1 more)
 
 ### Community 3 - "Recordings Library UI"
 Cohesion: 0.08
-Nodes (24): Adapter, AlertDialog, Uri, RecordingItem, Bundle, Intent, Menu, MenuItem (+16 more)
+Nodes (23): Adapter, Uri, RecordingItem, Bundle, Intent, Menu, MenuItem, Override (+15 more)
 
 ### Community 4 - "Recording Settings & Format Config"
-Cohesion: 0.18
-Nodes (3): HBRecorderCodecInfo, Context, RecordingInfo
+Cohesion: 0.05
+Nodes (18): AdvancedSettingsFragment, Bundle, CheckBox, LayoutInflater, Nullable, Override, View, ViewGroup (+10 more)
 
 ### Community 5 - "App Init & PIN Security"
-Cohesion: 0.12
-Nodes (11): Context, SharedPreferences, PinManager, Bundle, EditText, Menu, MenuItem, Override (+3 more)
+Cohesion: 0.10
+Nodes (13): Context, SharedPreferences, PinManager, Bundle, Menu, MenuItem, Override, TextView (+5 more)
 
 ### Community 6 - "Vault Encryption & Storage"
 Cohesion: 0.11
 Nodes (9): VaultCrypto, Callback, FileCallback, Context, Handler, Uri, VaultItem, VaultManager (+1 more)
 
 ### Community 7 - "Audio Source Guide & Project Docs"
-Cohesion: 0.08
-Nodes (25): **1. Corrected Audio Source Options:**, **2. Smart Audio Source Selection:**, **3. Improved User Experience:**, 🚀 **Additional Improvements:**, Android Version Detection for Internal Audio, Audio Source Configuration Guide, ✅ Audio Source Issues Fixed, Automatic Fallback on Audio Source Failure (+17 more)
+Cohesion: 0.13
+Nodes (15): Android Version Detection for Internal Audio, Audio Source Guide, Automatic Fallback on Audio Source Failure, Default Audio Source (DEFAULT), How system audio works, Internal Audio Source (REMOTE_SUBMIX), Limitations, Microphone Audio Source (MIC) (+7 more)
 
 ### Community 9 - "Trim Activity Playback"
-Cohesion: 0.13
-Nodes (16): Bundle, ExoPlayer, Override, TextView, Uri, TrimActivity, Bundle, ExoPlayer (+8 more)
+Cohesion: 0.08
+Nodes (26): Bundle, MenuItem, Override, MainPreferenceFragment, SettingsActivity, Bundle, ExoPlayer, Override (+18 more)
 
 ### Community 10 - "Quick Settings Fragment"
-Cohesion: 0.15
-Nodes (12): Bundle, CheckBox, LayoutInflater, Nullable, Override, View, ViewGroup, OnSettingsChangedListener (+4 more)
+Cohesion: 0.14
+Nodes (12): Bundle, CheckBox, ChipGroup, LayoutInflater, Nullable, Override, View, ViewGroup (+4 more)
 
 ### Community 11 - "App Launcher Icons (hdpi/xhdpi/xxhdpi)"
 Cohesion: 0.11
 Nodes (22): Misty Screen Recorder (lite) Android app, AndroidManifest.xml (app module), icon.png (App Icon), App Launcher Icon (hdpi), ic_launcher_round.png (mipmap-hdpi): round Android launcher icon, dark indigo/purple filled circle background with a centered white ring/circle outline containing a solid red dot, evoking a camcorder/record-button glyph representing the screen recorder app, ic_launcher_round.png (mdpi), ic_launcher.png (xhdpi launcher icon), ic_launcher_foreground.png (xhdpi) (+14 more)
 
-### Community 12 - "Settings Activity & Preferences"
-Cohesion: 0.19
-Nodes (11): Bundle, MenuItem, Override, MainPreferenceFragment, SettingsActivity, ListPreference, OnPreferenceChangeListener, OnPreferenceClickListener (+3 more)
-
 ### Community 13 - "Floating Dock Service"
-Cohesion: 0.25
-Nodes (9): FloatingDockService, Handler, IBinder, Intent, Nullable, Override, View, LayoutParams (+1 more)
+Cohesion: 0.09
+Nodes (20): BubbleTouchListener, FloatingDockService, Handler, IBinder, ImageView, Intent, Nullable, Override (+12 more)
 
 ### Community 14 - "Recording Countdown Timer"
 Cohesion: 0.22
@@ -154,13 +143,9 @@ Nodes (6): Fragment, NonNull, Override, ViewPagerAdapter, FragmentActivity, Frag
 Cohesion: 0.25
 Nodes (9): Misty Screen Recorder (lite) app (com.ss.Misty_Screen_Recoder_lite), ic_launcher_foreground.png (mipmap-hdpi), ic_launcher_foreground.png (mdpi), ic_launcher_foreground.png (xxhdpi) - adaptive icon foreground layer, Android Adaptive Icon (foreground/background layer system), Camcorder/video-camera icon motif (white body, red record circle, triangular lens flap), Japan flag (Nisshoki) visual motif — white field with centered red disc, Misty Screen Recorder (lite) app branding/identity (+1 more)
 
-### Community 17 - "Dock Command Notification Receiver"
-Cohesion: 0.43
-Nodes (5): BroadcastReceiver, Context, Intent, Override, NotificationReceiver
-
 ### Community 18 - "Log Utilities"
-Cohesion: 0.19
-Nodes (9): Context, Uri, TrimUtils, ContentValues, FileDescriptor, AvMuxer, MediaMuxer, RequiresApi (+1 more)
+Cohesion: 0.11
+Nodes (12): Context, Uri, TrimUtils, AvMuxer, FileDescriptor, MediaMuxer, RequiresApi, Context (+4 more)
 
 ### Community 19 - "Instrumented Test"
 Cohesion: 0.60
@@ -171,8 +156,8 @@ Cohesion: 0.60
 Nodes (3): ExampleInstrumentedTest, RunWith, Test
 
 ### Community 22 - "Vault Subsystem (docs hyperedge)"
-Cohesion: 0.11
-Nodes (8): FileObserver, Override, SingleFileObserver, Intent, Override, HBRecorderListener, RequiresApi, MyListener
+Cohesion: 0.12
+Nodes (7): FileObserver, Override, SingleFileObserver, Override, HBRecorderListener, RequiresApi, MyListener
 
 ### Community 24 - "Gradle Wrapper Script"
 Cohesion: 0.83
@@ -187,24 +172,20 @@ Cohesion: 0.67
 Nodes (3): AndroidManifest.xml (app module), ic_launcher.png (mdpi launcher icon), Video camera launcher icon branding concept (red circular camera glyph on dark purple rounded-square background)
 
 ### Community 28 - "Recordings Pipeline (docs hyperedge)"
-Cohesion: 0.24
-Nodes (6): Context, Intent, Override, SuppressWarnings, RecordTileService, TileService
-
-### Community 34 - "VideoPlayerActivity (docs)"
-Cohesion: 0.33
-Nodes (7): Bundle, CheckBox, LayoutInflater, Nullable, Override, View, ViewGroup
+Cohesion: 0.06
+Nodes (18): Override, MyApplication, Context, Handler, Intent, Override, RequiresApi, Uri (+10 more)
 
 ### Community 37 - "Architecture"
 Cohesion: 0.18
-Nodes (9): Architecture, Floating dock, Logging, Project overview, Quick Settings tile, Recording pipeline, Recordings library & playback, Signing / release (+1 more)
+Nodes (9): Architecture, Floating dock (floating controls), Logging, Project overview, Quick Settings tile, Recording pipeline, Recordings library & playback, Signing / release (+1 more)
 
 ### Community 38 - "Implementation Plan - Resolve Advertising ID Declaration Conflict"
 Cohesion: 0.22
 Nodes (8): Documentation & Compliance, Implementation Plan - Resolve Advertising ID Declaration Conflict, Manual Verification, [MODIFY] [privacy_policy.html](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/privacy_policy.html), [MODIFY] [strings.xml](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/app/src/main/res/values/strings.xml), Proposed Changes, User Review Required, Verification Plan
 
-### Community 40 - ".setupDropdowns"
-Cohesion: 0.40
-Nodes (3): Override, MyApplication, Application
+### Community 39 - ".setOnClickListeners"
+Cohesion: 0.10
+Nodes (11): AlertDialog, Bundle, ChipGroup, Intent, Menu, MenuItem, Override, TextView (+3 more)
 
 ### Community 41 - "Walkthrough - Privacy Policy Alignment"
 Cohesion: 0.33
@@ -219,9 +200,9 @@ Nodes (5): Changes Made, Documentation, Next Steps for You, [privacy_policy.html
   app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png · relation: same_asset_different_density_as
 
 ## Knowledge Gaps
-- **50 isolated node(s):** `Constants`, `User Review Required`, `[MODIFY] [privacy_policy.html](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/privacy_policy.html)`, `[MODIFY] [strings.xml](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/app/src/main/res/values/strings.xml)`, `Manual Verification` (+45 more)
+- **43 isolated node(s):** `Constants`, `User Review Required`, `[MODIFY] [privacy_policy.html](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/privacy_policy.html)`, `[MODIFY] [strings.xml](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/app/src/main/res/values/strings.xml)`, `Manual Verification` (+38 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **12 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -232,11 +213,11 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: references_as_roundIcon) - confidence is low._
 - **What is the exact relationship between `ic_launcher_round.png (xhdpi round launcher icon)` and `ic_launcher_round.png (xxxhdpi)`?**
   _Edge tagged AMBIGUOUS (relation: same_asset_different_density_as) - confidence is low._
-- **Why does `MainActivity` connect `MainActivity Core Recording Flow` to `File Naming & Output Watching`, `Recordings Library UI`, `.onCreate`, `Advanced Settings Fragment`, `Trim Activity Playback`, `Quick Settings Fragment`, `Log Utilities`, `Vault Subsystem (docs hyperedge)`, `Trim Pipeline (docs hyperedge)`?**
-  _High betweenness centrality (0.210) - this node is a cross-community bridge._
-- **Why does `HBRecorder` connect `File Naming & Output Watching` to `MainActivity Core Recording Flow`, `Trim Utilities & Video Editing`, `VideoPlayerActivity (docs)`, `.onCreate`, `Recording Settings & Format Config`, `Advanced Settings Fragment`, `Recording Countdown Timer`, `Vault Subsystem (docs hyperedge)`?**
-  _High betweenness centrality (0.146) - this node is a cross-community bridge._
-- **Why does `HBRecorderCodecInfo` connect `Recording Settings & Format Config` to `MainActivity Core Recording Flow`, `Trim Utilities & Video Editing`, `VideoPlayerActivity (docs)`, `.onCreate`, `.setOnClickListeners`, `Advanced Settings Fragment`, `Trim Pipeline (docs hyperedge)`?**
-  _High betweenness centrality (0.063) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `HBRecorderCodecInfo` (e.g. with `.getDefaultHeight()` and `.getDefaultWidth()`) actually correct?**
-  _`HBRecorderCodecInfo` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `HBRecorder` connect `File Naming & Output Watching` to `Trim Utilities & Video Editing`, `Recording Settings & Format Config`, `Recording Countdown Timer`, `Vault Subsystem (docs hyperedge)`, `Recordings Pipeline (docs hyperedge)`?**
+  _High betweenness centrality (0.129) - this node is a cross-community bridge._
+- **Why does `MainActivity` connect `.setOnClickListeners` to `Recording Settings & Format Config`, `Vault Encryption & Storage`, `Trim Activity Playback`, `Quick Settings Fragment`, `Recordings Pipeline (docs hyperedge)`?**
+  _High betweenness centrality (0.127) - this node is a cross-community bridge._
+- **Why does `RecordingController` connect `Recordings Pipeline (docs hyperedge)` to `File Naming & Output Watching`, `Recording Settings & Format Config`, `.setOnClickListeners`, `Floating Dock Service`, `Vault Subsystem (docs hyperedge)`?**
+  _High betweenness centrality (0.120) - this node is a cross-community bridge._
+- **What connects `Constants`, `User Review Required`, `[MODIFY] [privacy_policy.html](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/privacy_policy.html)` to the rest of the system?**
+  _43 weakly-connected nodes found - possible documentation gaps or missing edges._

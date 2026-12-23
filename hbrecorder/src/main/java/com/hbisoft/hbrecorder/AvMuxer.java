@@ -23,6 +23,19 @@ final class AvMuxer {
     private AvMuxer() {
     }
 
+    /** False for a file that was never finalized (e.g. the process died mid-recording). */
+    static boolean isReadable(String path) {
+        MediaExtractor extractor = new MediaExtractor();
+        try {
+            extractor.setDataSource(path);
+            return extractor.getTrackCount() > 0;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            extractor.release();
+        }
+    }
+
     @androidx.annotation.RequiresApi(api = android.os.Build.VERSION_CODES.O)
     static void mux(String videoPath, String audioPath, FileDescriptor outFd) throws IOException {
         MediaMuxer muxer = new MediaMuxer(outFd, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);

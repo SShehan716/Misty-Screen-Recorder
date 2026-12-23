@@ -1,87 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating recording controls. Either the bubble or the panel is visible. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:background="@android:color/transparent">
+    android:layout_height="wrap_content">
 
-    <!-- Collapsed: record bubble -->
-    <ImageView
-        android:id="@+id/recorder_icon"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
-        android:layout_gravity="center_vertical|start"
-        android:background="@drawable/dock_circle_bg"
-        android:contentDescription="@string/dock_expand"
-        android:padding="12dp"
-        android:src="@drawable/ic_record_dock"
-        android:visibility="visible" />
-
-    <!-- Expanded: control pill -->
+    <!-- Collapsed: dark bubble with live REC dot + timer -->
     <LinearLayout
-        android:id="@+id/recorder_bar"
-        android:layout_width="wrap_content"
+        android:id="@+id/dock_bubble"
+        android:layout_width="56dp"
         android:layout_height="56dp"
-        android:layout_gravity="center_vertical|start"
-        android:background="@drawable/dock_pill_bg"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingEnd="8dp"
-        android:visibility="gone">
+        android:background="@drawable/dock_bubble_bg"
+        android:contentDescription="@string/dock_expand"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:elevation="6dp">
 
-        <!-- Blinking REC dot -->
         <View
-            android:id="@+id/rec_dot"
+            android:id="@+id/dock_bubble_dot"
             android:layout_width="10dp"
             android:layout_height="10dp"
             android:background="@drawable/rec_dot" />
 
-        <!-- Timer -->
         <TextView
-            android:id="@+id/timer_text"
+            android:id="@+id/dock_bubble_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:text="00:00"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Expanded: control pill -->
+    <LinearLayout
+        android:id="@+id/dock_panel"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:background="@drawable/dock_panel_bg"
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="8dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/dock_panel_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/rec_dot" />
+
+        <TextView
+            android:id="@+id/dock_panel_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="monospace"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:minWidth="44dp"
             android:text="00:00"
-            android:textColor="@android:color/white"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
 
-        <!-- Pause / Resume -->
-        <ImageView
-            android:id="@+id/pause_resume_icon"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/dock_control_bg"
-            android:contentDescription="@string/dock_pause"
-            android:padding="8dp"
-            android:src="@drawable/ic_pause" />
+        <LinearLayout
+            android:id="@+id/dock_controls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-        <!-- Stop -->
-        <ImageView
-            android:id="@+id/stop_icon"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/dock_stop_bg"
-            android:contentDescription="@string/dock_stop"
-            android:padding="9dp"
-            android:src="@drawable/ic_stop" />
+            <ImageView
+                android:id="@+id/dock_pause"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/dock_btn_bg"
+                android:contentDescription="@string/dock_pause"
+                android:padding="9dp"
+                android:src="@drawable/ic_pause" />
 
-        <!-- Collapse -->
-        <ImageView
-            android:id="@+id/close_icon"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:alpha="0.8"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/dock_collapse"
-            android:padding="6dp"
-            android:src="@drawable/ic_close"
-            app:tint="@android:color/white" />
+            <ImageView
+                android:id="@+id/dock_stop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/dock_stop_bg"
+                android:contentDescription="@string/dock_stop"
+                android:padding="10dp"
+                android:src="@drawable/ic_stop" />
 
+            <ImageView
+                android:id="@+id/dock_hide"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/dock_btn_bg"
+                android:contentDescription="@string/dock_hide"
+                android:padding="10dp"
+                android:src="@drawable/ic_visibility_off" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/dock_saving"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:text="@string/dock_saving"
+            android:textColor="#CCFFFFFF"
+            android:textSize="14sp"
+            android:visibility="gone" />
     </LinearLayout>
 </FrameLayout>

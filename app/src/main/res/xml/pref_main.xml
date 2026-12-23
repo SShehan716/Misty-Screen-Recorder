@@ -10,13 +10,13 @@
         <androidx.preference.SwitchPreference
             android:defaultValue="true"
             android:key="key_floating_dock_enabled"
-            android:summary="Show floating dock controls while recording"
-            android:title="Floating Dock" />
+            android:summary="@string/dock_option_summary_show"
+            android:title="Show floating controls while recording" />
 
         <androidx.preference.Preference
             android:key="key_floating_dock_permission"
-            android:summary="Grant permission to show floating dock while recording"
-            android:title="Floating Dock Permission" />
+            android:summary="Allow the floating controls to appear over other apps"
+            android:title="Floating controls permission" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="Legal &amp; Support">

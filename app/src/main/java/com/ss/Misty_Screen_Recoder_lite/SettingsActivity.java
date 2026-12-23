@@ -153,32 +153,13 @@ public class SettingsActivity extends AppCompatActivity {
             }
             
             if ("key_floating_dock_enabled".equals(preferenceKey)) {
-                boolean isFloatingDockEnabled = (Boolean) newValue;
-                // Save the preference
-                SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(requireContext()).edit();
-                editor.putBoolean("key_floating_dock_enabled", isFloatingDockEnabled);
-                editor.apply();
-                
-                // Stop floating dock service if disabled
-                if (!isFloatingDockEnabled) {
-                    Intent serviceIntent = new Intent(requireContext(), FloatingDockService.class);
-                    requireContext().stopService(serviceIntent);
-                }
-                
-                // Update summary
+                boolean show = (Boolean) newValue;
+                RecordingSettings.setDockEnabled(requireContext(), show);
+                // Applies to a recording in progress too
+                RecordingController.get(requireContext()).onDockPreferenceChanged();
                 if (key_floating_dock_enabled != null) {
-                    if (isFloatingDockEnabled) {
-                        key_floating_dock_enabled.setSummary("Floating dock controls will be shown while recording");
-                    } else {
-                        key_floating_dock_enabled.setSummary("Floating dock controls are disabled");
-                    }
-                }
-                
-                // Show feedback to user
-                if (isFloatingDockEnabled) {
-                    Toast.makeText(requireContext(), "Floating dock enabled", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(requireContext(), "Floating dock disabled", Toast.LENGTH_SHORT).show();
+                    key_floating_dock_enabled.setSummary(show
+                            ? R.string.dock_option_summary_show : R.string.dock_option_summary_hide);
                 }
                 return true;
             }
@@ -285,11 +266,8 @@ public class SettingsActivity extends AppCompatActivity {
             if (key_floating_dock_enabled != null) {
                 key_floating_dock_enabled.setChecked(floating_dock_enabled);
                 // Update summary based on current state
-                if (floating_dock_enabled) {
-                    key_floating_dock_enabled.setSummary("Floating dock controls will be shown while recording");
-                } else {
-                    key_floating_dock_enabled.setSummary("Floating dock controls are disabled");
-                }
+                key_floating_dock_enabled.setSummary(floating_dock_enabled
+                        ? R.string.dock_option_summary_show : R.string.dock_option_summary_hide);
             }
 
                 /*Audio Source Prefs*/

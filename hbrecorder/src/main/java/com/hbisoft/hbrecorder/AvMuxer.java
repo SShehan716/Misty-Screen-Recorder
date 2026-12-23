@@ -117,6 +117,10 @@ final class AvMuxer {
                 extractors.add(extractor);
                 srcTracks.add(i);
                 dstTracks.add(muxer.addTrack(format));
+                // MediaMuxer ignores the rotation in the track format
+                if (format.containsKey(MediaFormat.KEY_ROTATION)) {
+                    muxer.setOrientationHint(format.getInteger(MediaFormat.KEY_ROTATION));
+                }
                 if (format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
                     return format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE);
                 }

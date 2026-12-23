@@ -82,6 +82,41 @@ public class ScreenRecordService extends Service {
     private MediaProjection mMediaProjection;
     private MediaRecorder mMediaRecorder;
     private VirtualDisplay mVirtualDisplay;
+    private FrameRelay frameRelay;
+
+    // The screen is in the other orientation than the video frame
+    private boolean screenTurned = false;
+    // Recorded time in the video's own orientation / turned, to pick the way up at the end
+    private long uprightMs = 0;
+    private long turnedMs = 0;
+    private long orientationSinceMs = 0;
+
+    private final DisplayManager.DisplayListener displayListener = new DisplayManager.DisplayListener() {
+        @Override
+        public void onDisplayAdded(int displayId) {
+        }
+
+        @Override
+        public void onDisplayRemoved(int displayId) {
+        }
+
+        @Override
+        public void onDisplayChanged(int displayId) {
+            if (displayId != android.view.Display.DEFAULT_DISPLAY) return;
+            updateScreenOrientation();
+            // The display can still report the old rotation at this point. Normally
+            // onConfigurationChanged() follows with the new one; this is the backup.
+            mainHandler.removeCallbacks(orientationRecheck);
+            mainHandler.postDelayed(orientationRecheck, 300);
+        }
+    };
+    private final Runnable orientationRecheck = this::updateScreenOrientation;
+
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        updateScreenOrientation();
+    }
     private String name;
     private int audioBitrate;
     private int audioSamplingRate;
@@ -386,6 +421,7 @@ public class ScreenRecordService extends Service {
                         startInternalAudioCapture();
                     }
                     recordingStarted = true;
+                    orientationSinceMs = android.os.SystemClock.elapsedRealtime();
                     runningSinceMs = android.os.SystemClock.elapsedRealtime();
                     updateNotification();
                     mainHandler.postDelayed(storageCheck, STORAGE_CHECK_MS);
@@ -424,6 +460,7 @@ public class ScreenRecordService extends Service {
     private void pauseRecording(){
         if (recordingPaused) return;
         mMediaRecorder.pause();
+        countOrientationTime();
         recordingPaused = true;
         recordedMs += android.os.SystemClock.elapsedRealtime() - runningSinceMs;
         updateNotification();
@@ -443,6 +480,7 @@ public class ScreenRecordService extends Service {
     private void resumeRecording(){
         if (!recordingPaused) return;
         mMediaRecorder.resume();
+        countOrientationTime();
         recordingPaused = false;
         runningSinceMs = android.os.SystemClock.elapsedRealtime();
         updateNotification();
@@ -701,7 +739,81 @@ public class ScreenRecordService extends Service {
             Log.d(TAG, "initVirtualDisplay: " + " Media projection is not initialized properly.");
             return;
         }
-        mVirtualDisplay = mMediaProjection.createVirtualDisplay(TAG, mScreenWidth, mScreenHeight, mScreenDensity, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mMediaRecorder.getSurface(), null, null);
+        android.view.Surface target;
+        int fps = isCustomSettingsEnabled ? videoFrameRate : isVideoHD ? 60 : 30;
+        FrameRelay relay = new FrameRelay(mMediaRecorder.getSurface(), mScreenWidth, mScreenHeight, fps);
+        try {
+            target = relay.start();
+            frameRelay = relay;
+        } catch (Exception e) {
+            // Still record: just without the frame rate limit and with black bars on rotation
+            Log.e(TAG, "Frame relay unavailable, recording directly: " + e.getMessage());
+            relay.release();
+            target = mMediaRecorder.getSurface();
+        }
+        mVirtualDisplay = mMediaProjection.createVirtualDisplay(TAG, mScreenWidth, mScreenHeight, mScreenDensity, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, target, null, null);
+        if (frameRelay != null) {
+            ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE)).registerDisplayListener(displayListener, mainHandler);
+            updateScreenOrientation();
+        }
+    }
+
+    private void updateScreenOrientation() {
+        if (frameRelay == null || mVirtualDisplay == null) return;
+        android.view.Display display = ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE))
+                .getDisplay(android.view.Display.DEFAULT_DISPLAY);
+        android.view.Display.Mode mode = display.getMode(); // size in the natural orientation
+        int rotation = display.getRotation();
+        boolean sideways = rotation == android.view.Surface.ROTATION_90 || rotation == android.view.Surface.ROTATION_270;
+        boolean landscape = (mode.getPhysicalWidth() > mode.getPhysicalHeight()) != sideways;
+        boolean turned = landscape != (mScreenWidth > mScreenHeight);
+        if (turned == screenTurned) return;
+        countOrientationTime();
+        screenTurned = turned;
+        // Detached while the sizes change: otherwise a frame can mix the old and new
+        // size (cropped picture), and it stays until something on the screen moves.
+        mVirtualDisplay.setSurface(null);
+        frameRelay.setTurned(turned);
+        mVirtualDisplay.resize(turned ? mScreenHeight : mScreenWidth, turned ? mScreenWidth : mScreenHeight, mScreenDensity);
+        mVirtualDisplay.setSurface(frameRelay.getInput());
+    }
+
+    /** Adds the time since the last call to the current orientation. Pauses don't count. */
+    private void countOrientationTime() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (recordingStarted && !recordingPaused) {
+            if (screenTurned) turnedMs += now - orientationSinceMs;
+            else uprightMs += now - orientationSinceMs;
+        }
+        orientationSinceMs = now;
+    }
+
+    /**
+     * If most of the recording was made in the other orientation (e.g. started
+     * from a portrait screen, then a landscape game), make that part play upright.
+     */
+    private void applyBestRotation() {
+        if (turnedMs <= uprightMs) return;
+        int degrees = mScreenHeight >= mScreenWidth ? 270 : 90; // undoes FrameRelay's turn
+        try {
+            boolean done;
+            if (!internalAudioMode && returnedUri != null) {
+                try (android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(returnedUri, "rw");
+                     java.io.FileInputStream in = new java.io.FileInputStream(pfd.getFileDescriptor());
+                     java.io.FileOutputStream out = new java.io.FileOutputStream(pfd.getFileDescriptor())) {
+                    done = Mp4Rotation.set(in.getChannel(), out.getChannel(), degrees);
+                }
+            } else {
+                // With system audio the temp video is turned; muxing keeps its rotation
+                String file = internalAudioMode ? internalTempVideo.getAbsolutePath() : filePath;
+                try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(file, "rw")) {
+                    done = Mp4Rotation.set(f.getChannel(), f.getChannel(), degrees);
+                }
+            }
+            if (!done) Log.w(TAG, "No video track header to rotate");
+        } catch (Exception e) {
+            Log.e(TAG, "Could not set the rotation: " + e.getMessage());
+        }
     }
 
     private void buildNotification(String title, String text, byte[] iconPng, int iconRes) {
@@ -804,7 +916,9 @@ public class ScreenRecordService extends Service {
             capture.requestStop();
         }
 
+        countOrientationTime();
         resetAll();
+        if (recordingStarted) applyBestRotation();
 
         if (internalAudioMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             // Finishing the audio and muxing take seconds for long recordings;
@@ -984,6 +1098,12 @@ public class ScreenRecordService extends Service {
         if (mVirtualDisplay != null) {
             mVirtualDisplay.release();
             mVirtualDisplay = null;
+        }
+        if (frameRelay != null) {
+            ((DisplayManager) getSystemService(Context.DISPLAY_SERVICE)).unregisterDisplayListener(displayListener);
+            mainHandler.removeCallbacks(orientationRecheck);
+            frameRelay.release();
+            frameRelay = null;
         }
         if (mMediaRecorder != null) {
             mMediaRecorder.setOnErrorListener(null);

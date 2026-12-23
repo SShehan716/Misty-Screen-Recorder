@@ -1,7 +1,7 @@
 {
   "app/build.gradle": {
-    "mtime": 1798039732.5772843,
-    "ast_hash": "494e192827e02a0f0accb7721cf8a43f",
+    "mtime": 1798045217.3774793,
+    "ast_hash": "41209a250dacdcc4b936824f1ec68f68",
     "semantic_hash": ""
   },
   "app/release/output-metadata.json": {
@@ -75,9 +75,9 @@
     "semantic_hash": "4d3e075f7b880ccbb11fc1c01963ea5d"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimUtils.java": {
-    "mtime": 1783932542.399278,
-    "ast_hash": "64dac38c4b640e9ad6b1350b5564adac",
-    "semantic_hash": "64dac38c4b640e9ad6b1350b5564adac"
+    "mtime": 1798043388.7949119,
+    "ast_hash": "3ab09423ceaf59d7be22a2feea1c2cee",
+    "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultActivity.java": {
     "mtime": 1798034683.5934508,
@@ -130,8 +130,8 @@
     "semantic_hash": "39bc525bcae4a710b2ff6036c3b5d06f"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/AvMuxer.java": {
-    "mtime": 1798034586.2673447,
-    "ast_hash": "352572d6cf65b0fc152ebbba83a60e24",
+    "mtime": 1798043388.7942834,
+    "ast_hash": "3a64f221afb955adf6129714bb5554c8",
     "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Constants.java": {
@@ -180,8 +180,8 @@
     "semantic_hash": "b3b5222ae0051c2f0d3356b5cd2c0430"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/ScreenRecordService.java": {
-    "mtime": 1798041318.843895,
-    "ast_hash": "7a800c2d5fbdc1d1cacd1a31bbd32477",
+    "mtime": 1798043949.8322246,
+    "ast_hash": "462f78986d39098720b17bbff90479e6",
     "semantic_hash": ""
   },
   "hbrecorder/src/test/java/com/hbisoft/hbrecorder/ExampleUnitTest.java": {
@@ -220,8 +220,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798041839.3352618,
-    "ast_hash": "016777b7951b3c2b4b1c4cc49c90ea32",
+    "mtime": 1798044753.5434444,
+    "ast_hash": "703f33fce6e9c44e97e0192c57bb6b5a",
     "semantic_hash": ""
   },
   "License.txt": {
@@ -235,9 +235,9 @@
     "semantic_hash": "17be84bbc11d3d8c8fdeffe5787f1a77"
   },
   "hbrecorder/CLAUDE.md": {
-    "mtime": 1784155383.928832,
-    "ast_hash": "19cbf4a84c6bef071bfb3f885a25a92f",
-    "semantic_hash": "19cbf4a84c6bef071bfb3f885a25a92f"
+    "mtime": 1798044753.5437524,
+    "ast_hash": "d6ea2d0da875aef5ae09728ee4bc3565",
+    "semantic_hash": ""
   },
   "jitpack.yml": {
     "mtime": 1748324292.2869742,
@@ -387,6 +387,31 @@
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/UnsavedRecordings.java": {
     "mtime": 1798034586.2695477,
     "ast_hash": "12596e126dcf8c1950a41404a3584f8d",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FramePacer.java": {
+    "mtime": 1798043388.792433,
+    "ast_hash": "b9ac68730c0b14bf2c8c5bb080b14685",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FrameRelay.java": {
+    "mtime": 1798043949.831587,
+    "ast_hash": "aa51507bb1d8faa2da84300ff4b191cd",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Mp4Rotation.java": {
+    "mtime": 1798043388.7937844,
+    "ast_hash": "2e1adb76e6ac022bf09ba750373904f2",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/test/java/com/hbisoft/hbrecorder/FramePacerTest.java": {
+    "mtime": 1798043388.7951093,
+    "ast_hash": "fbe3b946f93da464bc84fde2cf2e8e39",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/test/java/com/hbisoft/hbrecorder/Mp4RotationTest.java": {
+    "mtime": 1798043388.7951949,
+    "ast_hash": "0b517abbd87c3cd5fec4aabb396c869d",
     "semantic_hash": ""
   }
 }

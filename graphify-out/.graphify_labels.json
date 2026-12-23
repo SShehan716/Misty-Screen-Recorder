@@ -11,6 +11,7 @@
   "9": "Trim Activity Playback",
   "10": "Quick Settings Fragment",
   "11": "App Launcher Icons (hdpi/xhdpi/xxhdpi)",
+  "12": "AdvancedSettingsFragment",
   "13": "Floating Dock Service",
   "14": "Recording Countdown Timer",
   "15": "ViewPager Adapter",
@@ -41,7 +42,6 @@
   "41": "Walkthrough - Privacy Policy Alignment",
   "42": "HBRecorderListener",
   "43": "HBRecorderListener",
-  "44": "MyApplication",
   "46": "CLAUDE.md",
   "48": "task.artifact.md"
 }

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppCompatButton: the theme turns a plain Button into a filled Material one -->
+<androidx.appcompat.widget.AppCompatButton xmlns:android="http://schemas.android.com/apk/res/android" style="?android:attr/borderlessButtonStyle" android:layout_width="0dp" android:layout_height="68dp" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="5dp" android:background="@drawable/pin_key_bg" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:textAllCaps="false" android:textSize="26sp" />

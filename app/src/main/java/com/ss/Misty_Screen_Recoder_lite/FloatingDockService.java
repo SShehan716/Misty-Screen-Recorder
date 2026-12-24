@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.util.DisplayMetrics;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
@@ -172,6 +173,8 @@ public class FloatingDockService extends Service {
             handler.removeCallbacks(collapseRunnable);
             controls.setVisibility(View.GONE);
             savingText.setVisibility(View.VISIBLE);
+            panelDot.setVisibility(View.GONE);
+            panelTime.setVisibility(View.GONE);
             placePanel();
             recording.stop();
             // RecordingController closes the dock once the file is saved. If
@@ -212,6 +215,8 @@ public class FloatingDockService extends Service {
         if (root == null) return;
         String time = formatElapsed(recording.getElapsedMs());
         bubbleTime.setText(time);
+        // "1:02:03" needs smaller figures to stay inside the circle
+        bubbleTime.setTextSize(TypedValue.COMPLEX_UNIT_DIP, time.length() > 5 ? 11 : 13);
         panelTime.setText(time);
 
         boolean paused = recording.isPaused();
@@ -290,7 +295,7 @@ public class FloatingDockService extends Service {
         if (expanded || saving || tucked || root == null) return;
         tucked = true;
         animateX(edgeX(onRight, true));
-        root.animate().alpha(0.55f).setDuration(250).start();
+        root.animate().alpha(0.7f).setDuration(250).start();
     }
 
     /**
@@ -334,7 +339,7 @@ public class FloatingDockService extends Service {
     private int edgeX(boolean right, boolean tuckedAway) {
         int size = bubbleSize();
         if (tuckedAway) {
-            return right ? area().width() - (int) (size * 0.55f) : -(int) (size * 0.45f);
+            return right ? area().width() - size / 2 : -size / 2;
         }
         int margin = dp(6);
         return right ? area().width() - size - margin : margin;
@@ -479,14 +484,15 @@ public class FloatingDockService extends Service {
             dismissView = LayoutInflater.from(this).inflate(R.layout.floating_dock_dismiss, null);
             dismissCircle = dismissView.findViewById(R.id.dock_dismiss_circle);
             dismissParams = new WindowManager.LayoutParams(
-                    WindowManager.LayoutParams.WRAP_CONTENT,
-                    WindowManager.LayoutParams.WRAP_CONTENT,
+                    WindowManager.LayoutParams.MATCH_PARENT,
+                    dp(190), // room for the circle to grow
                     overlayType(),
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                             | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
                     PixelFormat.TRANSLUCENT);
-            dismissParams.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-            dismissParams.y = dp(48);
+            dismissParams.gravity = Gravity.BOTTOM;
+            // Down to the screen edge, behind the navigation bar
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) dismissParams.setFitInsetsTypes(0);
         }
         try {
             windowManager.addView(dismissView, dismissParams);
@@ -511,12 +517,11 @@ public class FloatingDockService extends Service {
 
     private boolean isOverDismiss(float rawX, float rawY) {
         if (!dismissShown) return false;
-        // Raw touch coordinates are screen-absolute; the target sits at the
-        // bottom centre of the inset area.
-        Rect a = area();
-        float cx = a.centerX();
-        float cy = a.bottom - dismissParams.y - dp(12) - dp(30); // padding + circle radius
-        return Math.hypot(rawX - cx, rawY - cy) < dp(80);
+        // Touch and view positions are both relative to the whole screen
+        int[] at = new int[2];
+        dismissCircle.getLocationOnScreen(at);
+        float half = dismissCircle.getWidth() * dismissCircle.getScaleX() / 2;
+        return Math.hypot(rawX - at[0] - half, rawY - at[1] - half) < dp(80);
     }
 
     private void setDismissHot(boolean hot) {
@@ -529,6 +534,7 @@ public class FloatingDockService extends Service {
 
     /** Recording continues; it can still be stopped from the notification or the tile. */
     private void hideForThisRecording() {
+        recording.onDockHidden();
         Toast.makeText(this, R.string.dock_hidden_toast, Toast.LENGTH_LONG).show();
         stopSelf();
     }

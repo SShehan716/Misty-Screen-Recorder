@@ -1,5 +1,6 @@
 package com.ss.Misty_Screen_Recoder_lite;
 
+import android.annotation.SuppressLint;
 import android.app.ActivityManager;
 import android.app.PendingIntent;
 import android.content.ComponentName;
@@ -156,6 +157,7 @@ public class RecordTileService extends TileService {
         }
     }
 
+    @SuppressLint("StartActivityAndCollapseDeprecated") // only called below Android 14
     @SuppressWarnings("deprecation")
     private void startActivityAndCollapseLegacy(Intent intent) {
         startActivityAndCollapse(intent);

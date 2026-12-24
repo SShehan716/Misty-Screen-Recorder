@@ -1,135 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
-    android:fitsSystemWindows="true">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <!-- Main Content with proper bottom margin for navigation -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:layout_marginBottom="212dp">
+    <!-- Home -->
+    <ScrollView style="@style/ScrollStyle" android:id="@+id/home_view" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true">
 
-        <!-- TabLayout at the top -->
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tabLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="?android:attr/colorBackground"
-            app:tabGravity="fill"
-            app:tabIndicatorColor="?attr/colorPrimary"
-            app:tabMode="fixed"
-            app:tabSelectedTextColor="@color/tab_text_selected"
-            app:tabTextColor="?android:attr/textColorSecondary"
-            app:tabTextAppearance="@style/TabTextAppearance"
-            android:elevation="4dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="16dp">
 
-        <!-- ViewPager for Tab Content -->
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/viewPager"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="8dp">
 
-    </LinearLayout>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/home_title" android:textAppearance="@style/ToolbarTitle" />
 
-    <!-- Bottom buttons - Positioned above navigation bar -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:orientation="vertical">
+                <ImageButton android:id="@+id/button_vault" style="@style/IconButtonStyle" android:contentDescription="@string/private_vault" android:src="@drawable/ic_vault" />
 
-        <!-- Floating controls: Show / Hide while recording -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/dock_option_label"
-                    android:textColor="?android:attr/textColorPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/dock_option_summary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/dock_option_summary_show"
-                    android:textColor="?android:attr/textColorSecondary"
-                    android:textSize="12sp" />
+                <ImageButton android:id="@+id/button_settings" style="@style/IconButtonStyle" android:contentDescription="@string/action_settings" android:src="@drawable/ic_settings" />
             </LinearLayout>
 
-            <com.google.android.material.chip.ChipGroup
-                android:id="@+id/dock_option_group"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                app:chipSpacingHorizontal="8dp"
-                app:selectionRequired="true"
-                app:singleLine="true"
-                app:singleSelection="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:paddingTop="16dp" android:paddingBottom="24dp">
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/dock_show_chip"
-                    style="@style/CustomChipStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/dock_option_show" />
+                <ImageButton
+                    android:id="@+id/button_start"
+                    android:layout_width="184dp" android:layout_height="184dp"
+                    android:background="@drawable/record_button_bg"
+                    android:contentDescription="@string/tile_desc_start" />
 
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/dock_hide_chip"
-                    style="@style/CustomChipStyle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/dock_option_hide" />
-            </com.google.android.material.chip.ChipGroup>
+                <TextView android:id="@+id/start_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:fontFamily="sans-serif-medium" android:text="@string/tap_to_record" android:textColor="@color/text_primary" android:textSize="24sp" />
+
+                <!-- Filled in once counted; keeps its line so nothing jumps -->
+                <TextView android:id="@+id/space_left" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_secondary" android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="20dp">
+
+                <LinearLayout
+                    android:id="@+id/tile_quality"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+
+                    android:background="@drawable/tile_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:src="@drawable/ic_quality" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_secondary" android:text="@string/quality" android:textSize="13sp" />
+
+                    <TextView android:id="@+id/tile_quality_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tile_sound"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/tile_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:src="@drawable/ic_sound" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_secondary" android:text="@string/sound" android:textSize="13sp" />
+
+                    <TextView android:id="@+id/tile_sound_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tile_bubble"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/tile_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:src="@drawable/ic_bubble" />
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/text_secondary" android:text="@string/bubble" android:textSize="13sp" />
+
+                    <TextView android:id="@+id/tile_bubble_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:textSize="15sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="8dp">
+
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="sans-serif-medium" android:text="@string/recent" android:textColor="@color/text_primary" android:textSize="18sp" />
+
+                <Button android:id="@+id/button_recordings" style="@style/TextButtonStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/see_all" />
+            </LinearLayout>
+
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="138dp">
+
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/recent_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToPadding="false" android:orientation="horizontal" android:paddingStart="20dp" android:paddingEnd="8dp" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                <TextView android:id="@+id/recent_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="@string/recent_empty" android:textColor="@color/text_secondary" android:textSize="16sp" android:visibility="gone" />
+            </FrameLayout>
         </LinearLayout>
+    </ScrollView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_recordings"
-            style="@style/SecondaryButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:text="@string/my_recordings"
-            app:icon="@drawable/ic_video_library"
-            app:iconGravity="textStart" />
+    <!-- While recording -->
+    <LinearLayout android:id="@+id/recording_view" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/record_screen" android:clickable="true" android:orientation="vertical" android:visibility="gone">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button_start"
-            style="@style/ButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="16dp"
-            android:text="@string/start_recording"
-            app:icon="@drawable/ic_record_dock"
-            app:iconGravity="textStart"
-            app:iconTint="@null" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="24dp" android:paddingTop="16dp" android:paddingEnd="24dp" android:paddingBottom="24dp">
 
+            <TextView android:id="@+id/recording_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" android:fontFamily="sans-serif-medium" android:textColor="@color/white" android:textSize="22sp" />
+
+            <TextView android:id="@+id/recording_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/white" android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/recording_time"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:gravity="center"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                app:autoSizeMaxTextSize="104dp"
+                app:autoSizeMinTextSize="32dp"
+                app:autoSizeTextType="uniform" />
+
+            <TextView android:id="@+id/recording_hint" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24dp" android:textColor="@color/white" android:textSize="16sp" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_pause"
+                    style="@style/ButtonStyle"
+                    android:layout_width="0dp" android:layout_height="72dp" android:layout_weight="1"
+                    android:textSize="18sp"
+                    app:backgroundTint="@android:color/transparent"
+                    app:cornerRadius="36dp"
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="2dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/button_stop"
+                    style="@style/ButtonStyle"
+                    android:layout_width="0dp" android:layout_height="72dp" android:layout_marginStart="12dp" android:layout_weight="1"
+                    android:text="@string/stop"
+                    android:textColor="#1D1A21"
+                    android:textSize="18sp"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="36dp"
+                    app:icon="@drawable/stop_square"
+                    app:iconGravity="textStart"
+                    app:iconPadding="10dp"
+                    app:iconSize="16dp"
+                    app:iconTint="@null"
+                    app:rippleColor="#33000000" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

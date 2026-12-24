@@ -7,8 +7,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
-import android.text.format.DateUtils;
-import android.text.format.Formatter;
 import android.util.LruCache;
 import android.util.Size;
 import android.view.LayoutInflater;
@@ -17,7 +15,9 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
@@ -30,16 +30,19 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Vi
     public interface Listener {
         void onItemClick(RecordingItem item);
 
-        void onItemMenuClick(RecordingItem item, View anchor);
+        void onItemMenuClick(RecordingItem item);
     }
 
     private final List<RecordingItem> items = new ArrayList<>();
     private final Listener listener;
+    private final int itemLayout;
     private final ExecutorService thumbnailExecutor = Executors.newFixedThreadPool(2);
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final LruCache<String, Bitmap> thumbnailCache = new LruCache<>(40);
 
-    public RecordingsAdapter(Listener listener) {
+    /** @param itemLayout a row or tile; the subtitle and menu button are optional. */
+    public RecordingsAdapter(@LayoutRes int itemLayout, Listener listener) {
+        this.itemLayout = itemLayout;
         this.listener = listener;
     }
 
@@ -56,7 +59,7 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Vi
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_recording, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(itemLayout, parent, false);
         return new ViewHolder(view);
     }
 
@@ -65,33 +68,25 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Vi
         RecordingItem item = items.get(position);
         Context context = holder.itemView.getContext();
 
-        holder.title.setText(item.displayName);
+        String title = item.title(context);
+        holder.title.setText(title);
 
         if (item.durationMs > 0) {
-            holder.durationBadge.setText(DateUtils.formatElapsedTime(item.durationMs / 1000));
+            holder.durationBadge.setText(RecordingItem.duration(item.durationMs));
             holder.durationBadge.setVisibility(View.VISIBLE);
         } else {
             holder.durationBadge.setVisibility(View.GONE);
         }
 
-        StringBuilder meta = new StringBuilder();
-        if (item.sizeBytes > 0) {
-            meta.append(Formatter.formatShortFileSize(context, item.sizeBytes));
-        }
-        if (item.dateAddedMs > 0) {
-            if (meta.length() > 0) meta.append("  •  ");
-            meta.append(DateUtils.getRelativeTimeSpanString(item.dateAddedMs));
-        }
-        if (item.encrypted) {
-            if (meta.length() > 0) meta.append("  •  ");
-            meta.append(context.getString(R.string.encrypted));
-        }
-        holder.subtitle.setText(meta.toString());
+        if (holder.subtitle != null) holder.subtitle.setText(item.details(context));
 
         holder.lockBadge.setVisibility(item.encrypted ? View.VISIBLE : View.GONE);
 
         holder.itemView.setOnClickListener(v -> listener.onItemClick(item));
-        holder.menuButton.setOnClickListener(v -> listener.onItemMenuClick(item, v));
+        if (holder.menuButton != null) {
+            holder.menuButton.setContentDescription(context.getString(R.string.more_options_for, title));
+            holder.menuButton.setOnClickListener(v -> listener.onItemMenuClick(item));
+        }
 
         bindThumbnail(holder, item);
     }
@@ -159,9 +154,9 @@ public class RecordingsAdapter extends RecyclerView.Adapter<RecordingsAdapter.Vi
     static class ViewHolder extends RecyclerView.ViewHolder {
         final ImageView thumbnail;
         final ImageView lockBadge;
-        final ImageView menuButton;
+        @Nullable final View menuButton;
         final TextView title;
-        final TextView subtitle;
+        @Nullable final TextView subtitle;
         final TextView durationBadge;
         String thumbnailKey;
 

@@ -1,23 +1,28 @@
 package com.ss.Misty_Screen_Recoder_lite;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.InputType;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.format.DateUtils;
-import android.view.Menu;
+import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.EditText;
+import android.widget.Button;
+import android.widget.GridLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -25,16 +30,33 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * PIN-protected private vault. Hidden videos live in app-private storage,
- * invisible to the gallery and other apps; encrypted ones are additionally
- * protected with AES-256 keyed by the Android Keystore.
+ * Private vault: a PIN keypad, then the hidden videos. Vault items can be
+ * played (decrypting to a temporary file first if needed), restored to the
+ * gallery, or permanently deleted.
  */
 public class VaultActivity extends AppCompatActivity implements RecordingsAdapter.Listener {
+    private static final int MIN_PIN_LENGTH = 4;
+    private static final int PLAY_REQUEST_CODE = 1;
+    private static final String[] KEYS = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0", "ok"};
+
+    private enum Step { UNLOCK, CREATE, REPEAT }
 
     private RecordingsAdapter adapter;
-    private TextView emptyView;
-    private View contentView;
+    private View pinView, contentView;
+    private TextView pinTitle, pinDots, pinMessage, noteView;
+    private GridLayout keypad;
+    private Button okKey;
+    private MenuItem changePinItem;
     private boolean unlocked = false;
+    private boolean playing = false; // our own player is on top, so onStop isn't leaving
+    @Nullable private Dialog openDialog;
+
+    private Step step;
+    private final StringBuilder pin = new StringBuilder();
+    private boolean typing; // the last digit came from a hardware keyboard
+    @Nullable private String firstPin; // while repeating a new one
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable lockCountdown = this::showLock;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,117 +66,225 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
 
         Toolbar toolbar = findViewById(R.id.vault_toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.private_vault);
-        }
+        toolbar.setNavigationOnClickListener(v -> back());
+        // Not onBackPressed(): Android 16 no longer calls it for the Back gesture
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                back();
+            }
+        });
+        changePinItem = toolbar.getMenu().add(R.string.change_pin);
+        changePinItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        changePinItem.setOnMenuItemClickListener(item -> {
+            askFor(Step.CREATE, R.string.pin_create_note);
+            return true;
+        });
 
-        emptyView = findViewById(R.id.vault_empty);
+        pinView = findViewById(R.id.vault_pin);
+        pinTitle = findViewById(R.id.pin_title);
+        pinDots = findViewById(R.id.pin_dots);
+        pinMessage = findViewById(R.id.pin_message);
         contentView = findViewById(R.id.vault_content);
+        noteView = findViewById(R.id.vault_note);
         RecyclerView recyclerView = findViewById(R.id.vault_list);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new RecordingsAdapter(this);
+        adapter = new RecordingsAdapter(R.layout.item_recording, this);
         recyclerView.setAdapter(adapter);
-
-        contentView.setVisibility(View.INVISIBLE);
+        buildKeypad();
 
         if (PinManager.isPinSet(this)) {
-            promptForPin();
+            askFor(Step.UNLOCK, R.string.pin_enter_note);
         } else {
-            promptCreatePin();
+            askFor(Step.CREATE, R.string.pin_create_note);
         }
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacksAndMessages(null);
         adapter.shutdown();
         // Remove decrypted playback copies whenever the vault closes.
         VaultManager.getInstance(this).clearPlaybackCache();
     }
 
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (!playing && !isFinishing() && !isChangingConfigurations()) lock();
+    }
+
+    /** Home or Recents. onStop() can come a second or more later. */
+    @Override
+    protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
+        if (!playing) lock();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != PLAY_REQUEST_CODE) return;
+        playing = false;
+        if (resultCode == VideoPlayerActivity.RESULT_LEFT_APP) lock();
+    }
+
+    /** The user left the app: ask for the PIN again. */
+    private void lock() {
+        if (!unlocked) return;
+        unlocked = false;
+        if (openDialog != null) openDialog.dismiss();
+        adapter.setItems(new ArrayList<>());
+        VaultManager.getInstance(this).clearPlaybackCache();
+        askFor(Step.UNLOCK, R.string.pin_enter_note);
+    }
+
+    /** Back while changing the PIN returns to the videos; otherwise it leaves the vault. */
+    private void back() {
+        if (unlocked && pinView.getVisibility() == View.VISIBLE) {
+            showContent();
+        } else {
+            finish();
+        }
+    }
+
     // ---------- PIN ----------
 
-    private EditText buildPinField() {
-        EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-        input.setHint(R.string.pin_hint);
-        return input;
+    private void buildKeypad() {
+        keypad = findViewById(R.id.pin_keys);
+        for (String key : KEYS) {
+            Button button = (Button) LayoutInflater.from(this).inflate(R.layout.item_pin_key, keypad, false);
+            if (key.equals("ok")) {
+                okKey = button;
+                button.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.button_primary));
+                button.setTextColor(ContextCompat.getColor(this, R.color.white));
+                button.setTextSize(16);
+            } else if (key.equals("delete")) {
+                button.setText(R.string.action_delete);
+                button.setBackgroundTintList(ContextCompat.getColorStateList(this, android.R.color.transparent));
+                button.setTextSize(16);
+            } else {
+                button.setText(key);
+            }
+            button.setOnClickListener(v -> press(key));
+            keypad.addView(button);
+        }
     }
 
-    private void promptCreatePin() {
-        EditText input = buildPinField();
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.vault_create_pin)
-                .setMessage(R.string.vault_create_pin_message)
-                .setView(input)
-                .setCancelable(false)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    String pin = input.getText().toString().trim();
-                    if (pin.length() < 4) {
-                        Toast.makeText(this, R.string.pin_too_short, Toast.LENGTH_SHORT).show();
-                        promptCreatePin();
-                        return;
-                    }
-                    confirmCreatePin(pin);
-                })
-                .setNegativeButton(android.R.string.cancel, (dialog, which) -> finish())
-                .show();
+    private void askFor(Step step, int message) {
+        this.step = step;
+        pin.setLength(0);
+        if (step != Step.REPEAT) firstPin = null;
+        contentView.setVisibility(View.GONE);
+        pinView.setVisibility(View.VISIBLE);
+        changePinItem.setVisible(false);
+        pinTitle.setText(step == Step.UNLOCK ? R.string.pin_enter
+                : step == Step.CREATE ? R.string.pin_create : R.string.pin_repeat);
+        okKey.setText(step == Step.UNLOCK ? R.string.pin_open
+                : step == Step.CREATE ? R.string.pin_next : R.string.pin_save);
+        if (message == 0) pinMessage.setText(null);
+        else pinMessage.setText(message);
+        showDots();
+        if (step == Step.UNLOCK) showLock();
     }
 
-    private void confirmCreatePin(String firstPin) {
-        EditText input = buildPinField();
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.vault_confirm_pin)
-                .setView(input)
-                .setCancelable(false)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    if (firstPin.equals(input.getText().toString().trim())) {
-                        PinManager.setPin(this, firstPin);
-                        Toast.makeText(this, R.string.pin_created, Toast.LENGTH_SHORT).show();
-                        onUnlocked();
-                    } else {
-                        Toast.makeText(this, R.string.pin_mismatch, Toast.LENGTH_SHORT).show();
-                        promptCreatePin();
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, (dialog, which) -> finish())
-                .show();
-    }
-
-    private void promptForPin() {
+    /** After too many wrong PINs: disables the keypad and counts down. */
+    private void showLock() {
+        handler.removeCallbacks(lockCountdown);
         long waitMs = PinManager.lockRemainingMs(this);
+        boolean wasLocked = !okKey.isEnabled();
+        for (int i = 0; i < keypad.getChildCount(); i++) {
+            keypad.getChildAt(i).setEnabled(waitMs <= 0);
+            keypad.getChildAt(i).setAlpha(waitMs <= 0 ? 1f : 0.4f);
+        }
         if (waitMs > 0) {
-            new AlertDialog.Builder(this)
-                    .setTitle(R.string.pin_locked_title)
-                    .setMessage(getString(R.string.pin_locked_message,
-                            DateUtils.formatElapsedTime((waitMs + 999) / 1000)))
-                    .setCancelable(false)
-                    .setPositiveButton(android.R.string.ok, (dialog, which) -> finish())
-                    .show();
+            pinTitle.setText(R.string.pin_locked);
+            pinMessage.setText(getString(R.string.pin_locked_note, DateUtils.formatElapsedTime((waitMs + 999) / 1000)));
+            handler.postDelayed(lockCountdown, 1000);
+        } else if (wasLocked) {
+            pinTitle.setText(R.string.pin_enter);
+            pinMessage.setText(R.string.pin_enter_note);
+        }
+    }
+
+    private void press(String key) {
+        if (key.equals("ok")) {
+            submit();
             return;
         }
-        EditText input = buildPinField();
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.vault_enter_pin)
-                .setView(input)
-                .setCancelable(false)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    if (PinManager.verifyPin(this, input.getText().toString().trim())) {
-                        onUnlocked();
-                    } else {
-                        Toast.makeText(this, R.string.pin_wrong, Toast.LENGTH_SHORT).show();
-                        promptForPin();
-                    }
-                })
-                .setNegativeButton(android.R.string.cancel, (dialog, which) -> finish())
-                .show();
+        if (!key.equals("delete")) {
+            pin.append(key);
+        } else if (pin.length() > 0) {
+            pin.setLength(pin.length() - 1);
+        }
+        showDots();
     }
 
-    private void onUnlocked() {
+    private void showDots() {
+        StringBuilder dots = new StringBuilder();
+        for (int i = 0; i < pin.length(); i++) dots.append('\u2022');
+        pinDots.setText(dots);
+        pinDots.setContentDescription(getResources().getQuantityString(
+                R.plurals.pin_digits_entered, pin.length(), pin.length()));
+    }
+
+    private void submit() {
+        String entered = pin.toString();
+        if (entered.length() < MIN_PIN_LENGTH) {
+            pinMessage.setText(R.string.pin_too_short);
+            return;
+        }
+        if (step == Step.UNLOCK) {
+            if (PinManager.verifyPin(this, entered)) {
+                showContent();
+            } else {
+                askFor(Step.UNLOCK, R.string.pin_wrong);
+            }
+        } else if (step == Step.CREATE) {
+            firstPin = entered;
+            askFor(Step.REPEAT, 0);
+        } else if (entered.equals(firstPin)) {
+            PinManager.setPin(this, entered);
+            Toast.makeText(this, R.string.pin_saved, Toast.LENGTH_SHORT).show();
+            showContent();
+        } else {
+            askFor(Step.CREATE, R.string.pin_mismatch);
+        }
+    }
+
+    /** Typing on a hardware keyboard. */
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN && pinView.getVisibility() == View.VISIBLE && okKey.isEnabled()) {
+            char c = event.getNumber();
+            int code = event.getKeyCode();
+            if (c >= '0' && c <= '9') {
+                typing = true;
+                press(String.valueOf(c));
+                return true;
+            }
+            if (code == KeyEvent.KEYCODE_DEL) {
+                press("delete");
+                return true;
+            }
+            // Otherwise Enter presses the focused key, for people moving around with the arrows
+            if (typing && (code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_NUMPAD_ENTER)) {
+                typing = false;
+                submit();
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    private void showContent() {
         unlocked = true;
+        firstPin = null;
+        pin.setLength(0);
+        pinView.setVisibility(View.GONE);
         contentView.setVisibility(View.VISIBLE);
+        changePinItem.setVisible(true);
         loadVaultItems();
     }
 
@@ -175,47 +305,7 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
             items.add(item);
         }
         adapter.setItems(items);
-        emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
-    }
-
-    // ---------- menu ----------
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, 1, 0, R.string.change_pin);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        if (item.getItemId() == 1) {
-            changePin();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
-    private void changePin() {
-        if (!unlocked) return;
-        EditText input = buildPinField();
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.vault_create_pin)
-                .setView(input)
-                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    String pin = input.getText().toString().trim();
-                    if (pin.length() < 4) {
-                        Toast.makeText(this, R.string.pin_too_short, Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    PinManager.setPin(this, pin);
-                    Toast.makeText(this, R.string.pin_created, Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        noteView.setText(items.isEmpty() ? R.string.vault_empty : R.string.vault_note);
     }
 
     // ---------- item actions ----------
@@ -226,27 +316,12 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
     }
 
     @Override
-    public void onItemMenuClick(RecordingItem item, View anchor) {
-        PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add(0, 1, 0, R.string.action_play);
-        popup.getMenu().add(0, 2, 1, R.string.action_restore);
-        popup.getMenu().add(0, 3, 2, R.string.action_delete);
-        popup.setOnMenuItemClickListener(menuItem -> {
-            switch (menuItem.getItemId()) {
-                case 1:
-                    playItem(item);
-                    return true;
-                case 2:
-                    restoreItem(item);
-                    return true;
-                case 3:
-                    confirmDelete(item);
-                    return true;
-                default:
-                    return false;
-            }
-        });
-        popup.show();
+    public void onItemMenuClick(RecordingItem item) {
+        openDialog = new ChoiceSheet(this, item.title(this))
+                .action(getString(R.string.action_play), null, () -> playItem(item))
+                .action(getString(R.string.action_restore), getString(R.string.note_restore), () -> restoreItem(item))
+                .dangerAction(getString(R.string.action_delete), getString(R.string.note_delete), () -> confirmDelete(item))
+                .show();
     }
 
     private void playItem(RecordingItem item) {
@@ -256,10 +331,12 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
         VaultManager.getInstance(this).preparePlayback(item.vaultItem, new VaultManager.FileCallback() {
             @Override
             public void onSuccess(java.io.File file) {
-                Intent intent = new Intent(VaultActivity.this, VideoPlayerActivity.class);
-                intent.putExtra(VideoPlayerActivity.EXTRA_URI, Uri.fromFile(file).toString());
-                intent.putExtra(VideoPlayerActivity.EXTRA_TITLE, item.displayName);
-                startActivity(intent);
+                if (!unlocked || isDestroyed()) { // left while it was decrypting
+                    VaultManager.getInstance(VaultActivity.this).clearPlaybackCache();
+                    return;
+                }
+                playing = true;
+                startActivityForResult(VideoPlayerActivity.intent(VaultActivity.this, Uri.fromFile(file), item), PLAY_REQUEST_CODE);
             }
 
             @Override
@@ -286,9 +363,9 @@ public class VaultActivity extends AppCompatActivity implements RecordingsAdapte
     }
 
     private void confirmDelete(RecordingItem item) {
-        new AlertDialog.Builder(this)
+        openDialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.action_delete)
-                .setMessage(getString(R.string.delete_confirm, item.displayName))
+                .setMessage(getString(R.string.delete_confirm, item.title(this)))
                 .setPositiveButton(R.string.action_delete, (dialog, which) ->
                         VaultManager.getInstance(this).deleteVideo(item.vaultItem, new VaultManager.Callback() {
                             @Override

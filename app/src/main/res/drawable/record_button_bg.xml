@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Big record button: ring, disc, white dot -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
+    <item>
+        <layer-list>
+            <item><shape android:shape="oval"><solid android:color="@color/record_ring" /></shape></item>
+            <item android:bottom="12dp" android:left="12dp" android:right="12dp" android:top="12dp">
+                <shape android:shape="oval"><solid android:color="@color/button_primary" /></shape>
+            </item>
+            <item android:width="56dp" android:height="56dp" android:gravity="center">
+                <shape android:shape="oval"><solid android:color="@color/white" /></shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

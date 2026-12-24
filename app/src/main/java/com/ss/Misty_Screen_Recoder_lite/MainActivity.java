@@ -4,17 +4,21 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.database.ContentObserver;
+import android.graphics.Color;
+import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.MediaStore;
 import android.provider.Settings;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
+import android.view.Window;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -24,19 +28,26 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.preference.PreferenceManager;
-import androidx.viewpager2.widget.ViewPager2;
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.chip.ChipGroup;
-import com.google.android.material.tabs.TabLayout;
-import com.google.android.material.tabs.TabLayoutMediator;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import static com.hbisoft.hbrecorder.Constants.MAX_FILE_SIZE_REACHED_ERROR;
 
 /**
- * Main screen: quality tabs and the START/STOP button.
+ * Main screen: the record button, the Quality/Sound/Bubble choices and the
+ * newest recordings; a full-screen timer while recording.
  *
  * The recorder itself lives in {@link RecordingController} so a recording
  * survives this activity being destroyed. This class only handles UI,
@@ -52,11 +63,29 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     private static final String PREF_ASKED_NOTIFICATIONS = "asked_notification_permission";
 
     private RecordingController recording;
-    private Button startbtn;
-    private ViewPager2 viewPager;
-    private QuickSettingsFragment quickSettingsFragment;
-    private AdvancedSettingsFragment advancedSettingsFragment;
+    private View homeView, recordingView, startButton, recentEmpty;
+    private TextView startLabel, spaceLeft, qualityValue, soundValue, bubbleValue;
+    private TextView recordingStatus, recordingInfo, recordingTime, recordingHint;
+    private MaterialButton pauseButton, stopButton;
+    private RecordingsAdapter recentAdapter;
 
+    private static final int RECENT_COUNT = 4;
+    private static final long TICK_MS = 250;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService loader = Executors.newSingleThreadExecutor();
+    private final Runnable tick = this::onTick;
+    private final Runnable loadHome = this::loadHome;
+    private final ContentObserver galleryObserver = new ContentObserver(handler) {
+        @Override
+        public void onChange(boolean selfChange) {
+            // Several arrive while a recording is being added; load once
+            handler.removeCallbacks(loadHome);
+            handler.postDelayed(loadHome, 300);
+        }
+    };
+
+    // Between consent and the recorder reporting the start, retries included
+    private boolean starting = false;
     // True while a Quick Settings tile start is in flight: once recording
     // starts we move the task back so the user returns to their game.
     private boolean moveToBackOnStart = false;
@@ -64,8 +93,6 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     private boolean startAfterOverlay = false;
 
     private AlertDialog overlayPermissionDialog;
-    private ChipGroup dockOptionGroup;
-    private android.widget.TextView dockOptionSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,6 +103,7 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
                 ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
 
         setContentView(R.layout.activity_main);
+        drawBehindSystemBars();
 
         recording = RecordingController.get(this);
         recording.attachUi(this);
@@ -90,17 +118,7 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             RecordTileService.setSessionActive(this, false);
         }
 
-        startbtn = findViewById(R.id.button_start);
-        startbtn.setOnClickListener(v -> handleRecordingButtonClick());
-        View recordingsButton = findViewById(R.id.button_recordings);
-        if (recordingsButton != null) {
-            recordingsButton.setOnClickListener(v ->
-                    startActivity(new Intent(this, RecordingsActivity.class)));
-        }
-        updateButton();
-
-        setupTabs();
-        setupDockOption();
+        setupViews();
 
         // savedInstanceState: a recreated activity keeps the old intent; don't start twice
         if (savedInstanceState == null && isTileStartIntent(getIntent())) {
@@ -108,75 +126,263 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         }
     }
 
-    private void setupTabs() {
-        viewPager = findViewById(R.id.viewPager);
-        TabLayout tabLayout = findViewById(R.id.tabLayout);
+    private void setupViews() {
+        homeView = findViewById(R.id.home_view);
+        recordingView = findViewById(R.id.recording_view);
+        startButton = findViewById(R.id.button_start);
+        startLabel = findViewById(R.id.start_label);
+        spaceLeft = findViewById(R.id.space_left);
+        qualityValue = findViewById(R.id.tile_quality_value);
+        soundValue = findViewById(R.id.tile_sound_value);
+        bubbleValue = findViewById(R.id.tile_bubble_value);
+        recentEmpty = findViewById(R.id.recent_empty);
+        recordingStatus = findViewById(R.id.recording_status);
+        recordingInfo = findViewById(R.id.recording_info);
+        recordingTime = findViewById(R.id.recording_time);
+        recordingHint = findViewById(R.id.recording_hint);
+        pauseButton = findViewById(R.id.button_pause);
+        stopButton = findViewById(R.id.button_stop);
 
-        quickSettingsFragment = new QuickSettingsFragment();
-        advancedSettingsFragment = new AdvancedSettingsFragment();
-        quickSettingsFragment.setOnSettingsChangedListener(new QuickSettingsFragment.OnSettingsChangedListener() {
+        startButton.setOnClickListener(v -> {
+            if (!recording.isRecording() && !recording.isStopPending()) beginStart();
+        });
+        stopButton.setOnClickListener(v -> {
+            recording.stop();
+            updateScreen();
+        });
+        pauseButton.setOnClickListener(v -> {
+            if (recording.isPaused()) recording.resume();
+            else recording.pause();
+            updateScreen();
+        });
+        findViewById(R.id.button_vault).setOnClickListener(v -> open(VaultActivity.class));
+        findViewById(R.id.button_settings).setOnClickListener(v -> open(SettingsActivity.class));
+        findViewById(R.id.button_recordings).setOnClickListener(v -> open(RecordingsActivity.class));
+        findViewById(R.id.tile_quality).setOnClickListener(v -> chooseQuality());
+        findViewById(R.id.tile_sound).setOnClickListener(v -> chooseSound());
+        findViewById(R.id.tile_bubble).setOnClickListener(v -> chooseBubble());
+
+        recentAdapter = new RecordingsAdapter(R.layout.item_recent, new RecordingsAdapter.Listener() {
             @Override
-            public void onQualityChanged(boolean isHD) {
-                // Persisted by the fragment; applied by RecordingSettings at start.
+            public void onItemClick(RecordingItem item) {
+                startActivity(VideoPlayerActivity.intent(MainActivity.this, item));
             }
 
             @Override
-            public void onAudioChanged(boolean isEnabled) {
-                if (advancedSettingsFragment != null) {
-                    advancedSettingsFragment.setAudioEnabled(isEnabled);
-                }
+            public void onItemMenuClick(RecordingItem item) {
+                // no menu on the home screen
             }
         });
+        ((RecyclerView) findViewById(R.id.recent_list)).setAdapter(recentAdapter);
+    }
 
-        ViewPagerAdapter adapter = new ViewPagerAdapter(this);
-        adapter.addFragment(quickSettingsFragment, "Quick");
-        adapter.addFragment(advancedSettingsFragment, "Advanced");
-        viewPager.setAdapter(adapter);
-        new TabLayoutMediator(tabLayout, viewPager,
-                (tab, position) -> tab.setText(position == 0 ? "Quick" : "Advanced")).attach();
+    private void open(Class<?> screen) {
+        startActivity(new Intent(this, screen));
+    }
 
-        // Reopen on the tab the user last used, and remember tab changes so the
-        // tile records with the same Quick/Advanced choice.
-        if (RecordingSettings.MODE_ADVANCED.equals(RecordingSettings.getMode(this))) {
-            viewPager.setCurrentItem(1, false);
+    /** The recording screen's colour fills the whole display, so both views pad themselves. */
+    private void drawBehindSystemBars() {
+        Window window = getWindow();
+        WindowCompat.setDecorFitsSystemWindows(window, false);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        // Dark navigation icons need Android 8.1; keep the default black bar before that
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) window.setNavigationBarColor(Color.TRANSPARENT);
+        View root = findViewById(android.R.id.content);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            homeView.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            recordingView.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    // ---- Home: choices -------------------------------------------------------
+
+    private void chooseQuality() {
+        String now = RecordingSettings.getQuality(this);
+        ChoiceSheet sheet = new ChoiceSheet(this, getString(R.string.quality));
+        addQuality(sheet, now, RecordingSettings.QUALITY_SMOOTH, R.string.quality_smooth, R.string.quality_smooth_note);
+        addQuality(sheet, now, RecordingSettings.QUALITY_SHARP, R.string.quality_sharp, R.string.quality_sharp_note);
+        addQuality(sheet, now, RecordingSettings.QUALITY_SMALL, R.string.quality_small, R.string.quality_small_note);
+        addQuality(sheet, now, RecordingSettings.QUALITY_CUSTOM, R.string.quality_custom, R.string.quality_custom_note);
+        sheet.show();
+    }
+
+    private void addQuality(ChoiceSheet sheet, String now, String quality, int name, int note) {
+        sheet.choice(getString(name), getString(note), quality.equals(now), () -> {
+            RecordingSettings.setQuality(this, quality);
+            updateChoices();
+            loadHome(); // the space left depends on it
+            if (RecordingSettings.QUALITY_CUSTOM.equals(quality)) open(CustomQualityActivity.class);
+        });
+    }
+
+    private void chooseSound() {
+        String now = RecordingSettings.isAudioEnabled(this) ? currentSound() : null;
+        ChoiceSheet sheet = new ChoiceSheet(this, getString(R.string.sound));
+        if (RecordingSettings.getAudioSourceOptions().length > 1) { // needs Android 10
+            addSound(sheet, now, "System audio", R.string.sound_system, R.string.sound_system_note);
         }
-        viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override
-            public void onPageSelected(int position) {
-                RecordingSettings.setMode(MainActivity.this, position == 1
-                        ? RecordingSettings.MODE_ADVANCED : RecordingSettings.MODE_QUICK);
-            }
+        addSound(sheet, now, "Microphone", R.string.sound_mic, R.string.sound_mic_note);
+        if (RecordingSettings.getAudioSourceOptions().length > 1) {
+            addSound(sheet, now, "System + Mic", R.string.sound_both, R.string.sound_both_note);
+        }
+        sheet.choice(getString(R.string.sound_off), getString(R.string.sound_off_note), now == null, () -> {
+            RecordingSettings.setAudioEnabled(this, false);
+            updateChoices();
+            loadHome();
+        });
+        sheet.show();
+    }
+
+    private void addSound(ChoiceSheet sheet, String now, String source, int name, int note) {
+        sheet.choice(getString(name), getString(note), source.equals(now), () -> {
+            RecordingSettings.setAudioSource(this, source);
+            RecordingSettings.setAudioEnabled(this, true);
+            updateChoices();
+            loadHome();
         });
     }
 
-    /** "Floating controls: Show / Hide" row above the buttons. */
-    private void setupDockOption() {
-        dockOptionGroup = findViewById(R.id.dock_option_group);
-        dockOptionSummary = findViewById(R.id.dock_option_summary);
-        syncDockOption();
-        dockOptionGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) return;
-            boolean show = checkedIds.get(0) == R.id.dock_show_chip;
-            if (show == RecordingSettings.isDockEnabled(this)) return;
-            RecordingSettings.setDockEnabled(this, show);
-            updateDockSummary(show);
-            recording.onDockPreferenceChanged();
-            if (show && !canDrawOverlays()) {
-                showOverlayPermissionDialog();
-            }
+    /** The saved source; values from old versions ("Voice Call") are kinds of microphone. */
+    private String currentSound() {
+        String source = RecordingSettings.getAudioSource(this);
+        return "System audio".equals(source) || "System + Mic".equals(source) ? source : "Microphone";
+    }
+
+    private void chooseBubble() {
+        boolean shown = RecordingSettings.isDockEnabled(this);
+        new ChoiceSheet(this, getString(R.string.bubble_title))
+                .choice(getString(R.string.bubble_shown), getString(R.string.bubble_shown_note), shown, () -> setBubble(true))
+                .choice(getString(R.string.bubble_hidden), getString(R.string.bubble_hidden_note), !shown, () -> setBubble(false))
+                .show();
+    }
+
+    private void setBubble(boolean show) {
+        RecordingSettings.setDockEnabled(this, show);
+        updateChoices();
+        recording.onDockPreferenceChanged();
+        if (show && !canDrawOverlays()) showOverlayPermissionDialog();
+    }
+
+    private void updateChoices() {
+        int quality, sound;
+        switch (RecordingSettings.getQuality(this)) {
+            case RecordingSettings.QUALITY_SHARP: quality = R.string.quality_sharp; break;
+            case RecordingSettings.QUALITY_SMALL: quality = R.string.quality_small; break;
+            case RecordingSettings.QUALITY_CUSTOM: quality = R.string.quality_custom; break;
+            default: quality = R.string.quality_smooth;
+        }
+        if (!RecordingSettings.isAudioEnabled(this)) {
+            sound = R.string.sound_off;
+        } else switch (currentSound()) {
+            case "System audio": sound = R.string.sound_system; break;
+            case "System + Mic": sound = R.string.sound_both; break;
+            default: sound = R.string.sound_mic;
+        }
+        qualityValue.setText(quality);
+        soundValue.setText(sound);
+        bubbleValue.setText(RecordingSettings.isDockEnabled(this) ? R.string.bubble_shown : R.string.bubble_hidden);
+    }
+
+    // ---- Home: space left and newest recordings ------------------------------
+
+    private void loadHome() {
+        if (loader.isShutdown()) return;
+        loader.execute(() -> {
+            long seconds = RecordingSettings.estimateSecondsLeft(this, recording.freeBytesForRecording());
+            List<RecordingItem> items = RecordingsLoader.load(this, RECENT_COUNT);
+            handler.post(() -> {
+                if (isDestroyed()) return;
+                long minutes = seconds / 60;
+                spaceLeft.setText(minutes < 1 ? getString(R.string.space_left_none)
+                        : minutes < 60 ? getString(R.string.space_left_minutes, minutes)
+                        : getString(R.string.space_left_hours, minutes / 60));
+                recentAdapter.setItems(items);
+                recentEmpty.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+            });
         });
     }
 
-    private void syncDockOption() {
-        if (dockOptionGroup == null) return;
-        boolean show = RecordingSettings.isDockEnabled(this);
-        dockOptionGroup.check(show ? R.id.dock_show_chip : R.id.dock_hide_chip);
-        updateDockSummary(show);
+    // ---- Home / recording screen ---------------------------------------------
+
+    /** Shows the home or the recording screen, whichever matches the recorder. */
+    private void updateScreen() {
+        boolean saving = recording.isStopPending();
+        boolean showRecording = saving || recording.hasStarted();
+        homeView.setVisibility(showRecording ? View.GONE : View.VISIBLE);
+        recordingView.setVisibility(showRecording ? View.VISIBLE : View.GONE);
+        startButton.setEnabled(!starting);
+        startLabel.setText(starting ? R.string.starting : R.string.tap_to_record);
+
+        boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        WindowInsetsControllerCompat bars = WindowCompat.getInsetsController(getWindow(), recordingView);
+        bars.setAppearanceLightStatusBars(!showRecording && !night);
+        bars.setAppearanceLightNavigationBars(!showRecording && !night);
+
+        handler.removeCallbacks(tick);
+        if (!showRecording) return;
+
+        boolean paused = recording.isPaused();
+        recordingView.setBackgroundResource(paused ? R.color.record_screen_paused : R.color.record_screen);
+        recordingStatus.setText(saving ? R.string.saving : paused ? R.string.paused : R.string.recording);
+        recordingInfo.setText(getString(R.string.recording_info, getString(qualityInfo()), getString(soundInfo())));
+        recordingHint.setText(recording.isDockShown()
+                ? R.string.leave_hint_bubble : R.string.leave_hint);
+        pauseButton.setText(paused ? R.string.resume : R.string.pause);
+        pauseButton.setEnabled(!saving);
+        stopButton.setEnabled(!saving);
+        pauseButton.setAlpha(saving ? 0.4f : 1f);
+        stopButton.setAlpha(saving ? 0.4f : 1f);
+        shownPaused = paused;
+        shownSaving = saving;
+        shownDock = recording.isDockShown();
+        showTime();
+        handler.postDelayed(tick, TICK_MS);
     }
 
-    private void updateDockSummary(boolean show) {
-        if (dockOptionSummary != null) {
-            dockOptionSummary.setText(show ? R.string.dock_option_summary_show : R.string.dock_option_summary_hide);
+    private boolean shownPaused, shownSaving, shownDock;
+
+    private void onTick() {
+        // Paused or stopped from the bubble, the notification or the tile
+        if (recording.isPaused() != shownPaused || recording.isStopPending() != shownSaving
+                || recording.isDockShown() != shownDock) {
+            updateScreen();
+            return;
+        }
+        showTime();
+        handler.postDelayed(tick, TICK_MS);
+    }
+
+    private void showTime() {
+        // The recorder's clock runs on while the file is being saved
+        if (shownSaving && recordingTime.length() > 0) return;
+        String time = FloatingDockService.formatElapsed(recording.getElapsedMs());
+        if (time.startsWith("0")) time = time.substring(1); // "0:42"; the bubble keeps "00:42"
+        if (!time.contentEquals(recordingTime.getText())) recordingTime.setText(time);
+    }
+
+    private int qualityInfo() {
+        if (recording.isRetryingWithSafeDefaults()) return R.string.info_safe;
+        switch (RecordingSettings.getQuality(this)) {
+            case RecordingSettings.QUALITY_SHARP: return R.string.info_sharp;
+            case RecordingSettings.QUALITY_SMALL: return R.string.info_small;
+            case RecordingSettings.QUALITY_CUSTOM: return R.string.info_custom;
+            default: return R.string.info_smooth;
+        }
+    }
+
+    private int soundInfo() {
+        if (!RecordingSettings.isAudioEnabled(this) || !isGranted(Manifest.permission.RECORD_AUDIO)) {
+            return R.string.info_sound_off;
+        }
+        if (recording.isRetryingWithSafeDefaults()) return R.string.info_sound_mic;
+        switch (currentSound()) {
+            case "System audio": return R.string.info_sound_system;
+            case "System + Mic": return R.string.info_sound_both;
+            default: return R.string.info_sound_mic;
         }
     }
 
@@ -203,16 +409,6 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     }
 
     // ---- Start / stop --------------------------------------------------------
-
-    private void handleRecordingButtonClick() {
-        if (recording.isStopPending()) return;
-        if (recording.isRecording()) {
-            recording.stop();
-            updateButton();
-        } else {
-            beginStart();
-        }
-    }
 
     /**
      * START or tile tap. Permissions are asked for here, when the user can see
@@ -272,24 +468,17 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     }
 
     /**
-     * Shows the system MediaProjection consent dialog. The button switches to
-     * STOP only once the user grants capture.
+     * Shows the system MediaProjection consent dialog. The recording screen
+     * appears once the recorder has started.
      */
     private void requestScreenCapture() {
         MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
         if (mpm == null) return;
-        startActivityForResult(mpm.createScreenCaptureIntent(), SCREEN_RECORD_REQUEST_CODE);
-    }
-
-    private void updateButton() {
-        if (startbtn == null) return;
-        if (recording.isStopPending()) {
-            startbtn.setText(R.string.stopping_recording);
-            startbtn.setEnabled(false);
-        } else {
-            startbtn.setText(recording.isRecording() ? R.string.stop_recording : R.string.start_recording);
-            startbtn.setEnabled(true);
-        }
+        // Android 14+ would otherwise preselect "one app", which records nothing else
+        Intent consent = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                ? mpm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+                : mpm.createScreenCaptureIntent();
+        startActivityForResult(consent, SCREEN_RECORD_REQUEST_CODE);
     }
 
     @Override
@@ -297,11 +486,13 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == SCREEN_RECORD_REQUEST_CODE) {
             if (resultCode == RESULT_OK && data != null) {
+                starting = true;
+                updateScreen();
                 recording.start(resultCode, data, moveToBackOnStart);
-                startbtn.setText(R.string.stop_recording);
             } else {
+                starting = false;
                 recording.onConsentCancelled();
-                updateButton();
+                updateScreen();
                 if (moveToBackOnStart) {
                     // User cancelled the consent dialog: return them to their app
                     moveToBackOnStart = false;
@@ -322,7 +513,8 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
 
     @Override
     public void onRecordingStarted() {
-        updateButton();
+        starting = false;
+        updateScreen();
         if (moveToBackOnStart) {
             moveToBackOnStart = false;
             moveTaskToBack(true);
@@ -331,7 +523,9 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
 
     @Override
     public void onRecordingStopped() {
-        updateButton();
+        starting = false;
+        updateScreen();
+        loadHome();
     }
 
     @Override
@@ -343,8 +537,9 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         }
         showLongToast(message);
         showLongToast("Retrying with safe settings...");
-        updateButton();
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+        starting = true; // still on the way; the failed recorder may take a moment to go
+        updateScreen();
+        handler.postDelayed(() -> {
             if (!isFinishing() && !isDestroyed()) requestScreenCapture();
         }, 1000);
     }
@@ -402,28 +597,6 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         builder.show();
     }
 
-    // ---- Menu ------------------------------------------------------------------
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_main, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == R.id.action_settings) {
-            startActivity(new Intent(this, SettingsActivity.class));
-            return true;
-        }
-        if (id == R.id.action_recordings) {
-            startActivity(new Intent(this, RecordingsActivity.class));
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
     // ---- Permissions -------------------------------------------------------------
 
     @Override
@@ -465,7 +638,7 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     /** "Show" can't work without the permission; switch to "Hide" so we don't ask every time. */
     private void hideDockWithoutPermission() {
         RecordingSettings.setDockEnabled(this, false);
-        syncDockOption();
+        updateChoices();
     }
 
     private void resumeStartAfterOverlay() {
@@ -479,16 +652,27 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
     @Override
     protected void onResume() {
         super.onResume();
-        updateButton();
+        updateScreen();
+        updateChoices(); // may have changed in Settings
         recording.recoverUnsaved();
-        syncDockOption(); // may have changed in Settings
-        if (quickSettingsFragment != null) {
-            try {
-                quickSettingsFragment.refreshHDChipState();
-            } catch (Exception e) {
-                LogUtils.e("MainActivity", "Error refreshing HD chip state: " + e.getMessage());
-            }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (RecordingsLoader.canList(this)) {
+            getContentResolver().registerContentObserver(
+                    MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, galleryObserver);
         }
+        loadHome();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        getContentResolver().unregisterContentObserver(galleryObserver);
+        handler.removeCallbacks(loadHome);
+        handler.removeCallbacks(tick);
     }
 
     @Override
@@ -508,19 +692,9 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
             overlayPermissionDialog.dismiss();
             overlayPermissionDialog = null;
         }
-        quickSettingsFragment = null;
-        advancedSettingsFragment = null;
-    }
-
-    /** Advanced tab's audio checkbox changed: keep the Quick tab in step. */
-    public void updateAudioState(boolean isEnabled) {
-        if (quickSettingsFragment != null && !isDestroyed() && !isFinishing()) {
-            try {
-                quickSettingsFragment.setAudioEnabled(isEnabled);
-            } catch (Exception e) {
-                LogUtils.e("MainActivity", "Error setting audio state in quick settings fragment: " + e.getMessage());
-            }
-        }
+        handler.removeCallbacksAndMessages(null);
+        loader.shutdown();
+        recentAdapter.shutdown();
     }
 
     private void showLongToast(final String msg) {

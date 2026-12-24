@@ -57,9 +57,56 @@ public class RecordingSettingsTest {
     }
 
     @Test
-    public void quickBitrate_sdIsSmallerThanHd() {
-        assertEquals(4_608_000, RecordingSettings.quickBitrate(720, 1280));
-        assertEquals(1_152_000, RecordingSettings.quickBitrate(360, 640));
+    public void fixedQualities_smallMakesTheSmallestFile() {
+        int[] p720 = {720, 1280};
+        // Smooth keeps the bitrate the old HD option had
+        assertEquals(4_608_000, RecordingSettings.bitrateFor(RecordingSettings.QUALITY_SMOOTH, p720));
+        assertEquals(2_304_000, RecordingSettings.bitrateFor(RecordingSettings.QUALITY_SMALL, p720));
+        assertEquals(6_220_800, RecordingSettings.bitrateFor(RecordingSettings.QUALITY_SHARP, new int[]{1080, 1920}));
+    }
+
+    @Test
+    public void sharpShortSide_isTheScreensOwnUpTo1440() {
+        assertEquals(1080, RecordingSettings.sharpShortSide(1080, 2400));
+        assertEquals(1080, RecordingSettings.sharpShortSide(2400, 1080));
+        assertEquals(1344, RecordingSettings.sharpShortSide(1344, 2992));
+        assertEquals(1440, RecordingSettings.sharpShortSide(2160, 3840));
+        assertEquals(720, RecordingSettings.sharpShortSide(720, 1600));
+    }
+
+    @Test
+    public void shortSideFor_keepsTheScreensShape() {
+        assertEquals(864, RecordingSettings.shortSideFor(1920, 1080, 2400));
+        assertArrayEquals(new int[]{864, 1920}, RecordingSettings.screenShapedSize(864, true, 1080, 2400));
+        assertEquals(1072, RecordingSettings.shortSideFor(1920, 1080, 1920));
+        assertEquals(0, RecordingSettings.shortSideFor(1920, 0, 0));
+    }
+
+    @Test
+    public void oldTabs_becomeOneQualityChoice() {
+        assertEquals("custom", RecordingSettings.qualityFromOldPrefs("advanced", true));
+        assertEquals("smooth", RecordingSettings.qualityFromOldPrefs("quick", true));
+        assertEquals("small", RecordingSettings.qualityFromOldPrefs("quick", false));
+        assertEquals("smooth", RecordingSettings.qualityFromOldPrefs(null, true)); // fresh install
+    }
+
+    @Test
+    public void customChoices_fallBackToTheNearestSupportedOne() {
+        String[] res = {"480p", "720p", "1080p"};
+        assertEquals("1080p", CustomQuality.closest(res, "1080p"));
+        assertEquals("1080p", CustomQuality.closest(res, "2160p"));
+        assertEquals("480p", CustomQuality.closest(new String[]{"480p"}, "720p"));
+        assertEquals("720p", CustomQuality.closest(new String[]{"720p"}, "480p"));
+        assertEquals("MP4 (Best Quality)", CustomQuality.closest(new String[]{"MP4 (Best Quality)"}, "WebM"));
+    }
+
+    @Test
+    public void recordedAt_isReadFromTheFileName() {
+        long at = RecordingItem.recordedAt("2026-12-23-10-22-05.mp4", 5);
+        assertEquals(at, RecordingItem.recordedAt("Recovered-2026-12-23-10-22-05.mp4", 5));
+        assertEquals(at, RecordingItem.recordedAt("2026-12-23-10-22-05_trimmed_1798000000000.mp4", 5));
+        assertEquals(5, RecordingItem.recordedAt("holiday.mp4", 5));
+        assertEquals(5, RecordingItem.recordedAt(null, 5));
     }
 
     @Test

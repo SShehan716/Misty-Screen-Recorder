@@ -1,32 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Dark theme: lighter, desaturated brand tones on tinted dark surfaces -->
-    <color name="colorPrimary">#36013f</color>
-    <color name="colorPrimaryDark">#1C0121</color>
     <color name="colorAccent">#CE93D8</color>
     <color name="brand_accent">#CE93D8</color>
 
     <color name="main_background">#141118</color>
     <color name="surface">#1F1A24</color>
     <color name="surface_variant">#2A2331</color>
-    <color name="outline">#3B3243</color>
     <color name="divider">#3B3243</color>
     <color name="text_primary">#EDE7F2</color>
     <color name="text_secondary">#A79DB1</color>
     <color name="thumb_placeholder">#2A2331</color>
 
-    <color name="toggle_selected_bg">#7B2CBF</color>
-    <color name="toggle_unselected_bg">#2A2331</color>
-    <color name="toggle_selected_text">#FFFFFF</color>
-    <color name="toggle_unselected_text">#EDE7F2</color>
-    <color name="tab_indicator">#CE93D8</color>
-    <color name="tab_text_selected">#CE93D8</color>
-    <color name="tab_text_unselected">#A79DB1</color>
-
-    <color name="chip_active_bg">#7B2CBF</color>
-    <color name="chip_inactive_bg">#2A2331</color>
-    <color name="chip_inactive_text">#EDE7F2</color>
+    <color name="record_ring">#2A2331</color>
+    <color name="danger">#FF9A94</color>
 
     <color name="button_primary">#7B2CBF</color>
-    <color name="button_secondary_text">#CE93D8</color>
+
+    <color name="snackbar_background">#EDE7F2</color>
+    <color name="snackbar_text">#1D1A21</color>
+    <color name="snackbar_action">#6A1FAD</color>
 </resources>

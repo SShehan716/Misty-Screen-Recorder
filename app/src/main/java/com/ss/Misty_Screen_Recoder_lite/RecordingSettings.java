@@ -22,16 +22,24 @@ import com.hbisoft.hbrecorder.HBRecorderCodecInfo;
  * choices from here, so a recording started from either place uses the same
  * quality without the user having to pick it again.
  *
- * All values live in the default SharedPreferences. The Advanced keys
- * ("saved_*") are the ones AdvancedSettingsFragment already writes.
+ * All values live in the default SharedPreferences. The "saved_*" keys hold the
+ * Custom quality choices; {@link CustomQuality} lists and edits them.
  */
 public final class RecordingSettings {
 
-    public static final String MODE_QUICK = "quick";
-    public static final String MODE_ADVANCED = "advanced";
+    /** 60 fps at 720p, for games. */
+    public static final String QUALITY_SMOOTH = "smooth";
+    /** The screen's own resolution at 30 fps, for apps and text. */
+    public static final String QUALITY_SHARP = "sharp";
+    /** 720p at 30 fps. */
+    public static final String QUALITY_SMALL = "small";
+    /** The user's own "saved_*" choices. */
+    public static final String QUALITY_CUSTOM = "custom";
 
-    static final String KEY_MODE = "record_settings_mode";
-    static final String KEY_QUICK_HD = "quick_quality_hd";
+    static final String KEY_QUALITY = "record_quality";
+    // Before v5: a Quick/Advanced mode plus an HD flag
+    private static final String OLD_KEY_MODE = "record_settings_mode";
+    private static final String OLD_KEY_QUICK_HD = "quick_quality_hd";
     static final String KEY_AUDIO_ENABLED = "audio_enabled";
 
     static final String KEY_ADV_ENCODER = "saved_encoder";
@@ -42,7 +50,7 @@ public final class RecordingSettings {
     static final String KEY_ADV_AUDIO_SOURCE = "saved_audio_source";
 
     private static final String KEY_SCHEMA = "record_settings_schema";
-    private static final int SCHEMA_VERSION = 4;
+    private static final int SCHEMA_VERSION = 5;
 
     private RecordingSettings() {}
 
@@ -81,6 +89,14 @@ public final class RecordingSettings {
             if (encoder.contains("VP8") || encoder.contains("H.263")) e.remove(KEY_ADV_ENCODER);
             if (p.getString(KEY_ADV_OUTPUT_FORMAT, "").contains("WebM")) e.remove(KEY_ADV_OUTPUT_FORMAT);
         }
+        if (schema < 5) {
+            // v5: one Quality choice instead of the Quick/Advanced tabs
+            if (!p.contains(KEY_QUALITY)) {
+                e.putString(KEY_QUALITY, qualityFromOldPrefs(
+                        p.getString(OLD_KEY_MODE, null), p.getBoolean(OLD_KEY_QUICK_HD, true)));
+            }
+            e.remove(OLD_KEY_MODE).remove(OLD_KEY_QUICK_HD);
+        }
         e.putInt(KEY_SCHEMA, SCHEMA_VERSION).apply();
     }
 
@@ -88,22 +104,32 @@ public final class RecordingSettings {
         return PreferenceManager.getDefaultSharedPreferences(context);
     }
 
-    public static String getMode(Context context) {
-        return MODE_ADVANCED.equals(prefs(context).getString(KEY_MODE, MODE_QUICK))
-                ? MODE_ADVANCED : MODE_QUICK;
+    static String qualityFromOldPrefs(String mode, boolean hd) {
+        if ("advanced".equals(mode)) return QUALITY_CUSTOM;
+        return hd ? QUALITY_SMOOTH : QUALITY_SMALL;
     }
 
-    public static void setMode(Context context, String mode) {
-        prefs(context).edit().putString(KEY_MODE, mode).apply();
+    /** One of the QUALITY_ values. */
+    public static String getQuality(Context context) {
+        String saved = prefs(context).getString(KEY_QUALITY, QUALITY_SMOOTH);
+        switch (saved) {
+            case QUALITY_SHARP: case QUALITY_SMALL: case QUALITY_CUSTOM:
+                return saved;
+            default:
+                return QUALITY_SMOOTH;
+        }
     }
 
-    /** HD is the default because that is what the recorder produced before this was saved. */
-    public static boolean isQuickHd(Context context) {
-        return prefs(context).getBoolean(KEY_QUICK_HD, true);
+    public static void setQuality(Context context, String quality) {
+        prefs(context).edit().putString(KEY_QUALITY, quality).apply();
     }
 
-    public static void setQuickHd(Context context, boolean hd) {
-        prefs(context).edit().putBoolean(KEY_QUICK_HD, hd).apply();
+    public static boolean isAudioEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_AUDIO_ENABLED, true);
+    }
+
+    public static void setAudioEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_AUDIO_ENABLED, enabled).apply();
     }
 
     /** "Floating controls: Show / Hide" while recording. Key predates RecordingSettings. */
@@ -125,50 +151,89 @@ public final class RecordingSettings {
      */
     public static String applyTo(Context context, HBRecorder recorder) {
         SharedPreferences p = prefs(context);
-        boolean portrait = context.getResources().getConfiguration().orientation
-                != Configuration.ORIENTATION_LANDSCAPE;
-
         recorder.isAudioEnabled(p.getBoolean(KEY_AUDIO_ENABLED, true));
         recorder.setAudioSource(mapAudioSourceName(
                 p.getString(KEY_ADV_AUDIO_SOURCE, "Microphone")));
-        recorder.setAudioBitrate(128000);
+        recorder.setAudioBitrate(AUDIO_BITRATE);
         recorder.setAudioSamplingRate(44100);
-        // Explicit bitrate/fps for both modes; without this HBRecorder ignores them.
+        // Explicit bitrate/fps; without this HBRecorder ignores them.
         recorder.enableCustomSettings();
 
-        if (MODE_ADVANCED.equals(getMode(context))) {
-            String format = toTechnicalFormat(p.getString(KEY_ADV_OUTPUT_FORMAT, "MP4"));
-            String encoder = toTechnicalEncoder(p.getString(KEY_ADV_ENCODER, "H.264"));
-            recorder.setVideoEncoder(encoder);
-            recorder.setOutputFormat(format);
-            int shortSide = resolutionShortSide(p.getString(KEY_ADV_RESOLUTION, "720p"));
-            setDimensions(recorder, recordingSize(context, shortSide, portrait, encoder));
-            recorder.recordHDVideo(shortSide >= 720);
-            recorder.setVideoFrameRate(parseLeadingInt(p.getString(KEY_ADV_FRAMERATE, "30"), 30));
-            recorder.setVideoBitrate(parseLeadingInt(p.getString(KEY_ADV_BITRATE, "4 Mbps"), 4) * 1_000_000);
-            return mimeFor(format);
-        }
+        Video v = resolveVideo(context);
+        recorder.setVideoEncoder(v.encoder);
+        recorder.setOutputFormat(v.format);
+        setDimensions(recorder, v.size);
+        recorder.recordHDVideo(Math.min(v.size[0], v.size[1]) >= 720);
+        recorder.setVideoFrameRate(v.fps);
+        recorder.setVideoBitrate(v.bitrate);
+        return mimeFor(v.format);
+    }
 
-        // Quick mode: same values the recorder used before custom settings were enabled.
-        boolean hd = isQuickHd(context);
-        recorder.setVideoEncoder("H264");
-        recorder.setOutputFormat("MPEG_4");
-        recorder.recordHDVideo(hd);
-        int shortSide = hd ? 720 : 360;
-        int[] wh = recordingSize(context, shortSide, portrait, "H264");
-        setDimensions(recorder, wh);
-        recorder.setVideoFrameRate(hd ? 60 : 30);
-        recorder.setVideoBitrate(quickBitrate(wh[0], wh[1]));
-        return "video/mp4";
+    private static final int AUDIO_BITRATE = 128000;
+
+    private static final class Video {
+        String encoder = "H264";
+        String format = "MPEG_4";
+        int[] size; // {width, height}
+        int fps;
+        int bitrate;
+    }
+
+    /** The video settings the saved quality stands for on this device. */
+    private static Video resolveVideo(Context context) {
+        SharedPreferences p = prefs(context);
+        boolean portrait = context.getResources().getConfiguration().orientation
+                != Configuration.ORIENTATION_LANDSCAPE;
+        Video v = new Video();
+        switch (getQuality(context)) {
+            case QUALITY_CUSTOM:
+                v.format = toTechnicalFormat(p.getString(KEY_ADV_OUTPUT_FORMAT, "MP4"));
+                v.encoder = toTechnicalEncoder(p.getString(KEY_ADV_ENCODER, "H.264"));
+                v.size = recordingSize(context,
+                        resolutionShortSide(p.getString(KEY_ADV_RESOLUTION, "720p")), portrait, v.encoder);
+                v.fps = parseLeadingInt(p.getString(KEY_ADV_FRAMERATE, "30"), 30);
+                v.bitrate = parseLeadingInt(p.getString(KEY_ADV_BITRATE, "4 Mbps"), 4) * 1_000_000;
+                break;
+            case QUALITY_SHARP:
+                v.size = sharpSize(context, portrait);
+                v.fps = 30;
+                v.bitrate = bitrateFor(QUALITY_SHARP, v.size);
+                break;
+            case QUALITY_SMALL:
+                v.size = recordingSize(context, 720, portrait, v.encoder);
+                v.fps = 30;
+                v.bitrate = bitrateFor(QUALITY_SMALL, v.size);
+                break;
+            default:
+                v.size = recordingSize(context, 720, portrait, v.encoder);
+                v.fps = 60;
+                v.bitrate = bitrateFor(QUALITY_SMOOTH, v.size);
+                break;
+        }
+        return v;
     }
 
     /**
-     * Quick-mode bitrate: 5 bits per pixel per second (~4.6 Mbps at 720p,
-     * ~1.15 Mbps at 360p). SD used to be a flat 12 Mbps, which made the
-     * "smaller" option produce larger files than HD.
+     * Bitrate for the fixed qualities, from the frame's pixels: about 5.8, 7.8
+     * and 2.9 Mbps for Smooth, Sharp and Small on a 1080x2400 screen.
      */
-    static int quickBitrate(int width, int height) {
-        return 5 * width * height;
+    static int bitrateFor(String quality, int[] size) {
+        int pixels = size[0] * size[1];
+        if (QUALITY_SHARP.equals(quality)) return 3 * pixels;
+        return QUALITY_SMALL.equals(quality) ? 5 * pixels / 2 : 5 * pixels;
+    }
+
+    /**
+     * Roughly how many seconds of recording fit in the free space with the saved
+     * settings. Asks the encoder what it supports, so call it off the main thread.
+     */
+    public static long estimateSecondsLeft(Context context, long freeBytes) {
+        boolean audio = isAudioEnabled(context);
+        long bits = resolveVideo(context).bitrate + (audio ? AUDIO_BITRATE : 0);
+        // System audio is saved from a temporary copy of the same size
+        boolean needsCopy = audio && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                && mapAudioSourceName(getAudioSource(context)).startsWith("SYSTEM");
+        return Math.max(0, freeBytes) * 8 / bits / (needsCopy ? 2 : 1);
     }
 
     /**
@@ -195,7 +260,7 @@ public final class RecordingSettings {
         return "video/mp4";
     }
 
-    /** Audio source labels shown in both tabs. System audio needs Android 10+. */
+    /** Audio source values, as saved. System audio needs Android 10+. */
     public static String[] getAudioSourceOptions() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             return new String[]{"Microphone", "System audio", "System + Mic"};
@@ -235,14 +300,47 @@ public final class RecordingSettings {
      * stop at 1920x1088).
      */
     private static int[] recordingSize(Context context, int shortSide, boolean portrait, String encoder) {
+        DisplayMetrics m = screenMetrics(context);
         int[] fallback = orientedSize(shortSide, portrait);
-        DisplayManager dm = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
-        Display display = dm != null ? dm.getDisplay(Display.DEFAULT_DISPLAY) : null;
-        if (display == null) return fallback;
-        DisplayMetrics m = new DisplayMetrics();
-        display.getRealMetrics(m);
+        if (m == null) return fallback;
         int[] size = screenShapedSize(shortSide, portrait, m.widthPixels, m.heightPixels);
         return isEncodable(size, "HEVC".equals(encoder) ? "video/hevc" : "video/avc") ? size : fallback;
+    }
+
+    /**
+     * The screen's own resolution (at most 1440p), or the largest frame of the same
+     * shape the encoder takes. Many phones stop at 1920 pixels on the long side.
+     */
+    private static int[] sharpSize(Context context, boolean portrait) {
+        DisplayMetrics m = screenMetrics(context);
+        if (m != null) {
+            int own = sharpShortSide(m.widthPixels, m.heightPixels);
+            int fits1920 = shortSideFor(1920, m.widthPixels, m.heightPixels);
+            for (int shortSide : new int[]{own, 1080, fits1920}) {
+                if (shortSide > own || shortSide <= 720) continue;
+                int[] size = screenShapedSize(shortSide, portrait, m.widthPixels, m.heightPixels);
+                if (isEncodable(size, "video/avc")) return size;
+            }
+        }
+        return recordingSize(context, 720, portrait, "H264");
+    }
+
+    /** The short side (a multiple of 16) of a screen-shaped frame with this long side. */
+    static int shortSideFor(int longSide, int screenW, int screenH) {
+        return longSide * Math.min(screenW, screenH) / Math.max(1, Math.max(screenW, screenH)) / 16 * 16;
+    }
+
+    static int sharpShortSide(int screenW, int screenH) {
+        return Math.min(1440, Math.min(screenW, screenH)) / 8 * 8;
+    }
+
+    private static DisplayMetrics screenMetrics(Context context) {
+        DisplayManager dm = (DisplayManager) context.getSystemService(Context.DISPLAY_SERVICE);
+        Display display = dm != null ? dm.getDisplay(Display.DEFAULT_DISPLAY) : null;
+        if (display == null) return null;
+        DisplayMetrics m = new DisplayMetrics();
+        display.getRealMetrics(m);
+        return m;
     }
 
     /** {width, height} with the given short side and the screen's aspect ratio. */

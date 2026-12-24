@@ -1,12 +1,12 @@
-# Graph Report - Misty-Screen-Recoder(lite)  (2026-12-23)
+# Graph Report - Misty-Screen-Recoder(lite)  (2026-12-24)
 
 ## Corpus Check
-- 63 files · ~38,603 words
+- 63 files · ~39,116 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 900 nodes · 2096 edges · 43 communities (32 shown, 11 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 204 edges (avg confidence: 0.81)
+- 914 nodes · 2133 edges · 44 communities (33 shown, 11 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 209 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
@@ -45,6 +45,7 @@
 - Manifest & Launcher Icon (mdpi)
 - Play Store Icon & Brand Identity
 - Foreground Icon Recording Dot
+- .applyTo
 - HBRecorder Error Constants
 - Test
 - Architecture
@@ -62,9 +63,9 @@
 4. `ScreenRecordService` - 46 edges
 5. `FloatingDockService` - 41 edges
 6. `RecordingSettings` - 34 edges
-7. `RecordingItem` - 31 edges
-8. `HBRecorderCodecInfo` - 31 edges
-9. `VaultActivity` - 28 edges
+7. `VaultActivity` - 33 edges
+8. `RecordingItem` - 31 edges
+9. `HBRecorderCodecInfo` - 31 edges
 10. `FrameRelay` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -85,7 +86,7 @@
 ## Hyperedges (group relationships)
 - **GitHub Issue Triage Workflow** — github_issue_template_bug_report, github_issue_template_feature_request, github_issue_template_question, github_stale [INFERRED 0.85]
 
-## Communities (43 total, 11 thin omitted)
+## Communities (44 total, 11 thin omitted)
 
 ### Community 0 - "NotificationReceiver.java"
 Cohesion: 0.43
@@ -96,24 +97,24 @@ Cohesion: 0.06
 Nodes (26): AudioRecord, BufferInfo, Builder, DisplayListener, InternalAudioCapture, MediaMuxer, MediaProjection, RequiresApi (+18 more)
 
 ### Community 2 - "File Naming & Output Watching"
-Cohesion: 0.14
-Nodes (4): HBRecorder, Context, RequiresApi, Uri
+Cohesion: 0.18
+Nodes (3): Context, RequiresApi, Uri
 
 ### Community 3 - "Recordings Library UI"
-Cohesion: 0.08
-Nodes (23): Adapter, Bundle, Intent, Override, TextView, RecordingsActivity, Handler, ImageView (+15 more)
+Cohesion: 0.06
+Nodes (26): Adapter, Context, Uri, RecordingItem, Bundle, Intent, Override, TextView (+18 more)
 
 ### Community 4 - "Recording Settings & Format Config"
 Cohesion: 0.10
 Nodes (8): SharedPreferences, Video, DisplayMetrics, HBRecorderCodecInfo, Context, RequiresApi, RecordingInfo, MediaCodecInfo
 
 ### Community 5 - "App Init & PIN Security"
-Cohesion: 0.10
-Nodes (18): Context, SharedPreferences, PinManager, Bundle, Handler, TextView, View, Step (+10 more)
+Cohesion: 0.09
+Nodes (21): Context, SharedPreferences, PinManager, Bundle, Handler, Intent, Override, TextView (+13 more)
 
 ### Community 6 - "Vault Encryption & Storage"
-Cohesion: 0.09
-Nodes (12): Context, Uri, RecordingItem, Override, Callback, FileCallback, Context, Handler (+4 more)
+Cohesion: 0.11
+Nodes (9): VaultCrypto, Callback, FileCallback, Context, Handler, Uri, VaultItem, VaultManager (+1 more)
 
 ### Community 7 - "Audio Source Guide & Project Docs"
 Cohesion: 0.20
@@ -121,23 +122,27 @@ Nodes (9): Audio Source Guide, How system audio works, Limitations, Verifying, J
 
 ### Community 8 - "AdvancedSettingsFragment"
 Cohesion: 0.06
-Nodes (16): LogUtils, Context, Handler, Intent, Override, RequiresApi, Uri, RecordingController (+8 more)
+Nodes (16): LogUtils, Context, Handler, Intent, Override, Uri, RecordingController, Ui (+8 more)
 
 ### Community 9 - "Trim Activity Playback"
 Cohesion: 0.10
-Nodes (21): Bundle, Configuration, Context, ExoPlayer, Intent, MaterialButton, Override, TextView (+13 more)
+Nodes (22): Bundle, Configuration, Context, ExoPlayer, Intent, MaterialButton, Override, TextView (+14 more)
+
+### Community 10 - "Quick Settings Fragment"
+Cohesion: 0.23
+Nodes (6): ByteBuffer, FileChannel, Mp4Rotation, Test, Mp4RotationTest, TemporaryFolder
 
 ### Community 11 - "App Launcher Icons (hdpi/xhdpi/xxhdpi)"
 Cohesion: 0.11
 Nodes (22): Misty Screen Recorder (lite) Android app, AndroidManifest.xml (app module), icon.png (App Icon), App Launcher Icon (hdpi), ic_launcher_round.png (mipmap-hdpi): round Android launcher icon, dark indigo/purple filled circle background with a centered white ring/circle outline containing a solid red dot, evoking a camcorder/record-button glyph representing the screen recorder app, ic_launcher_round.png (mdpi), ic_launcher.png (xhdpi launcher icon), ic_launcher_foreground.png (xhdpi) (+14 more)
 
 ### Community 12 - "AdvancedSettingsFragment"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (12): EGLContext, EGLDisplay, EGLSurface, FloatBuffer, HandlerThread, FramePacer, FrameRelay, Handler (+4 more)
 
 ### Community 13 - "Floating Dock Service"
-Cohesion: 0.09
-Nodes (19): BubbleTouchListener, FloatingDockService, Configuration, Handler, IBinder, ImageView, Intent, Override (+11 more)
+Cohesion: 0.12
+Nodes (17): BubbleTouchListener, FloatingDockService, Configuration, Handler, IBinder, ImageView, Intent, Override (+9 more)
 
 ### Community 14 - "Recording Countdown Timer"
 Cohesion: 0.22
@@ -149,11 +154,11 @@ Nodes (9): Misty Screen Recorder (lite) app (com.ss.Misty_Screen_Recoder_lite), 
 
 ### Community 17 - "MainPreferenceFragment"
 Cohesion: 0.09
-Nodes (14): CustomQuality, Context, SharedPreferences, CustomQualityActivity, Bundle, Override, TextView, View (+6 more)
+Nodes (15): CustomQuality, Context, SharedPreferences, CustomQualityActivity, Bundle, Override, TextView, View (+7 more)
 
 ### Community 18 - "Log Utilities"
-Cohesion: 0.07
-Nodes (18): Context, Uri, TrimUtils, ByteBuffer, FileChannel, AvMuxer, FileDescriptor, MediaMuxer (+10 more)
+Cohesion: 0.11
+Nodes (13): RequiresApi, Context, Uri, TrimUtils, AvMuxer, FileDescriptor, MediaMuxer, RequiresApi (+5 more)
 
 ### Community 19 - "Instrumented Test"
 Cohesion: 0.60
@@ -192,8 +197,8 @@ Cohesion: 0.22
 Nodes (8): Documentation & Compliance, Implementation Plan - Resolve Advertising ID Declaration Conflict, Manual Verification, [MODIFY] [privacy_policy.html](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/privacy_policy.html), [MODIFY] [strings.xml](file:///Users/sachinshehan/Documents/Projects/Android Studio- Projects/Misty-Screen-Recoder(lite)/app/src/main/res/values/strings.xml), Proposed Changes, User Review Required, Verification Plan
 
 ### Community 39 - ".setOnClickListeners"
-Cohesion: 0.07
-Nodes (15): AlertDialog, ChoiceSheet, AppCompatActivity, View, ViewGroup, Bundle, Handler, Intent (+7 more)
+Cohesion: 0.06
+Nodes (17): AlertDialog, ChoiceSheet, AppCompatActivity, View, ViewGroup, Bundle, Handler, Intent (+9 more)
 
 ### Community 41 - "Walkthrough - Privacy Policy Alignment"
 Cohesion: 0.33
@@ -221,11 +226,11 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: references_as_roundIcon) - confidence is low._
 - **What is the exact relationship between `ic_launcher_round.png (xhdpi round launcher icon)` and `ic_launcher_round.png (xxxhdpi)`?**
   _Edge tagged AMBIGUOUS (relation: same_asset_different_density_as) - confidence is low._
-- **Why does `ScreenRecordService` connect `Trim Utilities & Video Editing` to `Log Utilities`, `File Naming & Output Watching`, `AdvancedSettingsFragment`, `Vault Encryption & Storage`?**
-  _High betweenness centrality (0.137) - this node is a cross-community bridge._
-- **Why does `HBRecorder` connect `File Naming & Output Watching` to `Recording Settings & Format Config`, `AdvancedSettingsFragment`, `HBRecorderListener`, `Recording Countdown Timer`, `ViewPager Adapter`, `Vault Subsystem (docs hyperedge)`, `.applyTo`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
-- **Why does `RecordingController` connect `AdvancedSettingsFragment` to `File Naming & Output Watching`, `.setOnClickListeners`, `HBRecorderListener`, `Floating Dock Service`, `ViewPager Adapter`, `Log Utilities`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **Why does `ScreenRecordService` connect `Trim Utilities & Video Editing` to `Vault Encryption & Storage`, `.setOnClickListeners`, `AdvancedSettingsFragment`, `.getFileName`, `.applyTo`?**
+  _High betweenness centrality (0.140) - this node is a cross-community bridge._
+- **Why does `HBRecorder` connect `.applyTo` to `File Naming & Output Watching`, `Recording Settings & Format Config`, `AdvancedSettingsFragment`, `HBRecorderListener`, `Recording Countdown Timer`, `ViewPager Adapter`, `Vault Subsystem (docs hyperedge)`, `.getFileName`?**
+  _High betweenness centrality (0.122) - this node is a cross-community bridge._
+- **Why does `RecordingController` connect `AdvancedSettingsFragment` to `File Naming & Output Watching`, `.setOnClickListeners`, `HBRecorderListener`, `Floating Dock Service`, `Log Utilities`, `.applyTo`?**
+  _High betweenness centrality (0.112) - this node is a cross-community bridge._
 - **What connects `UNLOCK`, `CREATE`, `REPEAT` to the rest of the system?**
   _43 weakly-connected nodes found - possible documentation gaps or missing edges._

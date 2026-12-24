@@ -1,7 +1,7 @@
 {
   "app/build.gradle": {
-    "mtime": 1798045217.3774793,
-    "ast_hash": "41209a250dacdcc4b936824f1ec68f68",
+    "mtime": 1798074801.418781,
+    "ast_hash": "c2fa1b3958b12795404ef7d429036475",
     "semantic_hash": ""
   },
   "app/release/output-metadata.json": {
@@ -25,8 +25,8 @@
     "semantic_hash": "81e4ad0edcb994c53402731faafbba87"
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java": {
-    "mtime": 1798049964.9992774,
-    "ast_hash": "69b5610339b66ad07b05e4f57c32d89a",
+    "mtime": 1798074801.3905187,
+    "ast_hash": "00a24a2d6224bf5af71a1dd4102938cc",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MyApplication.java": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java": {
-    "mtime": 1798047956.2855322,
-    "ast_hash": "cdc4ba1a3b480fed7c4ad78f68cf8199",
+    "mtime": 1798074801.398063,
+    "ast_hash": "bfc433aeddebc28d1f9448f687f72d8f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimActivity.java": {
@@ -70,8 +70,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultActivity.java": {
-    "mtime": 1798050514.1319675,
-    "ast_hash": "712b98faf2ef03da5c095e83250247da",
+    "mtime": 1798075112.1962276,
+    "ast_hash": "c1b75e2fa6a7d222cb2b660258efd30d",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultCrypto.java": {
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VideoPlayerActivity.java": {
-    "mtime": 1798050514.13234,
-    "ast_hash": "6ba857db869fd42d0da67bf096892062",
+    "mtime": 1798075112.1957448,
+    "ast_hash": "20fea598a3590edd06c48e5abd9e6e09",
     "semantic_hash": ""
   },
   "app/src/test/java/com/hbisoft/hbrecorderexample/ExampleUnitTest.java": {
@@ -205,8 +205,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798049734.4971168,
-    "ast_hash": "c757d318f2999165aaf30dff9540ebc9",
+    "mtime": 1798074801.4222076,
+    "ast_hash": "ce866f99bf188f73d6abce4107d76d6c",
     "semantic_hash": ""
   },
   "License.txt": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordTileService.java": {
-    "mtime": 1796795801.5510945,
-    "ast_hash": "5188811d8dc68e9f0bc72913fd3bfcfd",
+    "mtime": 1798074801.3936803,
+    "ast_hash": "471c3addb99f35ed6ffd35d99ad26f90",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingSettings.java": {
@@ -375,13 +375,13 @@
     "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FramePacer.java": {
-    "mtime": 1798043388.792433,
-    "ast_hash": "b9ac68730c0b14bf2c8c5bb080b14685",
+    "mtime": 1798074801.382294,
+    "ast_hash": "5e864ff6469fd23f058cb6cb124fd814",
     "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FrameRelay.java": {
-    "mtime": 1798043949.831587,
-    "ast_hash": "aa51507bb1d8faa2da84300ff4b191cd",
+    "mtime": 1798074801.3852966,
+    "ast_hash": "b4bc6d87aeea9d898e96888314e4de0d",
     "semantic_hash": ""
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Mp4Rotation.java": {
@@ -390,8 +390,8 @@
     "semantic_hash": ""
   },
   "hbrecorder/src/test/java/com/hbisoft/hbrecorder/FramePacerTest.java": {
-    "mtime": 1798043388.7951093,
-    "ast_hash": "fbe3b946f93da464bc84fde2cf2e8e39",
+    "mtime": 1798074801.3873444,
+    "ast_hash": "12d448c75c3af7ef82f2554284f26d66",
     "semantic_hash": ""
   },
   "hbrecorder/src/test/java/com/hbisoft/hbrecorder/Mp4RotationTest.java": {
@@ -400,8 +400,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/ChoiceSheet.java": {
-    "mtime": 1798047535.5156114,
-    "ast_hash": "50bc334f91cc38ff178cdcd1f3c4292f",
+    "mtime": 1798074801.41176,
+    "ast_hash": "2dbacaf57204cf81105accc75c01c729",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/CustomQuality.java": {

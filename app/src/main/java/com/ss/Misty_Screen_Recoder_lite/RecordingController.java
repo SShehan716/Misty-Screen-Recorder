@@ -81,6 +81,7 @@ public final class RecordingController implements HBRecorderListener {
 
     // Elapsed-time bookkeeping for the floating controls (excludes pauses)
     private long startedAtMs = 0;
+    private boolean dockShown = false;
     private long pausedTotalMs = 0;
     private long pausedAtMs = 0;
     private boolean paused = false;
@@ -99,6 +100,14 @@ public final class RecordingController implements HBRecorderListener {
     @MainThread
     public void detachUi(Ui ui) {
         if (this.ui == ui) this.ui = null;
+    }
+
+    /**
+     * True from the moment recording really began until it ended or failed.
+     * isRecording() is also true while the service is starting or shutting down.
+     */
+    public boolean hasStarted() {
+        return startedAtMs != 0;
     }
 
     public boolean isRecording() {
@@ -133,7 +142,7 @@ public final class RecordingController implements HBRecorderListener {
                 ? RecordingSettings.applySafeDefaults(app, recorder)
                 : RecordingSettings.applyTo(app, recorder);
         LogUtils.d("RecordingController", "Starting with "
-                + (retryWithSafeDefaults ? "safe defaults" : RecordingSettings.getMode(app) + " settings"));
+                + (retryWithSafeDefaults ? "safe defaults" : RecordingSettings.getQuality(app) + " quality"));
         setOutput(mime);
         recorder.startScreenRecording(consentData, resultCode);
     }
@@ -203,6 +212,11 @@ public final class RecordingController implements HBRecorderListener {
         return app.getFilesDir().getUsableSpace() >= MIN_FREE_BYTES;
     }
 
+    /** Free space above the reserve {@link #hasRoomToRecord} keeps. */
+    public long freeBytesForRecording() {
+        return Math.max(0, app.getFilesDir().getUsableSpace() - MIN_FREE_BYTES);
+    }
+
     /**
      * Finishes recordings that couldn't be saved earlier (storage was full, or
      * the process was killed while saving). They stay on disk until there is room.
@@ -265,9 +279,20 @@ public final class RecordingController implements HBRecorderListener {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(app)) return;
         try {
             app.startService(new Intent(app, FloatingDockService.class));
+            dockShown = true;
         } catch (Exception e) {
             LogUtils.e("RecordingController", "Error starting floating dock: " + e.getMessage());
         }
+    }
+
+    /** Whether the floating controls are up for the current recording. */
+    public boolean isDockShown() {
+        return dockShown;
+    }
+
+    /** The user dropped them on "hide": they stay away for this recording only. */
+    void onDockHidden() {
+        dockShown = false;
     }
 
     /** The Show/Hide option changed: apply it to a recording in progress too. */
@@ -371,7 +396,7 @@ public final class RecordingController implements HBRecorderListener {
         retryWithSafeDefaults = false;
         resetTiming();
         stopFloatingDock();
-        toast("Recording saved successfully!");
+        toast(app.getString(R.string.recording_saved));
         publishToGallery();
         if (ui != null) ui.onRecordingStopped();
     }
@@ -432,6 +457,7 @@ public final class RecordingController implements HBRecorderListener {
     }
 
     private void stopFloatingDock() {
+        dockShown = false;
         try {
             app.stopService(new Intent(app, FloatingDockService.class));
         } catch (Exception e) {

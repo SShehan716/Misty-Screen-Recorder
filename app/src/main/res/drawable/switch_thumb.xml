@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 24dp dot in a 32dp thumb: the clear 8dp stroke insets the fill by 4dp.
+     An <inset> would be ignored, SwitchCompat lines up its content with the edge. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="32dp" android:height="32dp" />
+    <solid android:color="#FFFFFF" />
+    <stroke android:width="8dp" android:color="@android:color/transparent" />
+</shape>

@@ -1,44 +1,49 @@
 package com.ss.Misty_Screen_Recoder_lite;
 
-import android.Manifest;
-import android.content.ContentUris;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
+import android.text.format.Formatter;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.PopupMenu;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.content.ContextCompat;
+import androidx.core.app.ActivityCompat;
+import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
- * Library of screen recordings saved by the app (Movies/HBRecorder).
- * From here videos can be played, trimmed, shared, deleted, or hidden
- * in the encrypted private vault.
+ * All recordings in a grid: play, trim, share, hide in the vault or delete.
+ * Deleting waits for the Undo message to go away before the file is removed.
  */
 public class RecordingsActivity extends AppCompatActivity implements RecordingsAdapter.Listener {
     private static final int REQUEST_MEDIA_PERMISSION = 4001;
+    private static final int REQUEST_DELETE = 4002;
+    private static final int UNDO_MS = 6000;
 
     private RecordingsAdapter adapter;
-    private TextView emptyView;
+    private TextView countView;
+    private RecyclerView recyclerView;
+    private final ExecutorService loader = Executors.newSingleThreadExecutor();
+    @Nullable private RecordingItem pendingDelete;
+    @Nullable private Snackbar undoBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,55 +51,50 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         setContentView(R.layout.activity_recordings);
 
         Toolbar toolbar = findViewById(R.id.recordings_toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.my_recordings);
-        }
+        toolbar.setNavigationOnClickListener(v -> finish());
+        toolbar.setOnMenuItemClickListener(item -> {
+            startActivity(new Intent(this, VaultActivity.class));
+            return true;
+        });
 
-        emptyView = findViewById(R.id.recordings_empty);
-        RecyclerView recyclerView = findViewById(R.id.recordings_list);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new RecordingsAdapter(this);
+        countView = findViewById(R.id.recordings_count);
+        recyclerView = findViewById(R.id.recordings_list);
+        int columns = Math.max(2, getResources().getConfiguration().screenWidthDp / 200);
+        recyclerView.setLayoutManager(new GridLayoutManager(this, columns));
+        adapter = new RecordingsAdapter(R.layout.item_recording_grid, this);
         recyclerView.setAdapter(adapter);
 
-        // Android 10+ lets an app see the videos it created without permission. It's
-        // only needed for recordings from a previous install, so ask once and don't insist.
-        if (!hasMediaPermission() && (!canListWithoutPermission() || shouldAskForOldRecordings())) {
-            requestMediaPermission();
+        // Without the permission Android 10+ only hides recordings from a previous
+        // install, so ask once there and don't insist.
+        if (!RecordingsLoader.hasPermission(this)
+                && (!RecordingsLoader.canList(this) || shouldAskForOldRecordings())) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{RecordingsLoader.permission()}, REQUEST_MEDIA_PERMISSION);
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (hasMediaPermission() || canListWithoutPermission()) {
-            loadRecordings();
-        }
+        loadRecordings();
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Leaving the screen ends the chance to undo
+        if (undoBar != null) undoBar.dismiss();
+        commitDelete();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        loader.shutdown();
         adapter.shutdown();
     }
 
     // ---------- permissions ----------
-
-    private String requiredPermission() {
-        if (Build.VERSION.SDK_INT >= 33) {
-            return Manifest.permission.READ_MEDIA_VIDEO;
-        }
-        return Manifest.permission.READ_EXTERNAL_STORAGE;
-    }
-
-    private boolean hasMediaPermission() {
-        return ContextCompat.checkSelfPermission(this, requiredPermission()) == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private static boolean canListWithoutPermission() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
-    }
 
     private boolean shouldAskForOldRecordings() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
@@ -103,18 +103,13 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         return true;
     }
 
-    private void requestMediaPermission() {
-        androidx.core.app.ActivityCompat.requestPermissions(this,
-                new String[]{requiredPermission()}, REQUEST_MEDIA_PERMISSION);
-    }
-
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_MEDIA_PERMISSION) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 loadRecordings();
-            } else if (!canListWithoutPermission()) {
+            } else if (!RecordingsLoader.canList(this)) {
                 Toast.makeText(this, R.string.media_permission_needed, Toast.LENGTH_LONG).show();
                 finish();
             }
@@ -124,214 +119,134 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
     // ---------- data ----------
 
     private void loadRecordings() {
-        List<RecordingItem> items = new ArrayList<>();
-        String[] projection = {
-                MediaStore.Video.Media._ID,
-                MediaStore.Video.Media.DISPLAY_NAME,
-                MediaStore.Video.Media.DURATION,
-                MediaStore.Video.Media.SIZE,
-                MediaStore.Video.Media.DATE_ADDED
-        };
+        if (loader.isShutdown() || !RecordingsLoader.canList(this)) return;
+        loader.execute(() -> {
+            List<RecordingItem> items = RecordingsLoader.load(this, Integer.MAX_VALUE);
+            runOnUiThread(() -> {
+                if (!isDestroyed()) show(items);
+            });
+        });
+    }
 
-        String selection;
-        String[] selectionArgs;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            selection = MediaStore.Video.Media.RELATIVE_PATH + " LIKE ?";
-            selectionArgs = new String[]{"%HBRecorder%"};
-        } else {
-            selection = MediaStore.Video.Media.DATA + " LIKE ?";
-            selectionArgs = new String[]{"%/HBRecorder/%"};
-        }
-
-        try (Cursor cursor = getContentResolver().query(
-                MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
-                projection, selection, selectionArgs,
-                MediaStore.Video.Media.DATE_ADDED + " DESC")) {
-            if (cursor != null) {
-                int idCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID);
-                int nameCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME);
-                int durCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION);
-                int sizeCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE);
-                int dateCol = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DATE_ADDED);
-                while (cursor.moveToNext()) {
-                    RecordingItem item = new RecordingItem();
-                    item.uri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cursor.getLong(idCol));
-                    item.displayName = cursor.getString(nameCol);
-                    item.durationMs = cursor.getLong(durCol);
-                    item.sizeBytes = cursor.getLong(sizeCol);
-                    item.dateAddedMs = cursor.getLong(dateCol) * 1000L;
-                    items.add(item);
-                }
+    private void show(List<RecordingItem> items) {
+        if (pendingDelete != null) {
+            for (Iterator<RecordingItem> it = items.iterator(); it.hasNext(); ) {
+                if (it.next().uri.equals(pendingDelete.uri)) it.remove();
             }
-        } catch (Exception e) {
-            LogUtils.e("RecordingsActivity", "Failed to load recordings: " + e.getMessage());
         }
-
         adapter.setItems(items);
-        emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
-    }
-
-    // ---------- menu ----------
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_recordings, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-        if (item.getItemId() == R.id.action_open_vault) {
-            startActivity(new Intent(this, VaultActivity.class));
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+        countView.setText(items.isEmpty() ? getString(R.string.recent_empty)
+                : getResources().getQuantityString(R.plurals.recordings_count, items.size(), items.size()));
     }
 
     // ---------- item actions ----------
 
     @Override
     public void onItemClick(RecordingItem item) {
-        playVideo(item);
+        startActivity(VideoPlayerActivity.intent(this, item));
     }
 
     @Override
-    public void onItemMenuClick(RecordingItem item, View anchor) {
-        PopupMenu popup = new PopupMenu(this, anchor);
-        popup.getMenu().add(0, 1, 0, R.string.action_play);
-        popup.getMenu().add(0, 2, 1, R.string.action_trim);
-        popup.getMenu().add(0, 3, 2, R.string.action_hide_vault);
-        popup.getMenu().add(0, 4, 3, R.string.action_share);
-        popup.getMenu().add(0, 5, 4, R.string.action_delete);
-        popup.setOnMenuItemClickListener(menuItem -> {
-            switch (menuItem.getItemId()) {
-                case 1:
-                    playVideo(item);
-                    return true;
-                case 2:
-                    trimVideo(item);
-                    return true;
-                case 3:
-                    hideVideo(item);
-                    return true;
-                case 4:
-                    shareVideo(item);
-                    return true;
-                case 5:
-                    confirmDelete(item);
-                    return true;
-                default:
-                    return false;
-            }
-        });
-        popup.show();
+    public void onItemMenuClick(RecordingItem item) {
+        new ChoiceSheet(this, item.title(this))
+                .action(getString(R.string.action_play),
+                        item.durationMs > 0 ? RecordingItem.duration(item.durationMs) : null,
+                        () -> onItemClick(item))
+                .action(getString(R.string.action_trim), getString(R.string.note_trim),
+                        () -> startActivity(TrimActivity.intent(this, item.uri, item.displayName)))
+                .action(getString(R.string.action_share), Formatter.formatShortFileSize(this, item.sizeBytes),
+                        () -> VideoPlayerActivity.share(this, item.uri))
+                .action(getString(R.string.action_hide_vault), getString(R.string.note_hide), () -> chooseHide(item))
+                .dangerAction(getString(R.string.action_delete), getString(R.string.note_delete), () -> deleteWithUndo(item))
+                .show();
     }
 
-    private void playVideo(RecordingItem item) {
-        Intent intent = new Intent(this, VideoPlayerActivity.class);
-        intent.putExtra(VideoPlayerActivity.EXTRA_URI, item.uri.toString());
-        intent.putExtra(VideoPlayerActivity.EXTRA_TITLE, item.displayName);
-        startActivity(intent);
-    }
-
-    private void trimVideo(RecordingItem item) {
-        Intent intent = new Intent(this, TrimActivity.class);
-        intent.putExtra(TrimActivity.EXTRA_URI, item.uri.toString());
-        intent.putExtra(TrimActivity.EXTRA_NAME, item.displayName);
-        startActivity(intent);
-    }
-
-    private void hideVideo(RecordingItem item) {
+    private void chooseHide(RecordingItem item) {
         // The vault needs a PIN before anything can be hidden.
         if (!PinManager.isPinSet(this)) {
             Toast.makeText(this, R.string.vault_set_pin_first, Toast.LENGTH_LONG).show();
             startActivity(new Intent(this, VaultActivity.class));
             return;
         }
-        String[] options = {
-                getString(R.string.hide_only),
-                getString(R.string.hide_and_encrypt)
-        };
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.action_hide_vault)
-                .setItems(options, (dialog, which) -> {
-                    boolean encrypt = which == 1;
-                    Toast.makeText(this, R.string.vault_hiding, Toast.LENGTH_SHORT).show();
-                    VaultManager.getInstance(this).hideVideo(item.uri, item.displayName, encrypt,
-                            new VaultManager.Callback() {
-                                @Override
-                                public void onSuccess() {
-                                    Toast.makeText(RecordingsActivity.this,
-                                            encrypt ? R.string.vault_hidden_encrypted : R.string.vault_hidden,
-                                            Toast.LENGTH_SHORT).show();
-                                    loadRecordings();
-                                }
-
-                                @Override
-                                public void onError(String message) {
-                                    Toast.makeText(RecordingsActivity.this,
-                                            getString(R.string.vault_hide_failed, message), Toast.LENGTH_LONG).show();
-                                    loadRecordings();
-                                }
-                            });
-                })
-                .setNegativeButton(android.R.string.cancel, null)
+        new ChoiceSheet(this, getString(R.string.hide_title))
+                .action(getString(R.string.hide_only), getString(R.string.hide_only_note), () -> hide(item, false))
+                .action(getString(R.string.hide_and_encrypt), getString(R.string.hide_and_encrypt_note), () -> hide(item, true))
                 .show();
     }
 
-    private void shareVideo(RecordingItem item) {
-        Intent share = new Intent(Intent.ACTION_SEND);
-        share.setType("video/*");
-        share.putExtra(Intent.EXTRA_STREAM, item.uri);
-        share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        startActivity(Intent.createChooser(share, getString(R.string.action_share)));
-    }
-
-    private void confirmDelete(RecordingItem item) {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.action_delete)
-                .setMessage(getString(R.string.delete_confirm, item.displayName))
-                .setPositiveButton(R.string.action_delete, (dialog, which) -> deleteVideo(item))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
-    }
-
-    private void deleteVideo(RecordingItem item) {
-        try {
-            int deleted = getContentResolver().delete(item.uri, null, null);
-            if (deleted > 0) {
-                Toast.makeText(this, R.string.deleted, Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(this, R.string.delete_failed, Toast.LENGTH_SHORT).show();
+    private void hide(RecordingItem item, boolean encrypt) {
+        Toast.makeText(this, R.string.vault_hiding, Toast.LENGTH_SHORT).show();
+        VaultManager.getInstance(this).hideVideo(item.uri, item.displayName, encrypt, new VaultManager.Callback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(RecordingsActivity.this,
+                        encrypt ? R.string.vault_hidden_encrypted : R.string.vault_hidden, Toast.LENGTH_SHORT).show();
+                loadRecordings();
             }
+
+            @Override
+            public void onError(String message) {
+                Toast.makeText(RecordingsActivity.this,
+                        getString(R.string.vault_hide_failed, message), Toast.LENGTH_LONG).show();
+                loadRecordings();
+            }
+        });
+    }
+
+    // ---------- delete ----------
+
+    /** Takes the recording off the list now; the file goes when Undo is no longer offered. */
+    private void deleteWithUndo(RecordingItem item) {
+        commitDelete(); // an earlier one still waiting
+        pendingDelete = item;
+        loadRecordings();
+        Snackbar bar = Snackbar.make(recyclerView, R.string.recording_deleted, UNDO_MS);
+        bar.setAction(R.string.undo, v -> {
+            if (pendingDelete == item) pendingDelete = null;
+            loadRecordings();
+        });
+        bar.addCallback(new Snackbar.Callback() {
+            @Override
+            public void onDismissed(Snackbar dismissed, int event) {
+                if (pendingDelete == item) commitDelete();
+            }
+        });
+        undoBar = bar;
+        bar.show();
+    }
+
+    private void commitDelete() {
+        RecordingItem item = pendingDelete;
+        if (item == null) return;
+        pendingDelete = null;
+        boolean deleted = false;
+        try {
+            deleted = getContentResolver().delete(item.uri, null, null) > 0;
         } catch (SecurityException e) {
-            // The row belongs to a previous install; ask the system for permission.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // The video belongs to a previous install; only the system can ask for that.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    && getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) {
                 try {
                     ArrayList<Uri> uris = new ArrayList<>();
                     uris.add(item.uri);
                     startIntentSenderForResult(
                             MediaStore.createDeleteRequest(getContentResolver(), uris).getIntentSender(),
-                            4002, null, 0, 0, 0);
+                            REQUEST_DELETE, null, 0, 0, 0);
+                    return;
                 } catch (Exception ex) {
-                    Toast.makeText(this, R.string.delete_failed, Toast.LENGTH_SHORT).show();
+                    LogUtils.e("RecordingsActivity", "Delete request failed: " + ex.getMessage());
                 }
-            } else {
-                Toast.makeText(this, R.string.delete_failed, Toast.LENGTH_SHORT).show();
             }
         }
-        loadRecordings();
+        if (!deleted) {
+            Toast.makeText(this, R.string.delete_failed, Toast.LENGTH_SHORT).show();
+            loadRecordings();
+        }
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 4002) {
-            loadRecordings();
-        }
+        if (requestCode == REQUEST_DELETE) loadRecordings();
     }
 }

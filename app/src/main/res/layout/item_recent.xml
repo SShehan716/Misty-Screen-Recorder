@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen: one of the newest recordings -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="164dp" android:layout_height="wrap_content" android:layout_marginEnd="12dp" android:foreground="?attr/selectableItemBackground" android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView style="@style/ThumbnailCard" android:layout_width="match_parent" android:layout_height="108dp">
+
+        <ImageView android:id="@+id/recording_thumbnail" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" android:scaleType="centerCrop" />
+
+        <TextView android:id="@+id/recording_duration_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="8dp" android:background="@drawable/duration_badge_bg" android:fontFamily="sans-serif-medium" android:paddingStart="8dp" android:paddingTop="2dp" android:paddingEnd="8dp" android:paddingBottom="2dp" android:textColor="@color/white" android:textSize="13sp" android:visibility="gone" />
+
+        <ImageView android:id="@+id/recording_lock_badge" android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="top|end" android:layout_margin="8dp" android:background="@drawable/duration_badge_bg" android:contentDescription="@string/encrypted" android:padding="4dp" android:src="@drawable/ic_vault" android:visibility="gone" app:tint="@color/white" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView android:id="@+id/recording_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:paddingTop="6dp" android:paddingBottom="4dp" android:textColor="@color/text_primary" android:textSize="14sp" />
+</LinearLayout>

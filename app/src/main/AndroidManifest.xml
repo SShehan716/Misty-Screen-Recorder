@@ -31,19 +31,18 @@
         tools:ignore="GoogleAppIndexingWarning">
 
         <activity android:name="com.ss.Misty_Screen_Recoder_lite.SettingsActivity"/>
+        <activity android:name=".CustomQualityActivity"
+            android:exported="false" />
         <activity android:name=".RecordingsActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:exported="false" />
         <activity android:name=".VaultActivity"
-            android:exported="false"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:exported="false" />
         <activity android:name=".VideoPlayerActivity"
             android:exported="false"
-            android:theme="@style/AppTheme.NoActionBar"
+            android:theme="@style/AppTheme.Player"
             android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name=".TrimActivity"
             android:exported="false"
-            android:theme="@style/AppTheme.NoActionBar"
             android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name="com.ss.Misty_Screen_Recoder_lite.MainActivity"
             android:exported="true">

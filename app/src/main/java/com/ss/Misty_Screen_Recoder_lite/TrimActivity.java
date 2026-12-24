@@ -1,13 +1,18 @@
 package com.ss.Misty_Screen_Recoder_lite;
 
 import android.media.MediaMetadataRetriever;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.format.DateUtils;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.NonNull;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -16,7 +21,7 @@ import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.ui.PlayerView;
 
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.slider.RangeSlider;
+import com.google.android.material.slider.Slider;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -26,12 +31,14 @@ import java.util.concurrent.Executors;
  * trimmed copy next to the original recording.
  */
 public class TrimActivity extends AppCompatActivity {
-    public static final String EXTRA_URI = "extra_uri";
-    public static final String EXTRA_NAME = "extra_name";
+    private static final String EXTRA_URI = "extra_uri";
+    private static final String EXTRA_NAME = "extra_name";
+
+    private static final float MIN_LENGTH_SEC = 1f;
 
     private ExoPlayer player;
-    private RangeSlider rangeSlider;
-    private TextView rangeLabel;
+    private Slider startSlider, endSlider;
+    private TextView rangeLabel, lengthLabel;
     private ProgressBar progressBar;
     private MaterialButton saveButton;
 
@@ -40,17 +47,41 @@ public class TrimActivity extends AppCompatActivity {
     private long durationMs;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
+    static Intent intent(Context context, Uri uri, String name) {
+        return new Intent(context, TrimActivity.class)
+                .putExtra(EXTRA_URI, uri.toString())
+                .putExtra(EXTRA_NAME, name);
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        arrange(newConfig);
+    }
+
+    /** Video above the controls in portrait, beside them in landscape. */
+    private void arrange(Configuration config) {
+        boolean landscape = config.orientation == Configuration.ORIENTATION_LANDSCAPE;
+        LinearLayout content = findViewById(R.id.trim_content);
+        content.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        View video = findViewById(R.id.trim_player_view), controls = findViewById(R.id.trim_controls);
+        LinearLayout.LayoutParams v = (LinearLayout.LayoutParams) video.getLayoutParams();
+        v.width = landscape ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+        v.height = landscape ? ViewGroup.LayoutParams.MATCH_PARENT : 0;
+        video.setLayoutParams(v);
+        LinearLayout.LayoutParams c = (LinearLayout.LayoutParams) controls.getLayoutParams();
+        c.width = landscape ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+        c.height = landscape ? ViewGroup.LayoutParams.MATCH_PARENT : ViewGroup.LayoutParams.WRAP_CONTENT;
+        c.weight = landscape ? 1 : 0;
+        controls.setLayoutParams(c);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_trim);
 
         Toolbar toolbar = findViewById(R.id.trim_toolbar);
-        setSupportActionBar(toolbar);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle(R.string.trim_video);
-        }
         toolbar.setNavigationOnClickListener(v -> finish());
 
         String uriString = getIntent().getStringExtra(EXTRA_URI);
@@ -61,11 +92,14 @@ public class TrimActivity extends AppCompatActivity {
         }
         sourceUri = Uri.parse(uriString);
 
-        rangeSlider = findViewById(R.id.trim_range_slider);
+        startSlider = findViewById(R.id.trim_start);
+        endSlider = findViewById(R.id.trim_end);
+        lengthLabel = findViewById(R.id.trim_length_label);
         rangeLabel = findViewById(R.id.trim_range_label);
         progressBar = findViewById(R.id.trim_progress);
         saveButton = findViewById(R.id.trim_save_button);
         PlayerView playerView = findViewById(R.id.trim_player_view);
+        arrange(getResources().getConfiguration());
 
         player = new ExoPlayer.Builder(this).build();
         playerView.setPlayer(player);
@@ -80,16 +114,22 @@ public class TrimActivity extends AppCompatActivity {
         }
 
         float durationSec = Math.max(1f, durationMs / 1000f);
-        rangeSlider.setValueFrom(0f);
-        rangeSlider.setValueTo(durationSec);
-        rangeSlider.setValues(0f, durationSec);
-        rangeSlider.setLabelFormatter(value -> DateUtils.formatElapsedTime((long) value));
-        rangeSlider.addOnChangeListener((slider, value, fromUser) -> {
-            updateRangeLabel();
-            if (fromUser && player != null) {
-                // Preview from the start handle position.
-                player.seekTo((long) (slider.getValues().get(0) * 1000));
-            }
+        for (Slider slider : new Slider[]{startSlider, endSlider}) {
+            slider.setValue(0f);
+            slider.setValueTo(durationSec);
+            slider.setLabelFormatter(value -> RecordingItem.duration((long) (value * 1000)));
+        }
+        endSlider.setValue(durationSec);
+        // The handles keep at least a second between them
+        startSlider.addOnChangeListener((slider, value, fromUser) -> {
+            float latest = Math.max(0f, endSlider.getValue() - MIN_LENGTH_SEC);
+            if (value > latest) slider.setValue(latest);
+            onRangeChanged(slider.getValue(), fromUser);
+        });
+        endSlider.addOnChangeListener((slider, value, fromUser) -> {
+            float earliest = Math.min(durationSec, startSlider.getValue() + MIN_LENGTH_SEC);
+            if (value < earliest) slider.setValue(earliest);
+            onRangeChanged(slider.getValue(), fromUser);
         });
         updateRangeLabel();
 
@@ -113,19 +153,24 @@ public class TrimActivity extends AppCompatActivity {
         }
     }
 
+    /** Shows the picture at the handle being moved. */
+    private void onRangeChanged(float previewSec, boolean fromUser) {
+        updateRangeLabel();
+        if (fromUser && player != null) player.seekTo((long) (previewSec * 1000));
+    }
+
     private void updateRangeLabel() {
-        float start = rangeSlider.getValues().get(0);
-        float end = rangeSlider.getValues().get(1);
-        rangeLabel.setText(getString(R.string.trim_range_format,
-                DateUtils.formatElapsedTime((long) start),
-                DateUtils.formatElapsedTime((long) end),
-                DateUtils.formatElapsedTime((long) (end - start))));
+        float start = startSlider.getValue();
+        float end = endSlider.getValue();
+        rangeLabel.setText(getString(R.string.trim_range,
+                RecordingItem.duration((long) (start * 1000)), RecordingItem.duration((long) (end * 1000))));
+        lengthLabel.setText(getString(R.string.trim_length, RecordingItem.duration(((long) end - (long) start) * 1000)));
     }
 
     private void saveTrimmed() {
-        float startSec = rangeSlider.getValues().get(0);
-        float endSec = rangeSlider.getValues().get(1);
-        if (endSec - startSec < 1f) {
+        float startSec = startSlider.getValue();
+        float endSec = endSlider.getValue();
+        if (endSec - startSec < MIN_LENGTH_SEC - 0.01f) {
             Toast.makeText(this, R.string.trim_too_short, Toast.LENGTH_SHORT).show();
             return;
         }

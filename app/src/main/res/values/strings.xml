@@ -1,39 +1,101 @@
 <resources>
     <string name="app_name">Misty-Screen-Recorder (lite)</string>
-    <string name="start_recording">START</string>
-    <string name="stop_recording">STOP</string>
-    <string name="stopping_recording">Stopping…</string>
-    <string name="record_audio">Record Audio</string>
-    <string name="high_definition">High Definition</string>
-    <string name="standard_definition">Standard Definition</string>
-    <string name="max_file_label">Max File Size (k)</string>
-
     <string name="action_settings">Settings</string>
-    <string name="title_activity_settings">Settings</string>
-    <string name="title_video_resolution">Resolution</string>
-    <string name="title_record_audio">Record Audio</string>
+    <string name="back">Back</string>
 
-    <string name="summary_video_resolution">Specify video size</string>
-    <string name="summary_record_audio">Should audio be recorded</string>
+    <!-- Home -->
+    <string name="home_title">Misty Recorder</string>
+    <string name="tap_to_record">Tap to record</string>
+    <string name="starting">Starting…</string>
+    <string name="space_left_hours">About %d h of space left</string>
+    <string name="space_left_minutes">About %d min of space left</string>
+    <string name="space_left_none">Storage is almost full</string>
+    <string name="recent">Recent</string>
+    <string name="see_all">See all</string>
+    <string name="recent_empty">Your videos will show up here.</string>
 
+    <!-- Choices on the home screen -->
+    <string name="quality">Quality</string>
+    <string name="quality_smooth">Smooth</string>
+    <string name="quality_smooth_note">60 fps. Best for games.</string>
+    <string name="quality_sharp">Sharp</string>
+    <string name="quality_sharp_note">Full resolution, 30 fps. Best for apps and text.</string>
+    <string name="quality_small">Small file</string>
+    <string name="quality_small_note">720p, 30 fps. Easy to send.</string>
+    <string name="quality_custom">Custom</string>
+    <string name="quality_custom_note">Your own settings, such as bitrate and format.</string>
+    <string name="sound">Sound</string>
+    <string name="sound_system">System</string>
+    <string name="sound_system_note">What the phone plays. Some apps block this.</string>
+    <string name="sound_mic">Mic</string>
+    <string name="sound_mic_note">Your voice and the sound around you.</string>
+    <string name="sound_both">System + mic</string>
+    <string name="sound_both_note">Both together, for commentary.</string>
+    <string name="sound_off">Off</string>
+    <string name="sound_off_note">Record without sound.</string>
+    <string name="bubble">Bubble</string>
+    <string name="bubble_title">Floating bubble</string>
+    <string name="bubble_shown">Shown</string>
+    <string name="bubble_shown_note">Pause and stop from any app.</string>
+    <string name="bubble_hidden">Hidden</string>
+    <string name="bubble_hidden_note">Stop from the notification or Quick Settings tile.</string>
 
-    <string name="key_record_audio">key_record_audio</string>
-    <string name="key_video_resolution">key_video_resolution</string>
-    <string name="key_video_fps">key_video_fps</string>
-    <string name="key_video_bitrate">key_video_bitrate</string>
-    <string name="key_show_notification">key_show_notification</string>
-    <string name="key_video_encoder">key_video_encoder</string>
-    <string name="key_audio_source">key_audio_source</string>
-    <string name="key_output_format">key_output_format</string>
-    <string name="quick_settings_title">QUICK SETTINGS</string>
-    <string name="custom_settings_title">USE CUSTOM SETTINGS</string>
-    <string name="or_title">or</string>
-    <string name="max_file_hint">Enter max file size</string>
+    <!-- While recording -->
+    <string name="recording">Recording</string>
+    <string name="paused">Paused</string>
+    <string name="saving">Saving…</string>
+    <string name="recording_info">%1$s, %2$s</string>
+    <string name="info_smooth">Smooth quality</string>
+    <string name="info_sharp">Sharp quality</string>
+    <string name="info_small">Small file</string>
+    <string name="info_custom">Custom quality</string>
+    <string name="info_safe">Basic quality</string>
+    <string name="info_sound_system">system sound</string>
+    <string name="info_sound_mic">microphone</string>
+    <string name="info_sound_both">system sound and microphone</string>
+    <string name="info_sound_off">no sound</string>
+    <string name="leave_hint_bubble">You can leave this screen. Stop from the bubble, the notification or the Quick Settings tile.</string>
+    <string name="leave_hint">You can leave this screen. Stop from the notification or the Quick Settings tile.</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="stop">Stop</string>
+    <string name="recording_saved">Recording saved</string>
+
+    <!-- Settings -->
+    <string name="settings_recording">Recording</string>
+    <string name="settings_app">App</string>
+    <string name="setting_bubble_note">Pause and stop from any app. Not shown for recordings started from the tile.</string>
+    <string name="setting_bubble_permission">Bubble permission</string>
+    <string name="setting_bubble_allowed">Allowed to appear over other apps</string>
+    <string name="setting_bubble_not_allowed">Not allowed yet. Tap to change.</string>
+    <string name="setting_dark">Dark theme</string>
+    <string name="setting_dark_note">Easier on the eyes at night</string>
+    <string name="setting_vault_note">Hide recordings behind a PIN</string>
+    <string name="setting_privacy">Privacy policy</string>
+    <string name="setting_privacy_note">How your data is handled</string>
+    <string name="privacy_failed">Could not open the privacy policy</string>
+
+    <!-- Custom quality -->
+    <string name="custom_quality">Custom quality</string>
+    <string name="custom_note">Only choices your phone supports are listed.</string>
+    <string name="custom_use">Use these settings</string>
+    <string name="custom_encoder">Video encoder</string>
+    <string name="custom_resolution">Resolution</string>
+    <string name="custom_framerate">Frame rate</string>
+    <string name="custom_bitrate">Bitrate</string>
+    <string name="custom_format">File format</string>
+    <string name="note_h264">Plays everywhere.</string>
+    <string name="note_h265">Smaller files. Not every older device plays it.</string>
+    <string name="note_fps_high">Smoother movement.</string>
+    <string name="note_fps_low">Smaller files.</string>
+    <string name="note_bitrate_high">More detail, larger files.</string>
+    <string name="note_bitrate_low">Smallest files.</string>
+    <string name="note_mp4">Best choice for most people.</string>
+    <string name="note_3gp">For older devices.</string>
+
     <string name="stop_recording_notification_message">Pause or stop from here</string>
     <string name="stop_recording_notification_title">Recording your screen</string>
     <string name="settings_not_supported_message">Some settings are not supported by your device</string>
-    <string name="max_file_size_reached_message">The file reached the designated max size</string>
-    <string name="general_recording_error_message">Unknown Error</string>
 
     <string name="warning_no_audio">This recording has no sound. Allow the microphone permission in app settings, or try again.</string>
     <string name="warning_low_storage">Storage is almost full, so the recording was stopped and is being saved.</string>
@@ -42,41 +104,77 @@
     <string name="save_failed_title">Recording not saved yet</string>
     <string name="save_failed_message">The recording couldn\'t be saved, but it isn\'t lost. Free up storage and open the app again to finish saving it.</string>
     <plurals name="recordings_recovered">
-        <item quantity="one">%d unsaved recording was added to My Recordings</item>
-        <item quantity="other">%d unsaved recordings were added to My Recordings</item>
+        <item quantity="one">%d unsaved recording was added to your recordings</item>
+        <item quantity="other">%d unsaved recordings were added to your recordings</item>
     </plurals>
 
     <string name="storage_permission_title">Storage permission needed</string>
     <string name="storage_permission_message">Recordings can\'t be saved without the storage permission. Allow it in the app\'s settings, then try again.</string>
-    <string name="overlay_permission_title">Show floating controls?</string>
+    <string name="overlay_permission_title">Show the floating bubble?</string>
     <string name="overlay_permission_message">To show a pause and stop bubble while you record, allow this app to display over other apps. Without it you can stop from the notification or the Quick Settings tile.</string>
     <string name="overlay_permission_allow">Allow</string>
     <string name="overlay_permission_skip">Not now</string>
 
     <!-- Recordings library -->
-    <string name="my_recordings">My Recordings</string>
-    <string name="no_recordings">No recordings yet.\nHit START and your videos will show up here.</string>
     <string name="media_permission_needed">Media permission is needed to show your recordings</string>
-    <string name="video_thumbnail">Video thumbnail</string>
     <string name="more_options">More options</string>
+    <string name="more_options_for">More options for %1$s</string>
+    <string name="recordings">Recordings</string>
+    <plurals name="recordings_count">
+        <item quantity="one">%d recording</item>
+        <item quantity="other">%d recordings</item>
+    </plurals>
+    <string name="date_today">Today, %1$s</string>
+    <string name="date_yesterday">Yesterday, %1$s</string>
+    <string name="detail_trimmed">trimmed</string>
+    <string name="detail_encrypted">encrypted</string>
+    <string name="detail_hidden">hidden</string>
+    <string name="note_trim">Save a shorter copy</string>
+    <string name="note_hide">Moves it out of your gallery</string>
+    <string name="note_delete">Removes it from this phone</string>
+    <string name="undo">Undo</string>
+    <string name="recording_deleted">Recording deleted</string>
     <string name="action_play">Play</string>
-    <string name="action_trim">Trim / Edit</string>
+    <string name="action_trim">Trim</string>
     <string name="action_share">Share</string>
     <string name="action_delete">Delete</string>
     <string name="action_restore">Restore to gallery</string>
-    <string name="action_hide_vault">Hide in Private Vault</string>
-    <string name="delete_confirm">Delete \"%1$s\" permanently?</string>
+    <string name="action_hide_vault">Hide in vault</string>
+    <string name="delete_confirm">Delete the recording from %1$s? This can\'t be undone.</string>
     <string name="deleted">Deleted</string>
     <string name="delete_failed">Could not delete this video</string>
 
     <!-- Private vault -->
-    <string name="private_vault">Private Vault</string>
-    <string name="vault_empty">Your vault is empty.\nHide videos from the recordings list to protect them.</string>
-    <string name="hide_only">Hide only (invisible to gallery)</string>
-    <string name="hide_and_encrypt">Hide + Encrypt (AES-256)</string>
+    <string name="private_vault">Private vault</string>
+    <string name="hide_title">Hide this recording</string>
+    <string name="hide_only_note">Quick. Hidden from other apps and the gallery.</string>
+    <string name="hide_and_encrypt_note">Strongest protection. Takes longer for big videos.</string>
+    <string name="note_restore">Moves it back to your recordings</string>
+    <string name="vault_note">Only this app can see these.</string>
+    <string name="pin_enter">Enter your PIN</string>
+    <string name="pin_enter_note">Five wrong tries lock the vault for a while.</string>
+    <string name="pin_create">Create a PIN</string>
+    <string name="pin_create_note">At least 4 digits. It can\'t be recovered if you forget it.</string>
+    <string name="pin_repeat">Repeat the PIN</string>
+    <string name="pin_wrong">Wrong PIN. Try again.</string>
+    <string name="pin_too_short">Enter at least 4 digits.</string>
+    <string name="pin_mismatch">The PINs didn\'t match. Choose one again.</string>
+    <string name="pin_saved">PIN saved</string>
+    <string name="pin_locked">Too many wrong tries</string>
+    <string name="pin_locked_note">Try again in %1$s.</string>
+    <string name="pin_open">Open</string>
+    <string name="pin_next">Next</string>
+    <string name="pin_save">Save</string>
+    <plurals name="pin_digits_entered">
+        <item quantity="one">%d digit entered</item>
+        <item quantity="other">%d digits entered</item>
+    </plurals>
+    <string name="vault_empty">Your vault is empty. Hide a recording to protect it.</string>
+    <string name="hide_only">Hide only</string>
+    <string name="hide_and_encrypt">Hide and encrypt</string>
     <string name="vault_hiding">Moving to vault…</string>
-    <string name="vault_hidden">Video hidden in your Private Vault</string>
-    <string name="vault_hidden_encrypted">Video encrypted and hidden in your Private Vault</string>
+    <string name="vault_hidden">Hidden in your vault</string>
+    <string name="vault_hidden_encrypted">Encrypted and hidden in your vault</string>
     <string name="vault_hide_failed">Could not hide video: %1$s</string>
     <string name="vault_restoring">Restoring to gallery…</string>
     <string name="vault_restored">Video restored to your gallery</string>
@@ -84,41 +182,33 @@
     <string name="vault_decrypting">Decrypting…</string>
     <string name="vault_play_failed">Could not play video: %1$s</string>
     <string name="vault_set_pin_first">Set up your vault PIN first</string>
-    <string name="vault_create_pin">Create vault PIN</string>
-    <string name="vault_create_pin_message">Choose a PIN (at least 4 digits) to protect your hidden videos.</string>
-    <string name="vault_confirm_pin">Confirm PIN</string>
-    <string name="vault_enter_pin">Enter vault PIN</string>
-    <string name="pin_hint">PIN</string>
-    <string name="pin_too_short">PIN must be at least 4 digits</string>
-    <string name="pin_mismatch">PINs did not match, try again</string>
-    <string name="pin_created">PIN saved</string>
-    <string name="pin_wrong">Wrong PIN</string>
-    <string name="pin_locked_title">Too many wrong PINs</string>
-    <string name="pin_locked_message">Try again in %1$s.</string>
     <string name="change_pin">Change PIN</string>
     <string name="encrypted">Encrypted</string>
 
     <!-- Floating dock -->
     <string name="dock_expand">Show recording controls</string>
-    <string name="dock_collapse">Hide recording controls</string>
     <string name="dock_pause">Pause recording</string>
     <string name="dock_resume">Resume recording</string>
     <string name="dock_stop">Stop recording</string>
     <string name="dock_hide">Hide controls for this recording</string>
-    <string name="dock_drag_hide">Hide</string>
-    <string name="dock_saving">Saving…</string>
-    <string name="dock_hidden_toast">Controls hidden. Stop from the notification or the Quick Settings tile.</string>
-    <string name="dock_option_label">Floating controls</string>
-    <string name="dock_option_show">Show</string>
-    <string name="dock_option_hide">Hide</string>
-    <string name="dock_option_summary_show">A small bubble with pause and stop appears when you record from the app, not from the tile</string>
-    <string name="dock_option_summary_hide">No bubble while recording. Stop from the notification or Quick Settings tile</string>
+    <string name="dock_drag_hide">Drop here to hide</string>
+    <string name="dock_saving">Saving your recording</string>
+    <string name="dock_hidden_toast">Bubble hidden for this recording. Stop from the notification or the Quick Settings tile.</string>
+
+    <!-- Player -->
+    <string name="playback_options">Speed and other options</string>
+    <string name="rewind">Skip back</string>
+    <string name="forward">Skip forward</string>
+    <string name="player_no_video">No video to play</string>
+    <string name="player_error">This video can\'t be played (%1$s)</string>
 
     <!-- Trim editor -->
-    <string name="trim_video">Trim Video</string>
-    <string name="trim_save">Save trimmed copy</string>
-    <string name="trim_range_format">%1$s – %2$s  (length %3$s)</string>
-    <string name="trim_keyframe_note">Lossless trim — start snaps to the nearest keyframe</string>
+    <string name="trim_range">%1$s to %2$s</string>
+    <string name="trim_length">New length %1$s</string>
+    <string name="trim_start">Start</string>
+    <string name="trim_end">End</string>
+    <string name="trim_save">Save as a copy</string>
+    <string name="trim_keyframe_note">No quality is lost. The start can move slightly to the nearest clean cut.</string>
     <string name="trim_too_short">Select at least 1 second</string>
     <string name="trim_saved">Saved as %1$s</string>
     <string name="trim_failed">Trim failed: %1$s</string>

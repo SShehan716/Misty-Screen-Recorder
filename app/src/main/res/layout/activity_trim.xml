@@ -1,96 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?android:attr/colorBackground" android:fitsSystemWindows="true" android:orientation="vertical">
 
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/trim_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+    <androidx.appcompat.widget.Toolbar android:id="@+id/trim_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" app:title="@string/action_trim" />
 
-    <androidx.media3.ui.PlayerView
-        android:id="@+id/trim_player_view"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="@android:color/black"
-        app:show_buffering="when_playing" />
+    <LinearLayout android:id="@+id/trim_content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        <androidx.media3.ui.PlayerView android:id="@+id/trim_player_view" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginStart="20dp" android:layout_marginEnd="20dp" android:layout_weight="1" android:background="@color/black" app:auto_show="false" app:show_buffering="when_playing" />
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        <!-- Beside the video in landscape: TrimActivity.arrange() -->
+        <ScrollView android:id="@+id/trim_controls" style="@style/ScrollStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingEnd="16dp"
-                android:paddingTop="16dp"
-                android:paddingBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
 
-                <TextView
-                    android:id="@+id/trim_range_label"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="monospace"
-                    android:gravity="center"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                <TextView android:id="@+id/trim_range_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:textSize="24sp" />
 
-                <com.google.android.material.slider.RangeSlider
-                    android:id="@+id/trim_range_slider"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:valueFrom="0"
-                    android:valueTo="100"
-                    app:labelBehavior="floating"
-                    app:thumbColor="@color/brand_accent"
-                    app:trackColorActive="@color/brand_accent" />
+                <TextView android:id="@+id/trim_length_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_secondary" android:textSize="15sp" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="@string/trim_keyframe_note"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="sans-serif-medium" android:labelFor="@+id/trim_start" android:text="@string/trim_start" android:textColor="@color/text_primary" android:textSize="15sp" />
 
+                <com.google.android.material.slider.Slider android:id="@+id/trim_start" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/trim_start" android:valueFrom="0" android:valueTo="100" app:thumbColor="@color/brand_accent" app:trackColorActive="@color/brand_accent" app:trackColorInactive="@color/record_ring" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:fontFamily="sans-serif-medium" android:labelFor="@+id/trim_end" android:text="@string/trim_end" android:textColor="@color/text_primary" android:textSize="15sp" />
+
+                <com.google.android.material.slider.Slider android:id="@+id/trim_end" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/trim_end" android:valueFrom="0" android:valueTo="100" app:thumbColor="@color/brand_accent" app:trackColorActive="@color/brand_accent" app:trackColorInactive="@color/record_ring" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/trim_keyframe_note" android:textColor="@color/text_secondary" android:textSize="14sp" />
+
+                <ProgressBar android:id="@+id/trim_progress" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:indeterminate="true" android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton android:id="@+id/trim_save_button" style="@style/ButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/trim_save" />
             </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <ProgressBar
-            android:id="@+id/trim_progress"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:indeterminate="true"
-            android:visibility="gone" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/trim_save_button"
-            style="@style/ButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/trim_save" />
-
+        </ScrollView>
     </LinearLayout>
-
 </LinearLayout>

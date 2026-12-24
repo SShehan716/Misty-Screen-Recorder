@@ -1,114 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Floating recording controls. Either the bubble or the panel is visible. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+<!-- Floating recording controls. Either the bubble or the panel is visible.
+     Text is in dp: the shapes have a fixed size. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="wrap_content">
 
-    <!-- Collapsed: dark bubble with live REC dot + timer -->
-    <LinearLayout
-        android:id="@+id/dock_bubble"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:background="@drawable/dock_bubble_bg"
-        android:contentDescription="@string/dock_expand"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:elevation="6dp">
+    <!-- Collapsed: bubble with live REC dot + timer -->
+    <LinearLayout android:id="@+id/dock_bubble" android:layout_width="56dp" android:layout_height="56dp" android:background="@drawable/dock_bubble_bg" android:contentDescription="@string/dock_expand" android:gravity="center" android:orientation="vertical">
 
-        <View
-            android:id="@+id/dock_bubble_dot"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:background="@drawable/rec_dot" />
+        <View android:id="@+id/dock_bubble_dot" android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/rec_dot" />
 
-        <TextView
-            android:id="@+id/dock_bubble_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:fontFamily="sans-serif-medium"
-            android:includeFontPadding="false"
-            android:text="00:00"
-            android:textColor="#FFFFFF"
-            android:textSize="11sp" />
+        <TextView android:id="@+id/dock_bubble_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:includeFontPadding="false" android:text="00:00" android:textColor="#FFFFFF" android:textSize="13dp" />
     </LinearLayout>
 
     <!-- Expanded: control pill -->
-    <LinearLayout
-        android:id="@+id/dock_panel"
-        android:layout_width="wrap_content"
-        android:layout_height="56dp"
-        android:background="@drawable/dock_panel_bg"
-        android:elevation="6dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="8dp"
-        android:visibility="gone">
+    <LinearLayout android:id="@+id/dock_panel" android:layout_width="wrap_content" android:layout_height="64dp" android:background="@drawable/dock_panel_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="18dp" android:paddingEnd="8dp" android:visibility="gone">
 
-        <View
-            android:id="@+id/dock_panel_dot"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
-            android:background="@drawable/rec_dot" />
+        <View android:id="@+id/dock_panel_dot" android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/rec_dot" />
 
-        <TextView
-            android:id="@+id/dock_panel_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="12dp"
-            android:fontFamily="sans-serif-medium"
-            android:minWidth="44dp"
-            android:text="00:00"
-            android:textColor="#FFFFFF"
-            android:textSize="15sp" />
+        <TextView android:id="@+id/dock_panel_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:minWidth="44dp" android:text="00:00" android:textColor="#FFFFFF" android:textSize="16dp" />
 
-        <LinearLayout
-            android:id="@+id/dock_controls"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+        <LinearLayout android:id="@+id/dock_controls" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
 
             <ImageView
                 android:id="@+id/dock_pause"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/dock_btn_bg"
                 android:contentDescription="@string/dock_pause"
-                android:padding="9dp"
+                android:scaleType="center"
                 android:src="@drawable/ic_pause" />
 
             <ImageView
                 android:id="@+id/dock_stop"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:background="@drawable/dock_stop_bg"
                 android:contentDescription="@string/dock_stop"
-                android:padding="10dp"
-                android:src="@drawable/ic_stop" />
+                android:scaleType="center"
+                android:src="@drawable/dock_stop_square" />
 
             <ImageView
                 android:id="@+id/dock_hide"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/dock_btn_bg"
+                android:background="@drawable/dock_hide_bg"
                 android:contentDescription="@string/dock_hide"
-                android:padding="10dp"
+                android:scaleType="center"
                 android:src="@drawable/ic_visibility_off" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/dock_saving"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
-            android:text="@string/dock_saving"
-            android:textColor="#CCFFFFFF"
-            android:textSize="14sp"
-            android:visibility="gone" />
+        <TextView android:id="@+id/dock_saving" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="12dp" android:fontFamily="sans-serif-medium" android:text="@string/dock_saving" android:textColor="#FFFFFF" android:textSize="16dp" android:visibility="gone" />
     </LinearLayout>
 </FrameLayout>

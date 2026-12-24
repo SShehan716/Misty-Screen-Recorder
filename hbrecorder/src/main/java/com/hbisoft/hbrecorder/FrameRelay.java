@@ -33,6 +33,8 @@ import java.util.concurrent.TimeUnit;
  */
 final class FrameRelay {
     private static final String TAG = "FrameRelay";
+    // While the screen rotates, Android mirrors it cropped and shrunk for a moment
+    private static final long ROTATION_SETTLE_NS = 700_000_000L;
     private static final int EGL_RECORDABLE_ANDROID = 0x3142;
 
     private static final String VERTEX_SHADER =
@@ -123,7 +125,13 @@ final class FrameRelay {
      */
     void setTurned(boolean turned) {
         texture.setDefaultBufferSize(turned ? height : width, turned ? width : height);
-        handler.post(() -> this.turned = turned);
+        handler.post(() -> {
+            this.turned = turned;
+            // The frame waiting to be drawn has the old shape. A new one follows,
+            // and onFrame() schedules it for the end of the hold.
+            handler.removeCallbacks(drawSkipped);
+            pacer.holdUntil(System.nanoTime() + ROTATION_SETTLE_NS);
+        });
     }
 
     /** Stops drawing. Call before the encoder is stopped; the output isn't touched afterwards. */

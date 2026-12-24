@@ -1,6 +1,7 @@
 package com.hbisoft.hbrecorder;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -29,6 +30,19 @@ public class FramePacerTest {
     public void keepsEveryFrameAtTheSameRateDespiteJitter() {
         assertEquals(600, kept(60, 60, 0), 1);
         assertEquals(600, kept(60, 60, 900_000), 1);
+    }
+
+    @Test
+    public void holdKeepsTheLastPictureThenGoesOn() {
+        FramePacer pacer = new FramePacer(30);
+        pacer.holdUntil(1_000_000_000L); // nothing recorded yet: must not delay the first frame
+        assertTrue(pacer.accept(0));
+        pacer.holdUntil(1_000_000_000L);
+        assertFalse(pacer.accept(500_000_000L));
+        assertEquals(500_000_000L, pacer.untilDueNs(500_000_000L));
+        assertTrue(pacer.accept(1_000_000_000L));
+        assertFalse(pacer.accept(1_010_000_000L));
+        assertTrue(pacer.accept(1_033_333_334L));
     }
 
     @Test

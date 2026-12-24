@@ -1,11 +1,11 @@
 # Audio Source Guide
 
-Both tabs offer three audio sources (`RecordingSettings.getAudioSourceOptions()`).
-The choice is saved as `saved_audio_source` and is used by **both** tabs and the
-Quick Settings tile. Audio on/off is the separate `audio_enabled` setting (the
-"Record Audio" checkbox, shared by both tabs).
+The Sound tile on the home screen offers System, Mic, System + mic and Off. The
+source is saved as `saved_audio_source` under the labels below
+(`RecordingSettings.getAudioSourceOptions()`); Off is the separate `audio_enabled`
+setting. Recordings started from the Quick Settings tile use the same choice.
 
-| Label | HBRecorder value | How it is captured | Needs |
+| Saved label | HBRecorder value | How it is captured | Needs |
 |---|---|---|---|
 | Microphone | `MIC` | `MediaRecorder` audio track | `RECORD_AUDIO` |
 | System audio | `SYSTEM` | `InternalAudioCapture` (AudioPlaybackCapture), muxed after stop | Android 10+, `RECORD_AUDIO` |

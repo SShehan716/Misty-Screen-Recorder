@@ -1,0 +1,427 @@
+{
+  "app/build.gradle": {
+    "mtime": 1798074801.418781,
+    "ast_hash": "c2fa1b3958b12795404ef7d429036475",
+    "semantic_hash": ""
+  },
+  "app/release/output-metadata.json": {
+    "mtime": 1752336241.9306903,
+    "ast_hash": "cb09a96fde62b34c226ce71a50459684",
+    "semantic_hash": "cb09a96fde62b34c226ce71a50459684"
+  },
+  "app/src/androidTest/java/com/hbisoft/hbrecorderexample/ExampleInstrumentedTest.java": {
+    "mtime": 1748324292.2801878,
+    "ast_hash": "77c3923706165ac31d593bf5956842d7",
+    "semantic_hash": "77c3923706165ac31d593bf5956842d7"
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/FloatingDockService.java": {
+    "mtime": 1798049964.9984636,
+    "ast_hash": "17acfaf92e323516388e49e159e9dd50",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/LogUtils.java": {
+    "mtime": 1752271054.4949384,
+    "ast_hash": "81e4ad0edcb994c53402731faafbba87",
+    "semantic_hash": "81e4ad0edcb994c53402731faafbba87"
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MainActivity.java": {
+    "mtime": 1798074801.3905187,
+    "ast_hash": "00a24a2d6224bf5af71a1dd4102938cc",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/MyApplication.java": {
+    "mtime": 1796789359.6055362,
+    "ast_hash": "0ebff60e3e1d54cb3f67d97985c2467a",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PinManager.java": {
+    "mtime": 1798034683.592925,
+    "ast_hash": "a9b362b46aa1787e6829af5f4ab2e96d",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingItem.java": {
+    "mtime": 1798048168.646189,
+    "ast_hash": "b158ed0a538d7157fcbb7ef6d67d9545",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsActivity.java": {
+    "mtime": 1798048457.0592866,
+    "ast_hash": "795fb90ab995a2d874b726e79ed28d1c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsAdapter.java": {
+    "mtime": 1798048168.646685,
+    "ast_hash": "b6cd2edfd09bade000568223caec6fc3",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java": {
+    "mtime": 1798074801.398063,
+    "ast_hash": "bfc433aeddebc28d1f9448f687f72d8f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimActivity.java": {
+    "mtime": 1798050404.4495058,
+    "ast_hash": "cc43478e7ecb90b7f066285e57418328",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimUtils.java": {
+    "mtime": 1798043388.7949119,
+    "ast_hash": "3ab09423ceaf59d7be22a2feea1c2cee",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultActivity.java": {
+    "mtime": 1798075112.1962276,
+    "ast_hash": "c1b75e2fa6a7d222cb2b660258efd30d",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultCrypto.java": {
+    "mtime": 1783932452.8190084,
+    "ast_hash": "c6f04ba2fc270f45aa12ab37404cceae",
+    "semantic_hash": "c6f04ba2fc270f45aa12ab37404cceae"
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VaultManager.java": {
+    "mtime": 1798034683.5939622,
+    "ast_hash": "3138b553955d028b2b63728f23719d30",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/VideoPlayerActivity.java": {
+    "mtime": 1798075112.1957448,
+    "ast_hash": "20fea598a3590edd06c48e5abd9e6e09",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/hbisoft/hbrecorderexample/ExampleUnitTest.java": {
+    "mtime": 1748324292.2836654,
+    "ast_hash": "86ea14a0d5cea40cf2a756dc0c6feac5",
+    "semantic_hash": "86ea14a0d5cea40cf2a756dc0c6feac5"
+  },
+  "build.gradle": {
+    "mtime": 1784131421.2201128,
+    "ast_hash": "580c83e93a3b620ff995fa517030add9",
+    "semantic_hash": "580c83e93a3b620ff995fa517030add9"
+  },
+  "gradlew": {
+    "mtime": 1748324292.284584,
+    "ast_hash": "48fe0bd77a66bbb62c1150926ab1332c",
+    "semantic_hash": "48fe0bd77a66bbb62c1150926ab1332c"
+  },
+  "hbrecorder/build.gradle": {
+    "mtime": 1755470007.6511376,
+    "ast_hash": "469579e8e427d1b21420a41be14b7dee",
+    "semantic_hash": "469579e8e427d1b21420a41be14b7dee"
+  },
+  "hbrecorder/src/androidTest/java/com/hbisoft/hbrecorder/ExampleInstrumentedTest.java": {
+    "mtime": 1748324292.2853296,
+    "ast_hash": "39bc525bcae4a710b2ff6036c3b5d06f",
+    "semantic_hash": "39bc525bcae4a710b2ff6036c3b5d06f"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/AvMuxer.java": {
+    "mtime": 1798043388.7942834,
+    "ast_hash": "3a64f221afb955adf6129714bb5554c8",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Constants.java": {
+    "mtime": 1798034586.2664478,
+    "ast_hash": "8aee8992440a210a183b0ae5e11faf34",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Countdown.java": {
+    "mtime": 1748324292.2857754,
+    "ast_hash": "8470eb0c5278499c9c245ab544bf05ea",
+    "semantic_hash": "8470eb0c5278499c9c245ab544bf05ea"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FileObserver.java": {
+    "mtime": 1748324292.2858417,
+    "ast_hash": "f501e3d1f30c6e4741f17fc048090ad9",
+    "semantic_hash": "f501e3d1f30c6e4741f17fc048090ad9"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorder.java": {
+    "mtime": 1798034586.267002,
+    "ast_hash": "c3fbce7681e0c25ef2b8281ca03d1b84",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderCodecInfo.java": {
+    "mtime": 1748324292.2860394,
+    "ast_hash": "37093f6af09bcff6129031ec90f974f7",
+    "semantic_hash": "37093f6af09bcff6129031ec90f974f7"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/HBRecorderListener.java": {
+    "mtime": 1798034586.2665334,
+    "ast_hash": "c259daf848fa547680c91117ff68e97a",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/InternalAudioCapture.java": {
+    "mtime": 1798034586.2678616,
+    "ast_hash": "cfde4f8c387217ba284118c0b579c81f",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/MyListener.java": {
+    "mtime": 1748324292.2861946,
+    "ast_hash": "88bfea90036243c77e335a58d44672c7",
+    "semantic_hash": "88bfea90036243c77e335a58d44672c7"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/NotificationReceiver.java": {
+    "mtime": 1748324292.2862766,
+    "ast_hash": "b3b5222ae0051c2f0d3356b5cd2c0430",
+    "semantic_hash": "b3b5222ae0051c2f0d3356b5cd2c0430"
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/ScreenRecordService.java": {
+    "mtime": 1798043949.8322246,
+    "ast_hash": "462f78986d39098720b17bbff90479e6",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/test/java/com/hbisoft/hbrecorder/ExampleUnitTest.java": {
+    "mtime": 1748324292.286897,
+    "ast_hash": "7c78d7e5d9c2ab0f85cfb04c59971a15",
+    "semantic_hash": "7c78d7e5d9c2ab0f85cfb04c59971a15"
+  },
+  "settings.gradle": {
+    "mtime": 1784131163.2062705,
+    "ast_hash": "2f75b862c3adba25d7b996dfe8b8485f",
+    "semantic_hash": "2f75b862c3adba25d7b996dfe8b8485f"
+  },
+  ".github/ISSUE_TEMPLATE/bug_report.md": {
+    "mtime": 1748324292.27077,
+    "ast_hash": "25c370d7cac6b783c7e5c46b67ca9e99",
+    "semantic_hash": "25c370d7cac6b783c7e5c46b67ca9e99"
+  },
+  ".github/ISSUE_TEMPLATE/feature_request.md": {
+    "mtime": 1748324292.2709877,
+    "ast_hash": "174545e1d9daff8020525fdd1e020411",
+    "semantic_hash": "174545e1d9daff8020525fdd1e020411"
+  },
+  ".github/ISSUE_TEMPLATE/question.md": {
+    "mtime": 1748324292.2711587,
+    "ast_hash": "d19eb6c5b3ad9ab24f386fc17a9a3007",
+    "semantic_hash": "d19eb6c5b3ad9ab24f386fc17a9a3007"
+  },
+  ".github/stale.yml": {
+    "mtime": 1748324292.2712893,
+    "ast_hash": "a7b9ccc08cfeb553d0fca05e7ba00223",
+    "semantic_hash": "a7b9ccc08cfeb553d0fca05e7ba00223"
+  },
+  "AUDIO_SOURCE_GUIDE.md": {
+    "mtime": 1798049734.4973466,
+    "ast_hash": "e19f678dcd1053b623f73e8736901944",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1798074801.4222076,
+    "ast_hash": "ce866f99bf188f73d6abce4107d76d6c",
+    "semantic_hash": ""
+  },
+  "License.txt": {
+    "mtime": 1748324292.2716737,
+    "ast_hash": "4043934c0310af584ea561cf04634d5f",
+    "semantic_hash": "4043934c0310af584ea561cf04634d5f"
+  },
+  "README.md": {
+    "mtime": 1748324292.271869,
+    "ast_hash": "17be84bbc11d3d8c8fdeffe5787f1a77",
+    "semantic_hash": "17be84bbc11d3d8c8fdeffe5787f1a77"
+  },
+  "hbrecorder/CLAUDE.md": {
+    "mtime": 1798044753.5437524,
+    "ast_hash": "d6ea2d0da875aef5ae09728ee4bc3565",
+    "semantic_hash": ""
+  },
+  "jitpack.yml": {
+    "mtime": 1748324292.2869742,
+    "ast_hash": "65d51bbc9b23841548d9155d1883b287",
+    "semantic_hash": "65d51bbc9b23841548d9155d1883b287"
+  },
+  "privacy_policy.html": {
+    "mtime": 1784212249.1490867,
+    "ast_hash": "38fedbc613bcaab91bfd865f988c9272",
+    "semantic_hash": ""
+  },
+  "app/src/main/ic_launcher-playstore.png": {
+    "mtime": 1755435493.8072908,
+    "ast_hash": "6c7a074c702040271972e19f55768094",
+    "semantic_hash": "6c7a074c702040271972e19f55768094"
+  },
+  "app/src/main/res/drawable/icon.png": {
+    "mtime": 1627134915.7568998,
+    "ast_hash": "5d9b262b39a11423ff1c0e937279c4f3",
+    "semantic_hash": "5d9b262b39a11423ff1c0e937279c4f3"
+  },
+  "app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1755449655.1221735,
+    "ast_hash": "7df40d10a4bf3f8fa5fb0543346bd674",
+    "semantic_hash": "7df40d10a4bf3f8fa5fb0543346bd674"
+  },
+  "app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1755449655.1211035,
+    "ast_hash": "8093b12b09e4e26deebafe909acf00a4",
+    "semantic_hash": "8093b12b09e4e26deebafe909acf00a4"
+  },
+  "app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1755449655.0849726,
+    "ast_hash": "97a685106d73d8181cb28de7a3a00d02",
+    "semantic_hash": "97a685106d73d8181cb28de7a3a00d02"
+  },
+  "app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1755449655.13673,
+    "ast_hash": "9c0e26c81d69d690bce287de1784935c",
+    "semantic_hash": "9c0e26c81d69d690bce287de1784935c"
+  },
+  "app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1755449655.0914803,
+    "ast_hash": "a8bbc2c3b007fb9c08eaf2d2217c6d64",
+    "semantic_hash": "a8bbc2c3b007fb9c08eaf2d2217c6d64"
+  },
+  "app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1755449655.1046607,
+    "ast_hash": "0e4e6e63a84f651d87e085faf2f61e6c",
+    "semantic_hash": "0e4e6e63a84f651d87e085faf2f61e6c"
+  },
+  "app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1755449655.059582,
+    "ast_hash": "5a5417f741c95737a22bfbbc63029fda",
+    "semantic_hash": "5a5417f741c95737a22bfbbc63029fda"
+  },
+  "app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1755449655.1342165,
+    "ast_hash": "154903a20739116fc2e99587e64e2620",
+    "semantic_hash": "154903a20739116fc2e99587e64e2620"
+  },
+  "app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1755449655.0823739,
+    "ast_hash": "87cd45ca00bcce0bbe5e163c401d25e9",
+    "semantic_hash": "87cd45ca00bcce0bbe5e163c401d25e9"
+  },
+  "app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1755449655.1359134,
+    "ast_hash": "5015624a69624b662a3809c5d0081186",
+    "semantic_hash": "5015624a69624b662a3809c5d0081186"
+  },
+  "app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1755449655.127507,
+    "ast_hash": "0f36cae196122bb2adc2aaab4ec383ef",
+    "semantic_hash": "0f36cae196122bb2adc2aaab4ec383ef"
+  },
+  "app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1755449655.13009,
+    "ast_hash": "5949ade44ccc8dc7a93b06f62800ddf8",
+    "semantic_hash": "5949ade44ccc8dc7a93b06f62800ddf8"
+  },
+  "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1755449655.067221,
+    "ast_hash": "84929f50092140c500d88c1591b38224",
+    "semantic_hash": "84929f50092140c500d88c1591b38224"
+  },
+  "app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1755449655.1029701,
+    "ast_hash": "e4383da920e4930ca49e85efa1d26f43",
+    "semantic_hash": "e4383da920e4930ca49e85efa1d26f43"
+  },
+  "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1755449655.0891635,
+    "ast_hash": "907b5709d84ca02bcc614be82aa862b9",
+    "semantic_hash": "907b5709d84ca02bcc614be82aa862b9"
+  },
+  "hbrecorder/src/main/res/drawable/icon.png": {
+    "mtime": 1748324292.286501,
+    "ast_hash": "3bc40c32abc4c9d19121ced9e887440f",
+    "semantic_hash": "3bc40c32abc4c9d19121ced9e887440f"
+  },
+  ".artifacts/8eb64239-76ad-46d9-ac6d-340bae6aa34a/implementation_plan.artifact.md": {
+    "mtime": 1784163366.1466265,
+    "ast_hash": "77c0fb61e51e4e89f1837ad842a3c1bf",
+    "semantic_hash": ""
+  },
+  ".artifacts/8eb64239-76ad-46d9-ac6d-340bae6aa34a/task.artifact.md": {
+    "mtime": 1784165680.32359,
+    "ast_hash": "7b809fb91f04b5e639cb40019a07971d",
+    "semantic_hash": ""
+  },
+  ".artifacts/8eb64239-76ad-46d9-ac6d-340bae6aa34a/walkthrough.artifact.md": {
+    "mtime": 1784165670.7244284,
+    "ast_hash": "fa3939d10b3740b89dbd2d98045616ba",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordTileService.java": {
+    "mtime": 1798074801.3936803,
+    "ast_hash": "471c3addb99f35ed6ffd35d99ad26f90",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingSettings.java": {
+    "mtime": 1798049045.455809,
+    "ast_hash": "05376fa48e9fac812c91ff054701e7c7",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/RecordingSettingsTest.java": {
+    "mtime": 1798049045.456305,
+    "ast_hash": "c418be098c9c97456d1e21dbfa1bcace",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java": {
+    "mtime": 1798049964.9980319,
+    "ast_hash": "5b096474a6d3894f259a13ca692a9e5b",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/FloatingDockFormatTest.java": {
+    "mtime": 1796801770.3914886,
+    "ast_hash": "a793084ebcb6630b418ba3eac35fa8eb",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/PinManagerTest.java": {
+    "mtime": 1798034683.5958638,
+    "ast_hash": "395b67c1145641a57abe90b6feec0fd3",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/UnsavedRecordings.java": {
+    "mtime": 1798034586.2695477,
+    "ast_hash": "12596e126dcf8c1950a41404a3584f8d",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FramePacer.java": {
+    "mtime": 1798074801.382294,
+    "ast_hash": "5e864ff6469fd23f058cb6cb124fd814",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/FrameRelay.java": {
+    "mtime": 1798074801.3852966,
+    "ast_hash": "b4bc6d87aeea9d898e96888314e4de0d",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/main/java/com/hbisoft/hbrecorder/Mp4Rotation.java": {
+    "mtime": 1798043388.7937844,
+    "ast_hash": "2e1adb76e6ac022bf09ba750373904f2",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/test/java/com/hbisoft/hbrecorder/FramePacerTest.java": {
+    "mtime": 1798074801.3873444,
+    "ast_hash": "12d448c75c3af7ef82f2554284f26d66",
+    "semantic_hash": ""
+  },
+  "hbrecorder/src/test/java/com/hbisoft/hbrecorder/Mp4RotationTest.java": {
+    "mtime": 1798043388.7951949,
+    "ast_hash": "0b517abbd87c3cd5fec4aabb396c869d",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/ChoiceSheet.java": {
+    "mtime": 1798074801.41176,
+    "ast_hash": "2dbacaf57204cf81105accc75c01c729",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/CustomQuality.java": {
+    "mtime": 1798048836.5549986,
+    "ast_hash": "83d4d08b4fd50a3d75b7e55d5e3d27ac",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/CustomQualityActivity.java": {
+    "mtime": 1798047956.285641,
+    "ast_hash": "6f4d6249d4b2760ed14b32ac580a365e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsLoader.java": {
+    "mtime": 1798047535.512658,
+    "ast_hash": "7f87efccbff84020b84616fab3936e4a",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingRow.java": {
+    "mtime": 1798048778.2432227,
+    "ast_hash": "fa3eff6073c02b286bd863330e588def",
+    "semantic_hash": ""
+  }
+}

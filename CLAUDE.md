@@ -9,7 +9,7 @@ Misty Screen Recorder (lite) is a native Android screen recorder app. It's a two
 - **`app`** (`com.ss.Misty_Screen_Recoder_lite`) — the actual application: UI, recordings library, video trimming, an encrypted "vault" for hiding videos, and a floating recording-control dock.
 - **`hbrecorder`** (`com.hbisoft.hbrecorder`) — a vendored/forked copy of the HBRecorder screen-recording library (originally from `HBiSoft/HBRecorder`, distributed via JitPack). It's included as a local module (`project(path: ':hbrecorder')`), not a remote dependency, so changes to the recording engine itself happen here.
 
-Tests: `app/src/test/.../RecordingSettingsTest.java` covers the settings parsing/mapping helpers, the qualities and their frame sizes, and the custom-quality fallback, `FloatingDockFormatTest` the timer text and `PinManagerTest` the PIN lockout; `hbrecorder/src/test` has `FramePacerTest` and `Mp4RotationTest` (`./gradlew testDebugUnitTest`). Everything else is only the default `ExampleUnitTest`/`ExampleInstrumentedTest` placeholders; recording flows are verified by hand on a device/emulator.
+Tests: `app/src/test/.../RecordingSettingsTest.java` covers the settings parsing/mapping helpers, the qualities and their frame sizes, and the custom-quality fallback, `FloatingDockFormatTest` the timer text `PinManagerTest` the PIN lockout and `ReviewPromptTest` when a rating may be asked for; `hbrecorder/src/test` has `FramePacerTest` and `Mp4RotationTest` (`./gradlew testDebugUnitTest`). Everything else is only the default `ExampleUnitTest`/`ExampleInstrumentedTest` placeholders; recording flows are verified by hand on a device/emulator.
 
 This project has a knowledge graph at graphify-out/ with god nodes,
 community structure, and cross-file relationships.
@@ -57,6 +57,10 @@ Whether it appears is the user's "Bubble" choice (`RecordingSettings.isDockEnabl
 - `VaultCrypto` optionally encrypts vault files with AES-256-GCM using a non-exportable key from the Android Keystore. Files are encrypted in independent 4MB chunks (format: `MAGIC("MSTYENC1")` + repeated `[ivLen][iv][ciphertextLen][ciphertext+tag]` chunks) so multi-gigabyte videos never need to fit in memory. `VaultCrypto.isEncryptedFile()` sniffs the magic bytes to detect encrypted files.
 - `PinManager` gates vault access with a PIN, stored only as a salted PBKDF2-HmacSHA1 hash (never the raw PIN) in `SharedPreferences`, verified with constant-time comparison. Five wrong PINs lock it for 30 s, doubling up to 1 h.
 - `VaultActivity` is the UI tying these three together, including the in-screen PIN keypad (unlock, create, repeat, lockout countdown). It sets `FLAG_SECURE`, so screenshots of it are blank; `VideoPlayerActivity` does the same for vault videos. Leaving the app locks it (`lock()` from `onStop`; a playing vault video closes itself and returns `RESULT_LEFT_APP`), and no screen outside the PIN shows what or how much is hidden.
+
+### Asking for a rating
+
+`ReviewPrompt` uses Google's in-app review card. It is requested when the user returns to the home screen after watching one of their own recordings (never a vault video), with at least 3 saved recordings, 3 days since install and 30 days since the last time (or since "Rate this app" was tapped). Play decides whether the card really appears and never reports it. Don't add a question before it or a button that triggers it (Play policy); "Rate this app" in Settings opens the store page. The card only shows for builds installed from Play (e.g. internal testing), not for sideloaded ones.
 
 ### Logging
 

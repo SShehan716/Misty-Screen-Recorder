@@ -71,6 +71,9 @@
     <string name="setting_dark">Dark theme</string>
     <string name="setting_dark_note">Easier on the eyes at night</string>
     <string name="setting_vault_note">Hide recordings behind a PIN</string>
+    <string name="setting_rate">Rate this app</string>
+    <string name="setting_rate_note">Opens Google Play</string>
+    <string name="rate_failed">Could not open Google Play</string>
     <string name="setting_privacy">Privacy policy</string>
     <string name="setting_privacy_note">How your data is handled</string>
     <string name="privacy_failed">Could not open the privacy policy</string>

@@ -55,6 +55,9 @@ dependencies {
     implementation 'androidx.media3:media3-exoplayer:1.4.1'
     implementation 'androidx.media3:media3-ui:1.4.1'
 
+    // Google's in-app rating card
+    implementation 'com.google.android.play:review:2.0.2'
+
     // Test dependencies (only for debug)
     debugImplementation 'junit:junit:4.13.2'
     debugImplementation 'androidx.test:runner:1.7.0'

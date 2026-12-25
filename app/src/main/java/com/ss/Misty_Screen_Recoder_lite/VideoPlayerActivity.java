@@ -28,6 +28,8 @@ public class VideoPlayerActivity extends AppCompatActivity {
     /** The vault video was closed because the user left the app: lock the vault too. */
     static final int RESULT_LEFT_APP = RESULT_FIRST_USER;
 
+    private static final long WATCHED_MS = 2000;
+
     private ExoPlayer player;
     private boolean fromVault = false;
 
@@ -107,6 +109,10 @@ public class VideoPlayerActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         if (player != null) {
+            if (isFinishing() && !fromVault && player.getPlayerError() == null
+                    && player.getCurrentPosition() >= WATCHED_MS) {
+                ReviewPrompt.onRecordingWatched();
+            }
             player.pause();
         }
     }

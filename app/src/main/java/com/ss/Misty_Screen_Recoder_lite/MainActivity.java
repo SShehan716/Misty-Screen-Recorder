@@ -657,6 +657,15 @@ public class MainActivity extends AppCompatActivity implements RecordingControll
         recording.recoverUnsaved();
     }
 
+    /** Not in onResume(): Play can answer before the window has focus, and then we don't ask. */
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus && !starting && !recording.isRecording() && !recording.isStopPending()) {
+            ReviewPrompt.maybeAsk(this);
+        }
+    }
+
     @Override
     protected void onStart() {
         super.onStart();

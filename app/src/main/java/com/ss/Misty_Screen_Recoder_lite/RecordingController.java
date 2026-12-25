@@ -397,6 +397,7 @@ public final class RecordingController implements HBRecorderListener {
         resetTiming();
         stopFloatingDock();
         toast(app.getString(R.string.recording_saved));
+        ReviewPrompt.onRecordingSaved(app);
         publishToGallery();
         if (ui != null) ui.onRecordingStopped();
     }

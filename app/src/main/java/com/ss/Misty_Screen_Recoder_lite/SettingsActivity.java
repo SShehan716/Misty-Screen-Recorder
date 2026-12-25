@@ -43,6 +43,8 @@ public class SettingsActivity extends AppCompatActivity {
         // No count here: this screen isn't behind the PIN
         SettingRow.add(list, R.string.private_vault, () -> startActivity(new Intent(this, VaultActivity.class)))
                 .summary(getString(R.string.setting_vault_note));
+        SettingRow.add(list, R.string.setting_rate, () -> ReviewPrompt.openStorePage(this))
+                .summary(getString(R.string.setting_rate_note));
         SettingRow.add(list, R.string.setting_privacy, this::openPrivacyPolicy)
                 .summary(getString(R.string.setting_privacy_note));
     }

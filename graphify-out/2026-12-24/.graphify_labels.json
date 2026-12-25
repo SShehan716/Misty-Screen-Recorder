@@ -35,12 +35,18 @@
   "33": "Root build.gradle",
   "34": "Test",
   "35": "App build.gradle",
+  "36": "PinManager",
   "37": "Architecture",
   "38": "Implementation Plan - Resolve Advertising ID Declaration Conflict",
   "39": ".setOnClickListeners",
+  "40": "VideoPlayerActivity",
   "41": "Walkthrough - Privacy Policy Alignment",
   "42": "HBRecorderListener",
   "43": "HBRecorderListener",
+  "44": "build.gradle",
+  "45": ".formatElapsed_minutesThenHours",
   "46": "CLAUDE.md",
-  "48": "task.artifact.md"
+  "47": ".getFilePath",
+  "48": "task.artifact.md",
+  "50": "SuppressLint"
 }

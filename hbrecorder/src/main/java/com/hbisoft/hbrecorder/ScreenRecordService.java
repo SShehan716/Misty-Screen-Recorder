@@ -322,7 +322,15 @@ public class ScreenRecordService extends Service {
 
                 buildNotification(notificationTitle, notificationDescription,
                         notificationSmallIcon, notificationSmallVector);
-                startFgs(NOTIFICATION_ID, notificationBuilder.build());
+                try {
+                    startFgs(NOTIFICATION_ID, notificationBuilder.build());
+                } catch (SecurityException e) {
+                    // The system refused the capture itself: report it instead of crashing
+                    Log.e(TAG, "Foreground start refused: " + e.getMessage());
+                    sendError(GENERAL_ERROR, Log.getStackTraceString(e));
+                    stopSelf();
+                    return Service.START_NOT_STICKY;
+                }
 
                 if (returnedUri == null) {
                     if (path == null) {
@@ -891,11 +899,20 @@ public class ScreenRecordService extends Service {
 
     private void startFgs(int notificationId, Notification notificaton) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE){
-            if (isAudioEnabled){
-                startForeground(notificationId, notificaton, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
-            }else {
-                startForeground(notificationId, notificaton, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+            if (isAudioEnabled) {
+                try {
+                    startForeground(notificationId, notificaton, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION | ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+                    return;
+                } catch (SecurityException e) {
+                    // The microphone can be blocked even with the permission granted
+                    // (app op, app not in front): record without sound instead.
+                    Log.w(TAG, "Microphone refused, recording without sound: " + e.getMessage());
+                    isAudioEnabled = false;
+                    internalAudioMode = false;
+                    internalAudioWithMic = false;
+                }
             }
+            startForeground(notificationId, notificaton, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(notificationId, notificaton, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
         } else {

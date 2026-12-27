@@ -6,7 +6,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.ViewGroup;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
@@ -14,9 +13,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.preference.PreferenceManager;
 
 public class SettingsActivity extends AppCompatActivity {
-    private static final String PRIVACY_POLICY_URL =
-            "https://sshehan716.github.io/Misty-Screen-Recorder-Lite-Privacy-Policy";
-
     private SettingRow customRow, permissionRow;
 
     @Override
@@ -45,7 +41,8 @@ public class SettingsActivity extends AppCompatActivity {
                 .summary(getString(R.string.setting_vault_note));
         SettingRow.add(list, R.string.setting_rate, () -> ReviewPrompt.openStorePage(this))
                 .summary(getString(R.string.setting_rate_note));
-        SettingRow.add(list, R.string.setting_privacy, this::openPrivacyPolicy)
+        SettingRow.add(list, R.string.setting_privacy,
+                () -> startActivity(new Intent(this, PrivacyPolicyActivity.class)))
                 .summary(getString(R.string.setting_privacy_note));
     }
 
@@ -67,13 +64,5 @@ public class SettingsActivity extends AppCompatActivity {
     private void openOverlayPermission() {
         startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                 Uri.parse("package:" + getPackageName())));
-    }
-
-    private void openPrivacyPolicy() {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)));
-        } catch (Exception e) {
-            Toast.makeText(this, R.string.privacy_failed, Toast.LENGTH_SHORT).show();
-        }
     }
 }

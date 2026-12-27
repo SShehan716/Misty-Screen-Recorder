@@ -49,7 +49,7 @@ Whether it appears is the user's "Bubble" choice (`RecordingSettings.isDockEnabl
 
 ### Recordings library & playback
 
-`RecordingsLoader` queries `MediaStore` for this app's recordings; `RecordingsActivity` shows them as a grid and `MainActivity` the latest four, both through `RecordingsAdapter` + `RecordingItem`. Deleting hides the item for 6 s (Undo) and only then removes the file, or at once in `onStop`. `VideoPlayerActivity` plays a recording back using Media3 ExoPlayer with our own `player_controls.xml`; the `exo_styled_controls_*` drawables override Media3's by name, so they look unused but aren't. Trim and Share are hidden for vault videos. `TrimActivity` + `TrimUtils` handle in-app trimming of a recording.
+`RecordingsLoader` queries `MediaStore` for this app's recordings (no `READ_MEDIA_VIDEO`: Google Play limits it to gallery-like apps, so on Android 13+ recordings from a previous install aren't listed); `RecordingsActivity` shows them as a grid and `MainActivity` the latest four, both through `RecordingsAdapter` + `RecordingItem`. Deleting hides the item for 6 s (Undo) and only then removes the file, or at once in `onStop`. `VideoPlayerActivity` plays a recording back using Media3 ExoPlayer with our own `player_controls.xml`; the `exo_styled_controls_*` drawables override Media3's by name, so they look unused but aren't. Trim and Share are hidden for vault videos. `TrimActivity` + `TrimUtils` handle in-app trimming of a recording.
 
 ### Vault (hidden/encrypted storage)
 
@@ -61,6 +61,10 @@ Whether it appears is the user's "Bubble" choice (`RecordingSettings.isDockEnabl
 ### Asking for a rating
 
 `ReviewPrompt` uses Google's in-app review card. It is requested when the user returns to the home screen after watching one of their own recordings (never a vault video), with at least 3 saved recordings, 3 days since install and 30 days since the last time (or since "Rate this app" was tapped). Play decides whether the card really appears and never reports it. Don't add a question before it or a button that triggers it (Play policy); "Rate this app" in Settings opens the store page. The card only shows for builds installed from Play (e.g. internal testing), not for sideloaded ones.
+
+### Privacy policy
+
+`app/src/main/assets/privacy_policy.html` is the only copy in the repo. `PrivacyPolicyActivity` shows it in a `WebView` (offline, JavaScript off, links open in the browser). Google Play links to https://ssgadgetstore.blogspot.com/p/misty-screen-recorder-privacy-policy.html, so after editing the file, update that page too. Update the policy when permissions, SDKs or data handling change.
 
 ### Logging
 

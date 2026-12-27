@@ -20,12 +20,16 @@ final class RecordingsLoader {
     private RecordingsLoader() {}
 
     static String permission() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                ? Manifest.permission.READ_MEDIA_VIDEO : Manifest.permission.READ_EXTERNAL_STORAGE;
+        return Manifest.permission.READ_EXTERNAL_STORAGE;
     }
 
+    /**
+     * Nothing to ask for on Android 13+: Google Play allows READ_MEDIA_VIDEO only for
+     * gallery-like apps, so recordings from a previous install aren't listed there.
+     */
     static boolean hasPermission(Context context) {
-        return ContextCompat.checkSelfPermission(context, permission()) == PackageManager.PERMISSION_GRANTED;
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                || ContextCompat.checkSelfPermission(context, permission()) == PackageManager.PERMISSION_GRANTED;
     }
 
     /** Android 10+ lets an app see the videos it created without permission. */

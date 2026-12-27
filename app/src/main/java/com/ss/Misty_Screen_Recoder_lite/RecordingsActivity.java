@@ -64,7 +64,7 @@ public class RecordingsActivity extends AppCompatActivity implements RecordingsA
         adapter = new RecordingsAdapter(R.layout.item_recording_grid, this);
         recyclerView.setAdapter(adapter);
 
-        // Without the permission Android 10+ only hides recordings from a previous
+        // Without the permission Android 10 to 12 only hide recordings from a previous
         // install, so ask once there and don't insist.
         if (!RecordingsLoader.hasPermission(this)
                 && (!RecordingsLoader.canList(this) || shouldAskForOldRecordings())) {

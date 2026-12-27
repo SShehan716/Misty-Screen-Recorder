@@ -15,8 +15,6 @@
         tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"
-        android:minSdkVersion="33" />
 
 
     <application
@@ -32,6 +30,8 @@
 
         <activity android:name="com.ss.Misty_Screen_Recoder_lite.SettingsActivity"/>
         <activity android:name=".CustomQualityActivity"
+            android:exported="false" />
+        <activity android:name=".PrivacyPolicyActivity"
             android:exported="false" />
         <activity android:name=".RecordingsActivity"
             android:exported="false" />

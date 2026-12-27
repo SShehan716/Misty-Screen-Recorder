@@ -49,5 +49,7 @@
   "47": ".getFilePath",
   "48": "task.artifact.md",
   "49": "RequiresApi",
-  "50": "SuppressLint"
+  "50": "SuppressLint",
+  "51": ".get",
+  "52": ".getFilePath"
 }

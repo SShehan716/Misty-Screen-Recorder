@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsActivity.java": {
-    "mtime": 1798048457.0592866,
-    "ast_hash": "795fb90ab995a2d874b726e79ed28d1c",
+    "mtime": 1798358940.5165656,
+    "ast_hash": "1748a58d506c02e62778ce0c9cb26077",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsAdapter.java": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java": {
-    "mtime": 1798077020.9501138,
-    "ast_hash": "e42c86c686dd961a9c285cbc5698096f",
+    "mtime": 1798358408.8032062,
+    "ast_hash": "1f64ed925591f8bd7e3c6e05d075e3b2",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/TrimActivity.java": {
@@ -205,8 +205,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1798355412.833071,
-    "ast_hash": "cab176ad281a5d33451c49075942541e",
+    "mtime": 1798358940.5170276,
+    "ast_hash": "1564566215a313b988ef8ed7c0884701",
     "semantic_hash": ""
   },
   "License.txt": {
@@ -228,11 +228,6 @@
     "mtime": 1748324292.2869742,
     "ast_hash": "65d51bbc9b23841548d9155d1883b287",
     "semantic_hash": "65d51bbc9b23841548d9155d1883b287"
-  },
-  "privacy_policy.html": {
-    "mtime": 1784212249.1490867,
-    "ast_hash": "38fedbc613bcaab91bfd865f988c9272",
-    "semantic_hash": ""
   },
   "app/src/main/ic_launcher-playstore.png": {
     "mtime": 1755435493.8072908,
@@ -415,8 +410,8 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsLoader.java": {
-    "mtime": 1798047535.512658,
-    "ast_hash": "7f87efccbff84020b84616fab3936e4a",
+    "mtime": 1798358940.5159209,
+    "ast_hash": "d9d87d538c1a1d6f10819dfd5c06f534",
     "semantic_hash": ""
   },
   "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingRow.java": {
@@ -437,6 +432,16 @@
   "AGENTS.md": {
     "mtime": 1798342753.463103,
     "ast_hash": "30f4d01eef2a7f8786cada2e2d398c74",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java": {
+    "mtime": 1798358408.7698047,
+    "ast_hash": "5ab0b87e68c7df33036f3fc86c58c8e7",
+    "semantic_hash": ""
+  },
+  "app/src/main/assets/privacy_policy.html": {
+    "mtime": 1798358940.5155563,
+    "ast_hash": "393c38efc73563c8b35bf1fdc068c6d3",
     "semantic_hash": ""
   }
 }

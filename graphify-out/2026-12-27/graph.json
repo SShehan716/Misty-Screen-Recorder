@@ -401,8 +401,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "appcompatactivity",
-      "community": 10,
-      "community_name": "Quick Settings Fragment",
+      "community": 2,
+      "community_name": ".options",
       "norm_label": "appcompatactivity"
     },
     {
@@ -1050,8 +1050,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": "logutils.java"
     },
     {
@@ -1061,8 +1061,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": "logutils"
     },
     {
@@ -1072,8 +1072,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_d",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".d()"
     },
     {
@@ -1083,8 +1083,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_i",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": ".i()"
     },
     {
@@ -1094,8 +1094,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_w",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": ".w()"
     },
     {
@@ -1105,8 +1105,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_e",
-      "community": 6,
-      "community_name": "Vault Encryption & Storage",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".e()"
     },
     {
@@ -1116,8 +1116,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_v",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": ".v()"
     },
     {
@@ -1127,8 +1127,8 @@
       "source_location": "L52",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_wtf",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": ".wtf()"
     },
     {
@@ -1226,8 +1226,8 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_oncreate",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".oncreate()"
     },
     {
@@ -1259,8 +1259,8 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_setupviews",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".setupviews()"
     },
     {
@@ -1281,8 +1281,8 @@
       "source_location": "L184",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_drawbehindsystembars",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".drawbehindsystembars()"
     },
     {
@@ -1347,8 +1347,8 @@
       "source_location": "L254",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_choosebubble",
-      "community": 34,
-      "community_name": "Test",
+      "community": 8,
+      "community_name": "AdvancedSettingsFragment",
       "norm_label": ".choosebubble()"
     },
     {
@@ -1358,8 +1358,8 @@
       "source_location": "L262",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_setbubble",
-      "community": 34,
-      "community_name": "Test",
+      "community": 8,
+      "community_name": "AdvancedSettingsFragment",
       "norm_label": ".setbubble()"
     },
     {
@@ -1391,8 +1391,8 @@
       "source_location": "L311",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_updatescreen",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".updatescreen()"
     },
     {
@@ -1402,8 +1402,8 @@
       "source_location": "L348",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_ontick",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".ontick()"
     },
     {
@@ -1413,8 +1413,8 @@
       "source_location": "L359",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_showtime",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".showtime()"
     },
     {
@@ -1424,8 +1424,8 @@
       "source_location": "L367",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_qualityinfo",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".qualityinfo()"
     },
     {
@@ -1435,8 +1435,8 @@
       "source_location": "L377",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_soundinfo",
-      "community": 34,
-      "community_name": "Test",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".soundinfo()"
     },
     {
@@ -1479,8 +1479,8 @@
       "source_location": "L403",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_startfromtile",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".startfromtile()"
     },
     {
@@ -1644,8 +1644,8 @@
       "source_location": "L619",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_showoverlaypermissiondialog",
-      "community": 34,
-      "community_name": "Test",
+      "community": 8,
+      "community_name": "AdvancedSettingsFragment",
       "norm_label": ".showoverlaypermissiondialog()"
     },
     {
@@ -1655,8 +1655,8 @@
       "source_location": "L639",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_hidedockwithoutpermission",
-      "community": 34,
-      "community_name": "Test",
+      "community": 8,
+      "community_name": "AdvancedSettingsFragment",
       "norm_label": ".hidedockwithoutpermission()"
     },
     {
@@ -1732,8 +1732,8 @@
       "source_location": "L694",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_mainactivity_mainactivity_ondestroy",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 49,
+      "community_name": "RequiresApi",
       "norm_label": ".ondestroy()"
     },
     {
@@ -1754,8 +1754,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_myapplication",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": "myapplication.java"
     },
     {
@@ -1765,8 +1765,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_myapplication_myapplication",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": "myapplication"
     },
     {
@@ -1776,8 +1776,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "application",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": "application"
     },
     {
@@ -1787,8 +1787,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_myapplication_myapplication_oncreate",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": ".oncreate()"
     },
     {
@@ -1798,8 +1798,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_myapplication_java_override",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": "override"
     },
     {
@@ -1809,8 +1809,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_myapplication_myapplication_getinstance",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 47,
+      "community_name": ".getFilePath",
       "norm_label": ".getinstance()"
     },
     {
@@ -1820,8 +1820,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "pinmanager.java"
     },
     {
@@ -1831,8 +1831,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "pinmanager"
     },
     {
@@ -1842,8 +1842,8 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_pinmanager",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".pinmanager()"
     },
     {
@@ -1853,8 +1853,8 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_prefs",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".prefs()"
     },
     {
@@ -1864,8 +1864,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_java_context",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "context"
     },
     {
@@ -1875,8 +1875,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_java_sharedpreferences",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "sharedpreferences"
     },
     {
@@ -1886,8 +1886,8 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_ispinset",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".ispinset()"
     },
     {
@@ -1897,8 +1897,8 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_setpin",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".setpin()"
     },
     {
@@ -1908,8 +1908,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_lockdurationms",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".lockdurationms()"
     },
     {
@@ -1919,8 +1919,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_lockremainingms",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".lockremainingms()"
     },
     {
@@ -1930,8 +1930,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_verifypin",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".verifypin()"
     },
     {
@@ -1941,8 +1941,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_matches",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".matches()"
     },
     {
@@ -1952,8 +1952,8 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_hash",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".hash()"
     },
     {
@@ -1963,9 +1963,108 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_pinmanager_pinmanager_constanttimeequals",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".constanttimeequals()"
+    },
+    {
+      "label": "PrivacyPolicyActivity.java",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "privacypolicyactivity.java"
+    },
+    {
+      "label": "PrivacyPolicyActivity",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L20",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "privacypolicyactivity"
+    },
+    {
+      "label": "WebView",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "webview",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "webview"
+    },
+    {
+      "label": ".onCreate()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L28",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": ".oncreate()"
+    },
+    {
+      "label": "Bundle",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_bundle",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "bundle"
+    },
+    {
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_override",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "override"
+    },
+    {
+      "label": ".onDestroy()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L61",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_ondestroy",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": ".ondestroy()"
+    },
+    {
+      "label": ".openInBrowser()",
+      "file_type": "code",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L67",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_openinbrowser",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": ".openinbrowser()"
+    },
+    {
+      "label": "Uri",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_uri",
+      "community": 3,
+      "community_name": "Recordings Library UI",
+      "norm_label": "uri"
     },
     {
       "label": "RecordTileService.java",
@@ -2007,8 +2106,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordtileservice_recordtileservice_requestupdate",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".requestupdate()"
     },
     {
@@ -2106,8 +2205,8 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordtileservice_recordtileservice_setsessionactive",
-      "community": 50,
-      "community_name": "SuppressLint",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".setsessionactive()"
     },
     {
@@ -2194,8 +2293,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "recordingcontroller.java"
     },
     {
@@ -2205,8 +2304,8 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "recordingcontroller"
     },
     {
@@ -2216,8 +2315,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_ui",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "ui"
     },
     {
@@ -2227,8 +2326,8 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_ui_onrecordingstarted",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".onrecordingstarted()"
     },
     {
@@ -2238,8 +2337,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_ui_onrecordingstopped",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".onrecordingstopped()"
     },
     {
@@ -2249,8 +2348,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_ui_onretrywithsafedefaults",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".onretrywithsafedefaults()"
     },
     {
@@ -2260,8 +2359,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_ui_onrecordingerror",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".onrecordingerror()"
     },
     {
@@ -2271,8 +2370,8 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_get",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 51,
+      "community_name": ".get",
       "norm_label": ".get()"
     },
     {
@@ -2282,8 +2381,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_context",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 51,
+      "community_name": ".get",
       "norm_label": "context"
     },
     {
@@ -2293,8 +2392,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_handler",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "handler"
     },
     {
@@ -2304,8 +2403,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_uri",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "uri"
     },
     {
@@ -2315,8 +2414,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_recordingcontroller",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 51,
+      "community_name": ".get",
       "norm_label": ".recordingcontroller()"
     },
     {
@@ -2326,8 +2425,8 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_attachui",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".attachui()"
     },
     {
@@ -2337,8 +2436,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "mainthread",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "mainthread"
     },
     {
@@ -2348,8 +2447,8 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_detachui",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 49,
+      "community_name": "RequiresApi",
       "norm_label": ".detachui()"
     },
     {
@@ -2359,8 +2458,8 @@
       "source_location": "L109",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hasstarted",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".hasstarted()"
     },
     {
@@ -2370,8 +2469,8 @@
       "source_location": "L113",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_isrecording",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".isrecording()"
     },
     {
@@ -2381,8 +2480,8 @@
       "source_location": "L117",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_isstoppending",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".isstoppending()"
     },
     {
@@ -2392,8 +2491,8 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_isretryingwithsafedefaults",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".isretryingwithsafedefaults()"
     },
     {
@@ -2414,8 +2513,8 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_start",
-      "community": 15,
-      "community_name": "ViewPager Adapter",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".start()"
     },
     {
@@ -2425,8 +2524,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_intent",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "intent"
     },
     {
@@ -2436,8 +2535,8 @@
       "source_location": "L151",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_stop",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".stop()"
     },
     {
@@ -2447,8 +2546,8 @@
       "source_location": "L168",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_pause",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".pause()"
     },
     {
@@ -2458,8 +2557,8 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_resume",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".resume()"
     },
     {
@@ -2469,8 +2568,8 @@
       "source_location": "L183",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_markpaused",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".markpaused()"
     },
     {
@@ -2480,8 +2579,8 @@
       "source_location": "L189",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_markresumed",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".markresumed()"
     },
     {
@@ -2491,8 +2590,8 @@
       "source_location": "L195",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_ispaused",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".ispaused()"
     },
     {
@@ -2502,8 +2601,8 @@
       "source_location": "L200",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_getelapsedms",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".getelapsedms()"
     },
     {
@@ -2535,8 +2634,8 @@
       "source_location": "L224",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_recoverunsaved",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".recoverunsaved()"
     },
     {
@@ -2546,8 +2645,8 @@
       "source_location": "L245",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_saverecovered",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".saverecovered()"
     },
     {
@@ -2557,8 +2656,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_requiresapi",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "requiresapi"
     },
     {
@@ -2568,8 +2667,8 @@
       "source_location": "L277",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_showdockifenabled",
-      "community": 34,
-      "community_name": "Test",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".showdockifenabled()"
     },
     {
@@ -2579,8 +2678,8 @@
       "source_location": "L289",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_isdockshown",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 39,
+      "community_name": ".setOnClickListeners",
       "norm_label": ".isdockshown()"
     },
     {
@@ -2590,8 +2689,8 @@
       "source_location": "L294",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_ondockhidden",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 13,
+      "community_name": "Floating Dock Service",
       "norm_label": ".ondockhidden()"
     },
     {
@@ -2601,8 +2700,8 @@
       "source_location": "L299",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_ondockpreferencechanged",
-      "community": 34,
-      "community_name": "Test",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".ondockpreferencechanged()"
     },
     {
@@ -2623,8 +2722,8 @@
       "source_location": "L331",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_publishtogallery",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".publishtogallery()"
     },
     {
@@ -2634,19 +2733,19 @@
       "source_location": "L357",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_discardemptyoutput",
-      "community": 13,
-      "community_name": "Floating Dock Service",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".discardemptyoutput()"
     },
     {
       "label": ".HBRecorderOnStart()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L379",
+      "source_location": "L380",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderonstart()"
     },
     {
@@ -2656,96 +2755,96 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_java_override",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "override"
     },
     {
       "label": ".HBRecorderOnComplete()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L391",
+      "source_location": "L392",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderoncomplete()"
     },
     {
       "label": ".HBRecorderOnError()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L405",
+      "source_location": "L406",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderonerror()"
     },
     {
       "label": ".HBRecorderOnPause()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L435",
+      "source_location": "L436",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonpause",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderonpause()"
     },
     {
       "label": ".HBRecorderOnResume()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L440",
+      "source_location": "L441",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonresume",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderonresume()"
     },
     {
       "label": ".HBRecorderOnWarning()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L445",
+      "source_location": "L446",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonwarning",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".hbrecorderonwarning()"
     },
     {
       "label": ".resetTiming()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L454",
+      "source_location": "L455",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_resettiming",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".resettiming()"
     },
     {
       "label": ".stopFloatingDock()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L460",
+      "source_location": "L461",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_stopfloatingdock",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".stopfloatingdock()"
     },
     {
       "label": ".toast()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L469",
+      "source_location": "L470",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_toast",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": ".toast()"
     },
     {
@@ -2755,8 +2854,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "recordingitem.java"
     },
     {
@@ -2766,8 +2865,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "recordingitem"
     },
     {
@@ -2777,8 +2876,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "pattern",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "pattern"
     },
     {
@@ -2788,8 +2887,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_java_uri",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "uri"
     },
     {
@@ -2799,8 +2898,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_isvaultitem",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".isvaultitem()"
     },
     {
@@ -2810,8 +2909,8 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_title",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".title()"
     },
     {
@@ -2821,8 +2920,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_java_context",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "context"
     },
     {
@@ -2832,8 +2931,8 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_details",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".details()"
     },
     {
@@ -2854,8 +2953,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_append",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".append()"
     },
     {
@@ -2865,8 +2964,8 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_time",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".time()"
     },
     {
@@ -2876,8 +2975,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingitem_recordingitem_recordedat",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".recordedat()"
     },
     {
@@ -2887,8 +2986,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsettings",
-      "community": 4,
-      "community_name": "Recording Settings & Format Config",
+      "community": 34,
+      "community_name": "Test",
       "norm_label": "recordingsettings.java"
     },
     {
@@ -2953,8 +3052,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsettings_java_sharedpreferences",
-      "community": 4,
-      "community_name": "Recording Settings & Format Config",
+      "community": 34,
+      "community_name": "Test",
       "norm_label": "sharedpreferences"
     },
     {
@@ -3052,8 +3151,8 @@
       "source_location": "L174",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsettings_video",
-      "community": 4,
-      "community_name": "Recording Settings & Format Config",
+      "community": 34,
+      "community_name": "Test",
       "norm_label": "video"
     },
     {
@@ -3261,8 +3360,8 @@
       "source_location": "L378",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsettings_recordingsettings_resolutionshortside",
-      "community": 34,
-      "community_name": "Test",
+      "community": 2,
+      "community_name": ".options",
       "norm_label": ".resolutionshortside()"
     },
     {
@@ -3272,8 +3371,8 @@
       "source_location": "L388",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsettings_recordingsettings_parseleadingint",
-      "community": 34,
-      "community_name": "Test",
+      "community": 2,
+      "community_name": ".options",
       "norm_label": ".parseleadingint()"
     },
     {
@@ -3426,8 +3525,8 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsactivity_recordingsactivity_ondestroy",
-      "community": 49,
-      "community_name": "RequiresApi",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".ondestroy()"
     },
     {
@@ -3470,8 +3569,8 @@
       "source_location": "L131",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsactivity_recordingsactivity_show",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".show()"
     },
     {
@@ -3569,8 +3668,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "recordingsadapter.java"
     },
     {
@@ -3580,8 +3679,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "recordingsadapter"
     },
     {
@@ -3591,8 +3690,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "adapter",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "adapter"
     },
     {
@@ -3602,8 +3701,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_listener",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "listener"
     },
     {
@@ -3613,8 +3712,8 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_listener_onitemclick",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".onitemclick()"
     },
     {
@@ -3624,8 +3723,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_listener_onitemmenuclick",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".onitemmenuclick()"
     },
     {
@@ -3635,8 +3734,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_handler",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "handler"
     },
     {
@@ -3646,8 +3745,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "lrucache",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "lrucache"
     },
     {
@@ -3657,8 +3756,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "bitmap",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 31,
+      "community_name": ".applyTo",
       "norm_label": "bitmap"
     },
     {
@@ -3668,8 +3767,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_recordingsadapter",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".recordingsadapter()"
     },
     {
@@ -3679,8 +3778,8 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_setitems",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".setitems()"
     },
     {
@@ -3701,8 +3800,8 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_oncreateviewholder",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".oncreateviewholder()"
     },
     {
@@ -3712,8 +3811,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_viewgroup",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "viewgroup"
     },
     {
@@ -3723,8 +3822,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "nonnull",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "nonnull"
     },
     {
@@ -3734,8 +3833,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_override",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "override"
     },
     {
@@ -3745,8 +3844,8 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_onbindviewholder",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".onbindviewholder()"
     },
     {
@@ -3756,8 +3855,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_bindthumbnail",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".bindthumbnail()"
     },
     {
@@ -3767,8 +3866,8 @@
       "source_location": "L149",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_recordingsadapter_getitemcount",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".getitemcount()"
     },
     {
@@ -3778,8 +3877,8 @@
       "source_location": "L154",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_viewholder",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "viewholder"
     },
     {
@@ -3789,8 +3888,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_imageview",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "imageview"
     },
     {
@@ -3800,8 +3899,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_view",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "view"
     },
     {
@@ -3811,8 +3910,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_java_textview",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": "textview"
     },
     {
@@ -3822,8 +3921,8 @@
       "source_location": "L163",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingsadapter_viewholder_viewholder",
-      "community": 39,
-      "community_name": ".setOnClickListeners",
+      "community": 10,
+      "community_name": "Quick Settings Fragment",
       "norm_label": ".viewholder()"
     },
     {
@@ -3987,8 +4086,8 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_reviewprompt_reviewprompt_onrecordingwatched",
-      "community": 17,
-      "community_name": "VideoPlayerActivity.java",
+      "community": 3,
+      "community_name": "Recordings Library UI",
       "norm_label": ".onrecordingwatched()"
     },
     {
@@ -4215,7 +4314,7 @@
       "label": "SettingsActivity",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L16",
+      "source_location": "L15",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
       "community": 2,
@@ -4226,7 +4325,7 @@
       "label": ".onCreate()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L22",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
       "community": 2,
@@ -4259,7 +4358,7 @@
       "label": ".onResume()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L52",
+      "source_location": "L49",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_onresume",
       "community": 2,
@@ -4270,7 +4369,7 @@
       "label": ".setDarkTheme()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L60",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_setdarktheme",
       "community": 2,
@@ -4281,23 +4380,12 @@
       "label": ".openOverlayPermission()",
       "file_type": "code",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L67",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_openoverlaypermission",
       "community": 2,
       "community_name": ".options",
       "norm_label": ".openoverlaypermission()"
-    },
-    {
-      "label": ".openPrivacyPolicy()",
-      "file_type": "code",
-      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L72",
-      "_origin": "ast",
-      "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_openprivacypolicy",
-      "community": 2,
-      "community_name": ".options",
-      "norm_label": ".openprivacypolicy()"
     },
     {
       "label": "TrimActivity.java",
@@ -4526,8 +4614,8 @@
       "source_location": "L170",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_trimactivity_trimactivity_savetrimmed",
-      "community": 9,
-      "community_name": "Trim Activity Playback",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".savetrimmed()"
     },
     {
@@ -4823,8 +4911,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_ondestroy",
-      "community": 49,
-      "community_name": "RequiresApi",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".ondestroy()"
     },
     {
@@ -4955,8 +5043,8 @@
       "source_location": "L232",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_submit",
-      "community": 40,
-      "community_name": ".updateChoices",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".submit()"
     },
     {
@@ -5010,8 +5098,8 @@
       "source_location": "L313",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_onitemclick",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".onitemclick()"
     },
     {
@@ -5021,8 +5109,8 @@
       "source_location": "L318",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_onitemmenuclick",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".onitemmenuclick()"
     },
     {
@@ -5032,8 +5120,8 @@
       "source_location": "L327",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_playitem",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".playitem()"
     },
     {
@@ -5043,8 +5131,8 @@
       "source_location": "L349",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_restoreitem",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".restoreitem()"
     },
     {
@@ -5054,8 +5142,8 @@
       "source_location": "L365",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultactivity_vaultactivity_confirmdelete",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".confirmdelete()"
     },
     {
@@ -5340,8 +5428,8 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "app_src_main_java_com_ss_misty_screen_recoder_lite_vaultmanager_vaultmanager_getinstance",
-      "community": 6,
-      "community_name": "Vault Encryption & Storage",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".getinstance()"
     },
     {
@@ -5846,8 +5934,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "app_src_test_java_com_ss_misty_screen_recoder_lite_pinmanagertest",
-      "community": 47,
-      "community_name": ".getFilePath",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "pinmanagertest.java"
     },
     {
@@ -5857,8 +5945,8 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "app_src_test_java_com_ss_misty_screen_recoder_lite_pinmanagertest_pinmanagertest",
-      "community": 47,
-      "community_name": ".getFilePath",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "pinmanagertest"
     },
     {
@@ -5868,8 +5956,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "app_src_test_java_com_ss_misty_screen_recoder_lite_pinmanagertest_pinmanagertest_lockduration_growsafterfivewrongpins",
-      "community": 47,
-      "community_name": ".getFilePath",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": ".lockduration_growsafterfivewrongpins()"
     },
     {
@@ -5879,8 +5967,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "app_src_test_java_com_ss_misty_screen_recoder_lite_pinmanagertest_java_test",
-      "community": 47,
-      "community_name": ".getFilePath",
+      "community": 5,
+      "community_name": "App Init & PIN Security",
       "norm_label": "test"
     },
     {
@@ -6033,8 +6121,8 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "app_src_test_java_com_ss_misty_screen_recoder_lite_recordingsettingstest_recordingsettingstest_recordedat_isreadfromthefilename",
-      "community": 28,
-      "community_name": ".updateScreen",
+      "community": 34,
+      "community_name": "Test",
       "norm_label": ".recordedat_isreadfromthefilename()"
     },
     {
@@ -6110,8 +6198,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "build",
-      "community": 4,
-      "community_name": "Recording Settings & Format Config",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "build.gradle"
     },
     {
@@ -6973,8 +7061,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder",
-      "community": 4,
-      "community_name": "Recording Settings & Format Config",
+      "community": 31,
+      "community_name": ".applyTo",
       "norm_label": "hbrecorder.java"
     },
     {
@@ -7105,8 +7193,8 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_wasuriset",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 31,
+      "community_name": ".applyTo",
       "norm_label": ".wasuriset()"
     },
     {
@@ -7270,8 +7358,8 @@
       "source_location": "L232",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_setscreendimensions",
-      "community": 36,
-      "community_name": "PinManager",
+      "community": 31,
+      "community_name": ".applyTo",
       "norm_label": ".setscreendimensions()"
     },
     {
@@ -7281,8 +7369,8 @@
       "source_location": "L238",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_getfilepath",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 52,
+      "community_name": ".getFilePath",
       "norm_label": ".getfilepath()"
     },
     {
@@ -7347,8 +7435,8 @@
       "source_location": "L281",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_isrecordingpaused",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".isrecordingpaused()"
     },
     {
@@ -7358,8 +7446,8 @@
       "source_location": "L286",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_isbusyrecording",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 40,
+      "community_name": ".updateChoices",
       "norm_label": ".isbusyrecording()"
     },
     {
@@ -7380,8 +7468,8 @@
       "source_location": "L307",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_hbrecorder_hbrecorder_setnotificationsmalliconvector",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 51,
+      "community_name": ".get",
       "norm_label": ".setnotificationsmalliconvector()"
     },
     {
@@ -7919,8 +8007,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "internalaudiocapture.java"
     },
     {
@@ -7930,8 +8018,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "internalaudiocapture"
     },
     {
@@ -7941,8 +8029,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_java_requiresapi",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "requiresapi"
     },
     {
@@ -7952,8 +8040,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_java_mediaprojection",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "mediaprojection"
     },
     {
@@ -7963,8 +8051,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "audiorecord",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "audiorecord"
     },
     {
@@ -7974,8 +8062,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "mediacodec",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "mediacodec"
     },
     {
@@ -7985,8 +8073,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_java_mediamuxer",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "mediamuxer"
     },
     {
@@ -7996,8 +8084,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_internalaudiocapture",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".internalaudiocapture()"
     },
     {
@@ -8007,8 +8095,8 @@
       "source_location": "L67",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_start",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".start()"
     },
     {
@@ -8018,8 +8106,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "requirespermission",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "requirespermission"
     },
     {
@@ -8051,8 +8139,8 @@
       "source_location": "L152",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_activeelapsedus",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".activeelapsedus()"
     },
     {
@@ -8062,8 +8150,8 @@
       "source_location": "L161",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_requeststop",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".requeststop()"
     },
     {
@@ -8073,8 +8161,8 @@
       "source_location": "L170",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_stop",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".stop()"
     },
     {
@@ -8095,8 +8183,8 @@
       "source_location": "L188",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_captureloop",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".captureloop()"
     },
     {
@@ -8106,8 +8194,8 @@
       "source_location": "L251",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_framestous",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".framestous()"
     },
     {
@@ -8117,8 +8205,8 @@
       "source_location": "L260",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_queuepcm",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".queuepcm()"
     },
     {
@@ -8128,8 +8216,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "bufferinfo",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": "bufferinfo"
     },
     {
@@ -8139,8 +8227,8 @@
       "source_location": "L281",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_queuesilence",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".queuesilence()"
     },
     {
@@ -8150,8 +8238,8 @@
       "source_location": "L290",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_stopquietly",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".stopquietly()"
     },
     {
@@ -8161,8 +8249,8 @@
       "source_location": "L300",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_drainencoder",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".drainencoder()"
     },
     {
@@ -8172,8 +8260,8 @@
       "source_location": "L327",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_readfully",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".readfully()"
     },
     {
@@ -8183,8 +8271,8 @@
       "source_location": "L341",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_clamp",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".clamp()"
     },
     {
@@ -8194,8 +8282,8 @@
       "source_location": "L347",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_internalaudiocapture_internalaudiocapture_release",
-      "community": 18,
-      "community_name": "Log Utilities",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".release()"
     },
     {
@@ -8557,8 +8645,8 @@
       "source_location": "L193",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_screenrecordservice_screenrecordservice_issaving",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".issaving()"
     },
     {
@@ -8667,8 +8755,8 @@
       "source_location": "L633",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_screenrecordservice_screenrecordservice_getfilepath",
-      "community": 8,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 52,
+      "community_name": ".getFilePath",
       "norm_label": ".getfilepath()"
     },
     {
@@ -8931,8 +9019,8 @@
       "source_location": "L1112",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_screenrecordservice_screenrecordservice_resetall",
-      "community": 12,
-      "community_name": "AdvancedSettingsFragment",
+      "community": 1,
+      "community_name": "Trim Utilities & Video Editing",
       "norm_label": ".resetall()"
     },
     {
@@ -8964,8 +9052,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "unsavedrecordings.java"
     },
     {
@@ -8975,8 +9063,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "unsavedrecordings"
     },
     {
@@ -8986,8 +9074,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_unsavedrecordings",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".unsavedrecordings()"
     },
     {
@@ -8997,8 +9085,8 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_dir",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".dir()"
     },
     {
@@ -9008,8 +9096,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_java_context",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "context"
     },
     {
@@ -9019,8 +9107,8 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_videofile",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".videofile()"
     },
     {
@@ -9030,8 +9118,8 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_audiofile",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".audiofile()"
     },
     {
@@ -9041,8 +9129,8 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_audiofor",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".audiofor()"
     },
     {
@@ -9052,8 +9140,8 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_list",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".list()"
     },
     {
@@ -9063,8 +9151,8 @@
       "source_location": "L73",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_sizeof",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".sizeof()"
     },
     {
@@ -9074,8 +9162,8 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_save",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".save()"
     },
     {
@@ -9085,8 +9173,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_java_filedescriptor",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "filedescriptor"
     },
     {
@@ -9096,8 +9184,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_java_requiresapi",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": "requiresapi"
     },
     {
@@ -9107,8 +9195,8 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "hbrecorder_src_main_java_com_hbisoft_hbrecorder_unsavedrecordings_unsavedrecordings_delete",
-      "community": 1,
-      "community_name": "Trim Utilities & Video Editing",
+      "community": 18,
+      "community_name": "Log Utilities",
       "norm_label": ".delete()"
     },
     {
@@ -9338,8 +9426,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "settings",
-      "community": 2,
-      "community_name": ".options",
+      "community": 28,
+      "community_name": ".updateScreen",
       "norm_label": "settings.gradle"
     },
     {
@@ -9849,10 +9937,21 @@
       "norm_label": "asking for a rating"
     },
     {
-      "label": "Logging",
+      "label": "Privacy policy",
       "file_type": "document",
       "source_file": "CLAUDE.md",
       "source_location": "L65",
+      "_origin": "ast",
+      "id": "claude_privacy_policy",
+      "community": 37,
+      "community_name": "Architecture",
+      "norm_label": "privacy policy"
+    },
+    {
+      "label": "Logging",
+      "file_type": "document",
+      "source_file": "CLAUDE.md",
+      "source_location": "L69",
       "_origin": "ast",
       "id": "claude_logging",
       "community": 37,
@@ -9863,7 +9962,7 @@
       "label": "Signing / release",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L69",
+      "source_location": "L73",
       "_origin": "ast",
       "id": "claude_signing_release",
       "community": 37,
@@ -11473,7 +11572,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L55",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_onresume",
@@ -11775,6 +11874,29 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "appcompatactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "target": "appcompatactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingsActivity.java",
       "source_location": "L16",
       "weight": 1.0,
@@ -11799,7 +11921,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L11",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity",
@@ -11810,7 +11932,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L16",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
@@ -12775,6 +12897,18 @@
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_floatingdockservice_floatingdockservice_showdismisstarget",
       "target": "layoutparams",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "layoutparams"
     },
     {
       "relation": "calls",
@@ -14057,7 +14191,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L369",
+      "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_discardemptyoutput",
@@ -14069,7 +14203,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L381",
+      "source_location": "L382",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
@@ -14116,8 +14250,20 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_logutils_logutils_w"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L372",
+      "source_location": "L373",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_discardemptyoutput",
@@ -14141,7 +14287,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L407",
+      "source_location": "L408",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -14201,7 +14347,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L465",
+      "source_location": "L466",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_stopfloatingdock",
@@ -17378,6 +17524,182 @@
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_bundle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_uri",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "build",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity",
+      "target": "webview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_ondestroy",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_openinbrowser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity",
+      "target": "webview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "webview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_bundle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_override",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_oncreate",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_openinbrowser",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_ondestroy",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_override",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/PrivacyPolicyActivity.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_privacypolicyactivity_openinbrowser",
+      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_privacypolicyactivity_java_uri",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordTileService.java",
       "source_location": "L7",
       "weight": 1.0,
@@ -17606,7 +17928,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L394",
+      "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -17618,7 +17940,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L409",
+      "source_location": "L410",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -17630,7 +17952,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L383",
+      "source_location": "L384",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
@@ -17858,7 +18180,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L393",
+      "source_location": "L394",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -17870,7 +18192,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L408",
+      "source_location": "L409",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -17882,7 +18204,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L382",
+      "source_location": "L383",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
@@ -18255,7 +18577,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L391",
+      "source_location": "L392",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18266,7 +18588,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L405",
+      "source_location": "L406",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18277,7 +18599,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L435",
+      "source_location": "L436",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18288,7 +18610,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L440",
+      "source_location": "L441",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18299,7 +18621,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L379",
+      "source_location": "L380",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18310,7 +18632,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L445",
+      "source_location": "L446",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18475,7 +18797,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L454",
+      "source_location": "L455",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18552,7 +18874,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L460",
+      "source_location": "L461",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18563,7 +18885,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L469",
+      "source_location": "L470",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller",
@@ -18679,7 +19001,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L388",
+      "source_location": "L389",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
@@ -18691,7 +19013,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L402",
+      "source_location": "L403",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -18703,7 +19025,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L424",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -18727,7 +19049,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L419",
+      "source_location": "L420",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -18739,7 +19061,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L425",
+      "source_location": "L426",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -18787,7 +19109,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L35",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -19014,7 +19336,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L463",
+      "source_location": "L464",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_stopfloatingdock",
@@ -19146,7 +19468,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L437",
+      "source_location": "L438",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonpause",
@@ -19158,7 +19480,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L442",
+      "source_location": "L443",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonresume",
@@ -19242,7 +19564,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L387",
+      "source_location": "L388",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonstart",
@@ -19350,7 +19672,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L401",
+      "source_location": "L402",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -19398,7 +19720,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L413",
+      "source_location": "L414",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -19409,7 +19731,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L379",
+      "source_location": "L380",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19421,7 +19743,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L391",
+      "source_location": "L392",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19433,7 +19755,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L405",
+      "source_location": "L406",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19445,7 +19767,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L435",
+      "source_location": "L436",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19457,7 +19779,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L440",
+      "source_location": "L441",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19469,7 +19791,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L445",
+      "source_location": "L446",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -19482,7 +19804,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L397",
+      "source_location": "L398",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -19494,7 +19816,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L398",
+      "source_location": "L399",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -19506,7 +19828,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L399",
+      "source_location": "L400",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -19519,7 +19841,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L400",
+      "source_location": "L401",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderoncomplete",
@@ -19530,7 +19852,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L411",
+      "source_location": "L412",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -19542,7 +19864,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L412",
+      "source_location": "L413",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -19554,7 +19876,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L427",
+      "source_location": "L428",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonerror",
@@ -19566,7 +19888,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/RecordingController.java",
-      "source_location": "L448",
+      "source_location": "L449",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_recordingcontroller_recordingcontroller_hbrecorderonwarning",
@@ -21084,7 +21406,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L33",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -21096,7 +21418,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L34",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -23940,7 +24262,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L46",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -24102,7 +24424,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L20",
+      "source_location": "L16",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -24223,7 +24545,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L30",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -24235,7 +24557,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L31",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -24247,7 +24569,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L33",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_oncreate",
@@ -24259,7 +24581,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L55",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_onresume",
@@ -24281,7 +24603,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L16",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity",
@@ -24316,7 +24638,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L22",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
@@ -24327,7 +24649,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L52",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
@@ -24338,7 +24660,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L67",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
@@ -24349,18 +24671,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L72",
-      "weight": 1.0,
-      "_origin": "ast",
-      "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
-      "target": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity_openprivacypolicy",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L60",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast",
       "source": "app_src_main_java_com_ss_misty_screen_recoder_lite_settingsactivity_settingsactivity",
@@ -24371,7 +24682,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L22",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -24383,7 +24694,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L22",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -24395,7 +24706,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "app/src/main/java/com/ss/Misty_Screen_Recoder_lite/SettingsActivity.java",
-      "source_location": "L52",
+      "source_location": "L49",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
@@ -35557,11 +35868,22 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L65",
+      "source_location": "L69",
       "weight": 1.0,
       "_origin": "ast",
       "source": "claude_architecture",
       "target": "claude_logging",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CLAUDE.md",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "claude_architecture",
+      "target": "claude_privacy_policy",
       "confidence_score": 1.0
     },
     {
@@ -35601,7 +35923,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast",
       "source": "claude_architecture",
@@ -36068,5 +36390,5 @@
       "source_file": ".github/stale.yml"
     }
   ],
-  "built_at_commit": "46c2ae9490a821ea786c18b41c3dc816e0914806"
+  "built_at_commit": "ef413a6a0d63ef791fc0091f6892bd5b3126f30e"
 }

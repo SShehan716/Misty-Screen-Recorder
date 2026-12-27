@@ -361,7 +361,8 @@ public final class RecordingController implements HBRecorderListener {
         new Thread(() -> {
             try {
                 long size;
-                try (ParcelFileDescriptor pfd = cr.openFileDescriptor(uri, "r")) {
+                // "rw": a start refused before the file was opened has no file yet, and "r" fails
+                try (ParcelFileDescriptor pfd = cr.openFileDescriptor(uri, "rw")) {
                     size = pfd != null ? pfd.getStatSize() : -1;
                 }
                 if (size == 0) {

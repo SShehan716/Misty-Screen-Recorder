@@ -165,8 +165,8 @@
     "semantic_hash": "b3b5222ae0051c2f0d3356b5cd2c0430"
   },
   "hbrecorder/src/main/java/com/hbisoft/hbrecorder/ScreenRecordService.java": {
-    "mtime": 1798043949.8322246,
-    "ast_hash": "462f78986d39098720b17bbff90479e6",
+    "mtime": 1798353988.372695,
+    "ast_hash": "1394f277399cae84fcaac074dbb3a29c",
     "semantic_hash": ""
   },
   "hbrecorder/src/test/java/com/hbisoft/hbrecorder/ExampleUnitTest.java": {
@@ -432,6 +432,11 @@
   "app/src/test/java/com/ss/Misty_Screen_Recoder_lite/ReviewPromptTest.java": {
     "mtime": 1798077020.9154868,
     "ast_hash": "7f255bdcdf861fb3dc9d107e1aa11ac3",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1798342753.463103,
+    "ast_hash": "30f4d01eef2a7f8786cada2e2d398c74",
     "semantic_hash": ""
   }
 }
